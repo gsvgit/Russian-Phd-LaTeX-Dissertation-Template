@@ -39,11 +39,11 @@
          -- Фундаментальных дисциплин\\
          -- Прикладных дисциплин\\
          -- \dots};
-    \node[box, text width=2.4cm, below=0.8cm of blue_main, xshift=-3.4cm] (blue_a)
+    \node[box, text width=2.5cm, below=0.8cm of blue_main, xshift=-3.3cm] (blue_a)
         {Междисциплинарные связи};
-    \node[box, text width=2.6cm, below=0.8cm of blue_main] (blue_b)
+    \node[box, text width=2.7cm, below=0.8cm of blue_main] (blue_b)
         {Курсы и отдельные модули};
-    \node[box, text width=2.2cm, below=0.8cm of blue_main, xshift=3.4cm] (blue_c)
+    \node[box, text width=2.3cm, below=0.8cm of blue_main, xshift=3.3cm] (blue_c)
         {Примеры задач};
 
     % ===== Зелёная область: создание алгоритмов (нижний левый, шире) =====
@@ -106,6 +106,8 @@
     % ===== Стрелки от корневого блока к областям =====
     \draw[arr] (root.east) -- (blue_region.west);
     \draw[arr] (root.south) -- (green_region.north);
-    \draw[arr] (root.south east) -- (red_region.north west);
+    % Из нижней части корневого блока (со смещением вправо), а не из угла,
+    % чтобы стрелка проходила под синей областью и не пересекала её.
+    \draw[arr] ([xshift=1.5cm]root.south) -- (red_region.north west);
 
 \end{tikzpicture}
