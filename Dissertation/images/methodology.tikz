@@ -1,0 +1,115 @@
+% Диаграмма «Методология» анализа графов с использованием формальных языков
+% в качестве ограничений на пути.
+% Самодостаточный файл: подключается через \input{Dissertation/images/methodology.tikz}
+% и масштабируется целиком (например, \adjustbox{width=…}{…}), поэтому шрифты
+% наследуются от основного шрифта документа.
+% Каждая область собрана в отдельном scope со своим локальным началом координат;
+% цветная панель области (fit-узел) рисуется на фоновом слое и группирует блоки.
+\usetikzlibrary{positioning,fit,arrows.meta,backgrounds}
+
+\tikzset{
+    % Текстовый блок (белый, поверх цветной панели области)
+    box/.style={
+        draw, thick, rounded corners=2pt,
+        align=left, inner sep=5pt,
+        font=\footnotesize,
+        fill=white,
+    },
+    % Цветная панель области (обводит и группирует блоки)
+    region/.style={
+        draw, thick, rounded corners=4pt,
+        inner sep=10pt,
+    },
+    % Стрелка
+    arr/.style={-{Stealth[length=2.6mm,width=2.2mm]}, thick},
+}
+
+\begin{tikzpicture}
+
+    % ===== Корневой блок (верхний левый) =====
+    \node[box, text width=4.5cm, font=\small] (root) at (0,0)
+        {Методология анализа графов с использованием формальных языков
+         в качестве ограничений на пути};
+
+    % ===== Блоки синей области: преподавание (верхний правый) =====
+    \begin{scope}[shift={(7.8cm,0)}]
+        \node[box, text width=5cm] (blue_main) at (0,0)
+            {\textbf{Методические рекомендации по преподаванию}\\
+             -- Фундаментальных дисциплин\\
+             -- Прикладных дисциплин\\
+             -- \dots};
+        \node[box, text width=2.2cm] (blue_a) at (-2.5cm,-2.4cm)
+            {Междисциплинарные связи};
+        \node[box, text width=2.4cm] (blue_b) at (0,-2.4cm)
+            {Курсы и отдельные модули};
+        \node[box, text width=2cm] (blue_c) at (2.5cm,-2.4cm)
+            {Примеры задач};
+    \end{scope}
+
+    % ===== Блоки зелёной области: создание алгоритмов (нижний левый) =====
+    \begin{scope}[shift={(0,-6.5cm)}]
+        \node[box, text width=4.8cm] (green_1) at (0,0)
+            {\textbf{Методы создания алгоритмов}\\
+             -- Для различных классов языков\\
+             -- С различными свойствами\\
+             -- \dots};
+        \node[box, text width=5cm] (green_2) at (0,-2.4cm)
+            {\textbf{Алгоритмы}\\
+             -- Формальные свойства: корректность, сложность\\
+             -- Базовые примитивы: матрицы, конечные автоматы, \dots\\
+             -- \dots};
+        \node[box, text width=4.5cm] (green_3) at (0,-4.8cm)
+            {\textbf{Библиотеки}\\
+             -- Производительность\\
+             -- Переиспользование компонент\\
+             -- \dots};
+    \end{scope}
+
+    % ===== Блоки красной области: экспериментальное исследование (нижний правый) =====
+    \begin{scope}[shift={(7.8cm,-6.5cm)}]
+        \node[box, text width=5.2cm] (red_main) at (0,0)
+            {\textbf{Методические рекомендации по проведению экспериментального
+             исследования разработанных решений}\\
+             -- Для различных типов задач\\
+             -- Для различных прикладных областей\\
+             -- \dots};
+        \node[box, text width=3cm] (red_a) at (-2.5cm,-2.6cm)
+            {\textbf{Наборы данных}\\
+             -- Графы\\
+             -- Ограничения\\
+             -- Метаданные\\
+             -- \dots};
+        \node[box, text width=3.5cm] (red_b) at (2.5cm,-2.6cm)
+            {\textbf{Вспомогательные инструменты}\\
+             -- Манипуляции с данными\\
+             -- Проверка корректности результатов\\
+             -- \dots};
+    \end{scope}
+
+    % ===== Цветные панели областей (на фоновом слое, группируют блоки) =====
+    \begin{scope}[on background layer]
+        \node[region, fit=(blue_main)(blue_a)(blue_b)(blue_c),
+              fill=blue!10, draw=blue] (blue_region) {};
+        \node[region, fit=(green_1)(green_2)(green_3),
+              fill=green!10, draw=green] (green_region) {};
+        \node[region, fit=(red_main)(red_a)(red_b),
+              fill=red!10, draw=red] (red_region) {};
+    \end{scope}
+
+    % ===== Стрелки внутри областей =====
+    \draw[arr] (blue_main.south) -- (blue_a.north);
+    \draw[arr] (blue_main.south) -- (blue_b.north);
+    \draw[arr] (blue_main.south) -- (blue_c.north);
+
+    \draw[arr] (green_1.south) -- (green_2.north);
+    \draw[arr] (green_2.south) -- (green_3.north);
+
+    \draw[arr] (red_main.south) -- (red_a.north);
+    \draw[arr] (red_main.south) -- (red_b.north);
+
+    % ===== Стрелки от корневого блока к областям =====
+    \draw[arr] (root.east) -- (blue_region.west);
+    \draw[arr] (root.south) -- (green_region.north);
+    \draw[arr] (root.south east) -- (red_region.north west);
+
+\end{tikzpicture}

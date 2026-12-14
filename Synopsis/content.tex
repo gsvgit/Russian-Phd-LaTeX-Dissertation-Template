@@ -218,11 +218,11 @@ $$ (\langle 2 \xrightarrow{a} 1 \rangle \langle 1\xrightarrow{a}0 \rangle \langl
 Методология позволяет получить методы, рекомендации по постановке экспериментов, рекомендации оп преподаванию.
 
 \begin{figure}
-    \begin{center}
-        \includegraphics[width=0.85\textwidth]{images/Methodology_full.pdf}
-    \end{center}
-    \caption{Конструкторы}
-    \label{fig:methodology}
+    \centerfloat{
+        \ifdefmacro{\tikzsetnextfilename}{\tikzsetnextfilename{methodology}}{}%
+        \adjustbox{width=0.85\linewidth}{\input{Dissertation/images/methodology.tikz}}
+    }
+    \caption{Методология}\label{fig:methodology}
 \end{figure}
 
 
