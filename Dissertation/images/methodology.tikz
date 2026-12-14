@@ -28,7 +28,8 @@
 \begin{tikzpicture}
 
     % ===== Корневой блок (верхний левый) =====
-    \node[box, text width=4.5cm, font=\small] (root) at (0,0)
+    % Левый край выровнен с левым краём зелёной панели (самый левый край рисунка).
+    \node[box, text width=7cm, font=\small] (root) at (-0.35,0)
         {Методология анализа графов с использованием формальных языков
          в качестве ограничений на пути};
 
@@ -46,17 +47,17 @@
         {Примеры задач};
 
     % ===== Зелёная область: создание алгоритмов (нижний левый, шире) =====
-    \node[box, text width=6.5cm, anchor=north] (green_1) at (0,-5)
+    \node[box, text width=7cm, anchor=north] (green_1) at (0,-5)
         {\textbf{Методы создания алгоритмов}\\
          -- Для различных классов языков\\
          -- С различными свойствами\\
          -- \dots};
-    \node[box, text width=6.5cm, below=0.6cm of green_1] (green_2)
+    \node[box, text width=7cm, below=0.6cm of green_1] (green_2)
         {\textbf{Алгоритмы}\\
          -- Формальные свойства: корректность, сложность\\
          -- Базовые примитивы: матрицы, конечные автоматы, \dots\\
          -- \dots};
-    \node[box, text width=6cm, below=0.6cm of green_2] (green_3)
+    \node[box, text width=7cm, below=0.6cm of green_2] (green_3)
         {\textbf{Библиотеки}\\
          -- Производительность\\
          -- Переиспользование компонент\\
