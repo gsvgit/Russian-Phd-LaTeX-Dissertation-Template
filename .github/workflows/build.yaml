@@ -17,8 +17,8 @@ jobs:
       - name: Setup TeX Live
         uses: zauguin/install-texlive@v4 # https://github.com/zauguin/install-texlive
         with:
-          texlive_version: 2023 # failed to build with 2024 and 2025
-          cache_version: 1.1
+          texlive_version: 2025
+          cache_version: 1.2
           packages: |
             scheme-medium
             latexmk
