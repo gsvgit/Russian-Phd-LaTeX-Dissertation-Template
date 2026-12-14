@@ -2,76 +2,56 @@ name: Build
 
 on:
   push:
-    branches: [ main ]
-    tags: [ 'v*' ]
+    branches: ['**']
+  pull_request:
+    branches: ['**']
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Official TeX Live image (Island of TeX), scheme-full, rolling latest release.
+    # Already ships make, latexmk, biber, bibtex8, makeindex, ghostscript and
+    # pre-generated font caches. Only the Liberation fonts (the build default,
+    # FONTFAMILY=2 in unix.mk) need to be added.
+    container: texlive/texlive:latest-full
+
     steps:
-    
       - uses: actions/checkout@v4
 
-      # Install and cache TeX Live
-      - name: Setup TeX Live
-        uses: zauguin/install-texlive@v4 # https://github.com/zauguin/install-texlive
-        with:
-          texlive_version: 2023 # failed to build with 2024 and 2025
-          cache_version: 1.1
-          packages: |
-            scheme-medium
-            latexmk
-            biber
-            tabularray
-            makecell
-            collection-latexextra
-            collection-fontsrecommended
-            collection-fontsextra
-            collection-langcyrillic
-            biblatex-gost
+      - name: Install fonts
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends fonts-liberation
+          fc-cache -f
 
-      # Cache make and ttf-mscorefonts-installer
-      - name: Cache other dependencies 
-        uses: awalsh128/cache-apt-pkgs-action@v1.6.0 # https://github.com/marketplace/actions/cache-apt-packages
-        with:
-          packages: make ttf-mscorefonts-installer
-          version: 1.0
-
-      # Refresh font cache so TeX sees MS fonts
-      - name: Refresh font cache
-        run: sudo fc-cache -fv
-
+      # Full build: synopsis, dissertation, presentation (Makefile "all" target)
       - name: Make
+        run: make
+
+      # Quality gate: the final logs must contain no undefined
+      # references/citations (see CONTRIBUTING.md and the quality gate).
+      - name: Check logs for undefined references
         run: |
-          make
-          
-      - name: Show LaTeX synopsis.log log on failure
+          if grep -n "undefined" dissertation.log synopsis.log presentation.log; then
+            echo "::error::Undefined references found in the final logs"
+            exit 1
+          fi
+
+      - name: Show LaTeX logs on failure
         if: failure()
         run: |
-          echo "===== synopsis.log ====="
-          cat synopsis.log || true
+          for f in synopsis.log dissertation.log presentation.log; do
+            echo "===== $f (tail) ====="
+            tail -n 50 "$f" || true
+          done
 
-      - name: Show LaTeX xelatex.log log on failure
-        if: failure()
-        run: |
-          echo "===== xelatex.log ====="
-          cat xelatex.log || true
-
-      - name: Show LaTeX latexmk.log log on failure
-        if: failure()
-        run: |
-          echo "===== latexmk.log ====="
-          cat latexmk.log || true
-
-      - name: Show LaTeX dissertation.log log on failure
-        if: failure()
-        run: |
-          echo "===== dissertation.log ====="
-          cat dissertation.log || true
-
-      - uses: actions/upload-artifact@v4
+      - name: Upload PDF artifacts
+        uses: actions/upload-artifact@v4
         with:
           name: pdf
-          path: ./*.pdf
-          retention-days: 7
+          path: |
+            dissertation.pdf
+            synopsis.pdf
+            presentation.pdf
+          retention-days: 30
