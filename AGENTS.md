@@ -137,7 +137,7 @@ overrides. The build is developed and verified against a **modern TeX Live
 | `.opencode/skills/subtask-loop` | Executing one atomic subtask |
 | `.opencode/skills/git-workflow` | Branching, commits, merging |
 | `.opencode/skills/reusing` | Finding existing content/packages to reuse, not duplicate |
-| `.opencode/skills/user-guidance-transfer` | Recording user guidance verbatim |
+| `.opencode/skills/user-guidance-transfer` | Recording user guidance in the task record |
 | `.opencode/skills/documentation` | Mapping changes to doc updates |
 | `.opencode/skills/quality-gates` | The pre-merge gate that must pass |
 | `.opencode/skills/code-review` | Whole-repo review before merge |

@@ -149,8 +149,8 @@ Requirements:
 - Remaining work items must be actionable (e.g., "add the missing
   `\label{fig:x}` to `Dissertation/part2.tex` and rebuild") — not vague goals.
 - If the user provided design guidance (e.g., a structural choice, a
-  convention), record it verbatim in the `### <Topic>` section as the
-  authoritative reference.
+  convention), record it in the `### <Topic>` section as the authoritative
+  reference, per the `user-guidance-transfer` skill.
 
 ## Task Authoring Guidelines
 

@@ -249,8 +249,8 @@ The subagent (child):
    `planning` skill for the full template. Minimum required content:
 
    - **Correct Design**: the structure/design as confirmed by the user —
-     conventions, representations. Quote the user's design guidance verbatim
-     where available.
+     conventions, representations. Quote the user's design guidance where
+     available, per the `user-guidance-transfer` skill.
    - **Blocked Subtasks**: which subtasks are blocked and why.
    - **Root Causes**: why each item is stuck, with the concrete log excerpt or
      the concrete missing label/reference.
@@ -273,7 +273,7 @@ The parent:
    guidance questions: additional subtasks, a different structure, descoping,
    or splitting the task.
 6. Transfers the user guidance to the task per the `user-guidance-transfer`
-   skill — posted verbatim as a comment on the task issue.
+   skill.
 7. Starts a **fresh** subagent whose prompt includes the guidance and the
    Design Notes.
 
