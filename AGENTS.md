@@ -25,6 +25,8 @@ For task-driven work (multi-step changes tracked as GitHub issues), load the
 
 - **README.md** — the first stop: features, structure, and links.
 - **CONTRIBUTING.md** — contribution workflow and code style.
+- **AUTHOR.md** — the entry point for everything about the dissertation
+  author: publications, projects, and aggregator profiles.
 - **Readme/Installation.md** — installation and command-line build.
 - **Readme/Bibliography.md** — bibliography formatting and troubleshooting.
 - **Readme/Links.md** — useful external links.
@@ -76,6 +78,11 @@ Three top-level documents, each with a matching folder:
   `acronyms.tex`, `dictionary.tex`, `references.tex`, `lists.tex`.
 - `synopsis.tex` → `Synopsis/` — the synopsis (автореферат).
 - `presentation.tex` → `Presentation/` — the defense presentation.
+
+`AUTHOR.md` is a top-level index of the dissertation author's resources
+(publications, projects, aggregator profiles) — the entry point for
+author-related lookups. It navigates to `biblio/author.bib` and
+`common/data.tex` as the sources of truth and does not duplicate them.
 
 Shared material lives in:
 - `common/` — settings, packages, styles, and content shared by the

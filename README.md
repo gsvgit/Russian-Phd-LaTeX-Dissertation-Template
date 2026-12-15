@@ -92,6 +92,7 @@ BibTeX под UTF-8.
 
 * [Оформление библиографии](Readme/Bibliography.md)
 * [Как вносить правки в проект](CONTRIBUTING.md)
+* [Автор диссертации: публикации, проекты, профили в агрегаторах](AUTHOR.md)
 * [Полезные ссылки](Readme/Links.md)
 * [Шаблон в галерее шаблонов ShareLaTeX](https://www.sharelatex.com/templates/thesis/russian-phd-latex-dissertation-template) (очень старая версия).
 
