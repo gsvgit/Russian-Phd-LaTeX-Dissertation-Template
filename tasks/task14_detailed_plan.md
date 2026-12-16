@@ -504,3 +504,9 @@ code-span или fenced code block (```); МУЛЬТИЛИНЕЙНЫЕ inline co
 BODY="$(printf '%s\n' '<!-- detailed-plan -->' "$(cat tasks/task14_detailed_plan.md)")"
 gh api -X PATCH repos/gsvgit/Russian-Phd-LaTeX-Dissertation-Template/issues/comments/7772115901 -f "body=$BODY"
 ```
+
+Флаги `gh api`: `-f "body=$VAR"` — литеральная строка (shell-переменная);
+`-F "body=@file"` — чтение из файла (`@-` — stdin). Не смешивать:
+`-f "body=@/tmp/…"` пишет путь литерально в тело (инцидент 2026-12-16:
+тело issue 14 было затёрто строкой `@/tmp/i14_body_new.txt`, восстановлено
+из локальной копии).
