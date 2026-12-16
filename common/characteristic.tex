@@ -220,15 +220,27 @@
         %
         \nocite{*}%
         %
-        {\publications} Основные результаты по теме диссертации изложены в~\arabic{citeauthor}~печатных изданиях,
-        \arabic{citeauthorvak} из которых изданы в журналах, рекомендованных ВАК%
-        \ifnum \value{citeauthorscopuswos}>0%
-            , \arabic{citeauthorscopuswos} "--- в~периодических научных журналах, индексируемых Web of~Science и Scopus%
-        \fi%
-        \ifnum \value{citeauthorconf}>0%
-            , \arabic{citeauthorconf} "--- в~тезисах докладов.
+        % Фраза "Основные результаты...": вариант стиля совета СПбГУ (bibgrouped=2)
+        % или существующий вариант (bibgrouped=0/1).
+        \ifnum \value{bibgrouped}>1%
+            {\publications} Основные результаты по теме диссертации изложены в~\arabic{citeauthor}~печатных изданиях,
+            из которых \arabic{citespbugoodjournal} --- журнальные публикации в изданиях категорий К1/К2 Перечня рецензируемых научных изданий или в изданиях, индексируемых RSCI, Scopus или Web of~Science%
+            \ifnum \value{citespbuconf}>0%
+                , \arabic{citespbuconf} --- в~тезисах докладов.
+            \else%
+                .
+            \fi%
         \else%
-            .
+            {\publications} Основные результаты по теме диссертации изложены в~\arabic{citeauthor}~печатных изданиях,
+            \arabic{citeauthorvak} из которых изданы в журналах, рекомендованных ВАК%
+            \ifnum \value{citeauthorscopuswos}>0%
+                , \arabic{citeauthorscopuswos} "--- в~периодических научных журналах, индексируемых Web of~Science и Scopus%
+            \fi%
+            \ifnum \value{citeauthorconf}>0%
+                , \arabic{citeauthorconf} "--- в~тезисах докладов.
+            \else%
+                .
+            \fi%
         \fi%
         \ifnum \value{citeregistered}=1%
             \ifnum \value{citeauthorpatent}=1%
@@ -293,7 +305,10 @@
 %        \item \texttt{authorconf} для докладов конференций,
 %        \item \texttt{authorpatent} для патентов,
 %        \item \texttt{authorprogram} для зарегистрированных программ для ЭВМ,
-%        \item \texttt{authorother} для других публикаций.
+%        \item \texttt{authorother} для других публикаций,
+%        \item \texttt{authorvakcat} категория издания в Перечне ВАК (K1, K2 или K3),
+%        \item \texttt{authorwl} уровень белого списка на момент публикации (1--4; белый список существует с 20.10.2022),
+%        \item \texttt{authorrsci} если публикация индексируется RSCI.
 %\end{itemize}
 %Для подсчёта используются счётчики:
 %\begin{itemize}
@@ -310,6 +325,13 @@
 %\end{itemize}
 % Счётчик \texttt{citeexternal} используется для подсчёта процитированных публикаций;
 % \texttt{citeregistered} "--- для подсчёта суммарного количества патентов и программ для ЭВМ.
+% Для стиля совета СПбГУ (\verb!\insertbiblioauthorgroupedspbu!, bibgrouped=2)
+% используются дополнительные счётчики по категориям изданий (ВАК К1--К3,
+% белый список K1--K4, RSCI, Scopus, Web of Science, прочие; журнальные и
+% конференционные работы), а также \texttt{citespbugoodjournal} (журнальные
+% публикации в изданиях категорий К1/К2 Перечня ВАК или индексируемых RSCI,
+% Scopus или Web of Science) и \texttt{citespbuconf} (все конференционные
+% работы автора). Полный список --- в \texttt{docs/template/Bibliography.md}.
 
 %Для добавления в список публикаций автора работ, которые не были процитированы в
 %автореферате, требуется их~перечислить с использованием команды \verb!\nocite! в
