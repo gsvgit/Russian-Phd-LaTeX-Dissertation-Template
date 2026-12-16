@@ -1,6 +1,7 @@
 # AGENTS.md
 
-This branch is a **working draft of a Russian PhD (candidate's) dissertation**,
+This branch is a **working draft of a Russian doctoral dissertation**
+(докторская диссертация, Doctor of Science degree),
 built on the **Russian-Phd-LaTeX-Dissertation-Template**. The template supplies
 the structure and build system (ГОСТ Р 7.0.11-2011, UTF-8, pdfTeX/XeTeX/LuaTeX,
 BibTeX or BibLaTeX/Biber); the content — chapters, bibliography, and figures —
