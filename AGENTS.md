@@ -12,10 +12,12 @@ below.
 ## Start here
 
 Before making changes, read:
-- `README.md` — overview, structure, and links.
+- `README.md` — the thin entry point to the dissertation: what this
+  repository is, where the content lives, and links to the working
+  documents and the template documentation.
 - `CONTRIBUTING.md` — how to contribute and the style rules.
-- `Readme/Installation.md` — building and compiling.
-- `Readme/Bibliography.md` — bibliography setup.
+- `docs/template/Installation.md` — building and compiling.
+- `docs/template/Bibliography.md` — bibliography setup.
 
 For task-driven work (multi-step changes tracked as GitHub issues), load the
 `workflow-management` skill first — it drives the loop: plan → feature branch
@@ -23,16 +25,24 @@ For task-driven work (multi-step changes tracked as GitHub issues), load the
 
 ## References
 
-- **README.md** — the first stop: features, structure, and links.
+- **README.md** — the entry point to the dissertation: what this repository
+  is, where the content lives, and links to the working documents and the
+  template documentation.
 - **CONTRIBUTING.md** — contribution workflow and code style.
-- **AUTHOR.md** — the entry point for everything about the dissertation
-  author: publications, projects, and aggregator profiles.
-- **REGULATORY_DOCS.md** — SPbU normative documents for the doctoral defense:
-  links + analysis.
-- **Readme/Installation.md** — installation and command-line build.
-- **Readme/Bibliography.md** — bibliography formatting and troubleshooting.
-- **Readme/Links.md** — useful external links.
-- **Documents/** — the ГОСТ standards and regulations the template implements.
+- **docs/template/README.md** — the template's technical documentation:
+  features, structure, build files, and license.
+- **docs/dissertation/AUTHOR.md** — the entry point for everything about the
+  dissertation author: publications, projects, and aggregator profiles.
+- **docs/dissertation/REGULATORY_DOCS.md** — SPbU normative documents for the
+  doctoral defense: links + analysis.
+- **docs/dissertation/publications.md** — the verified publication list
+  (working document).
+- **docs/template/Installation.md** — installation and command-line build.
+- **docs/template/Bibliography.md** — bibliography formatting and
+  troubleshooting.
+- **docs/template/Links.md** — useful external links.
+- **docs/template/Documents/** — the ГОСТ standards and regulations the
+  template implements.
 
 ## Main Principles
 
@@ -81,10 +91,14 @@ Three top-level documents, each with a matching folder:
 - `synopsis.tex` → `Synopsis/` — the synopsis (автореферат).
 - `presentation.tex` → `Presentation/` — the defense presentation.
 
-`AUTHOR.md` is a top-level index of the dissertation author's resources
-(publications, projects, aggregator profiles) — the entry point for
-author-related lookups. It navigates to `biblio/author.bib` and
+`docs/dissertation/AUTHOR.md` is an index of the dissertation author's
+resources (publications, projects, aggregator profiles) — the entry point
+for author-related lookups. It navigates to `biblio/author.bib` and
 `common/data.tex` as the sources of truth and does not duplicate them.
+
+Documentation lives in the `docs/` tree: `docs/template/` — the template's
+technical documentation; `docs/dissertation/` — the working documents about
+the dissertation being developed.
 
 Shared material lives in:
 - `common/` — settings, packages, styles, and content shared by the
@@ -113,6 +127,14 @@ them. Format: a short title, the decision, and the *why*.
 - **Layering.** `common/` is the shared base; `Dissertation/`, `Synopsis/`, and
   `Presentation/` depend on `common/`, never the reverse, and do not depend on
   each other.
+- **Documentation layout.** `docs/template/` — the template's technical
+  documentation (README, Installation, Bibliography, github, Links,
+  Documents/); `docs/dissertation/` — the working documents about the
+  dissertation being developed (AUTHOR.md, publications.md,
+  REGULATORY_DOCS.md); the root `README.md` — the thin entry point to the
+  dissertation. The split mirrors the code layering; the upstream template
+  keeps these files at the repo root, so future upstream syncs may conflict
+  on the moved files — the fork layout wins.
 
 ## Build & verification
 
