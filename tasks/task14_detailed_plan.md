@@ -1,157 +1,264 @@
-# Detailed Plan — Issue 14 (часть): WoS CC подтверждение
+# Detailed Plan — Issue 14: WoS CC + Scopus (ORCID) подтверждение + переклассификация #55
 
 ## Context
 
 - **Task:** issue 14 «Ручное разрешение открытых пунктов §8.4 publications.md».
-  Этот план покрывает **только WoS CC часть**: пользователь вручную проверил
-  авторский профиль Web of Science Core Collection (2026-12-16) и выложил
-  список из 24 подтверждённых записей комментарием на issue 14
-  (comment id 7771513373). План встраивает эти данные в
-  `docs/dissertation/publications.md` §8.
+  Этот план покрывает **WoS CC + Scopus (ORCID) части** и **переклассификацию
+  `#55`**:
+  - пользователь вручную проверил авторский профиль Web of Science Core
+    Collection (2026-12-16) и выложил 24 подтверждённые записи (comment
+    7771513373);
+  - пользователь выложил выгрузку авторского профиля ORCID (38 работ, comment
+    7772175229) и дал правило: «если в записи есть via Scopus, считать, что
+    подтверждён Scopus»;
+  - ORCID-запись, отсутствующая в мастер-списке (`#55`, CEUR Vol-2971),
+    переклассифицируется из FP в COUNTABLE (решение пользователя: «Если в
+    ORCID-списке есть, то надо добавить в общий список публикаций. Это
+    подтверждённая публикация автора, просто ты не нашёл её в других списках.
+    Обработай её по всем правилам.»).
 - **Out of scope (явно, по пользователю 2026-12-16):**
-  - Scopus — пользователь будет проверять отдельно (чекбоксы LNCS/IPDPSW в
-    issue 14 НЕ отмечаются);
   - eLibrary (core), «издание уточнить», расхождения имён — остальные пункты
     issue 14;
   - количество цитирований — НЕ сохраняется: «Количество цитирований можно не
     сохранять. Это просто информация, которая автоматически выгрузилась.»
-- **Источник данных:** комментарий issue 14 (ручная проверка пользователя).
-  Полный извлечённый датасет — ниже, в разделе «Датасет»; субзадачи не зависят
-  от /tmp и от самого комментария.
+- **Источники данных:** комментарии issue 14 (ручная проверка пользователя).
+  Датасеты — ниже; субзадачи не зависят от /tmp.
 - **Параллельная задача:** issue 3 активно работает; `tasks/detailed_plan.md`
-  принадлежит плану issue 3 — НЕ трогать. План issue 14 живёт в этом файле
-  (`tasks/task14_detailed_plan.md`). Зеркало плана на issue 14 поддерживается
-  **вручную** (комментарий с маркером `<!-- detailed-plan -->`), скрипт
-  `scripts/sync_plan_comment.py` для него не используется (он читает только
-  `tasks/detailed_plan.md`).
-- **Feature branch:** `feature/14-wos-cc-confirmation` (создана с tip MAIN).
-- **Коммиты:** `docs(14-S<n>): …` (один контентный + один mark-done на
-  субзадачу; спеки предверифицированы, расширение не требуется). `Closes #14`
-  НЕ ставится — issue остаётся открытой (Scopus, eLibrary и др.).
-- **Документ:** `docs/dissertation/publications.md` — единственный файл
-  контента. `biblio/author.bib` и `.tex`-источники не изменяются.
+  принадлежит плану issue 3 — НЕ трогать. План issue 14 — в этом файле.
+  Зеркало плана на issue 14 поддерживается **вручную** (маркер
+  `<!-- detailed-plan -->`).
+- **Feature branch:** `feature/14-wos-cc-confirmation`.
+- **Коммиты:** `docs(14-S<n>): …`. `Closes #14` НЕ ставится — issue остаётся
+  открытой (eLibrary, RSCI-for-conf, ВАК-gap, «издание уточнить», `#41` Scopus,
+  `#33/#52` имена).
+- **Документ:** `docs/dissertation/publications.md`. `biblio/author.bib` и
+  `.tex`-источники не изменяются.
 
-## Датасет (24 записи WoS CC, ручная проверка пользователя, 2026-12-16)
+## Датасет 1: WoS CC (24 записи, ручная проверка, 2026-12-16)
 
 По возрастанию номера мастер-списка. `pub` — номер строки мастер-списка
-(§2–§3 publications.md); `#4` — EXCLUDED (§2). Маппинг верифицирован
-родителем 2026-12-16 по названию/году/площадке — все 24 записи сопоставились
-однозначно.
+(§2–§3); `#4` — EXCLUDED (§2). Маппинг верифицирован родителем 2026-12-16.
 
-| pub | WOS ID | Название (как в WoS) | Дата (как в WoS) | Площадка (как в WoS) |
+| pub | WOS ID | Площадка (как в WoS) |
+|---|---|---|
+| 4 | WOS:000387764200022 | Lecture Notes in Computer Science |
+| 9 | WOS:000456052300010 | Cee-secr |
+| 11 | WOS:000452830200003 | CCIS |
+| 12 | WOS:000693623900004 | GRADES/NDA |
+| 13 | WOS:000511315000003 | Scala |
+| 15 | WOS:000510647600001 | Programming and Computer Software |
+| 16 | WOS:000850512700012 | GRADES/NDA |
+| 18 | WOS:001555816600005 | GRADES/NDA |
+| 19 | WOS:001352192700006 | Lecture Notes in Computer Science |
+| 20 | WOS:001351052100006 | CCIS |
+| 21 | WOS:000620610400012 | Programming and Computer Software |
+| 22 | WOS:001555813100003 | GRADES/NDA |
+| 27 | WOS:001893032500033 | Lobachevskii Journal of Mathematics |
+| 29 | WOS:001525120300005 | SOAP |
+| 30 | WOS:001771849000001 | STTT |
+| 32 | WOS:000873662200021 | Lecture Notes in Computer Science |
+| 33 | WOS:001129620700001 | Theory of Computing Systems |
+| 35 | WOS:000885080600017 | Lecture Notes in Computer Science |
+| 36 | WOS:000564476500043 | PPoPP |
+| 39 | WOS:000689576200035 | IEEE IPDPS |
+| 44 | WOS:000701532800023 | BIOSYSTEMS |
+| 47 | WOS:000496433600018 | BMC Bioinformatics |
+| 48 | WOS:000599499400016 | BMC Bioinformatics |
+| 49 | WOS:001701735000003 | STATIC |
+
+## Датасет 2: ORCID / Scopus (38 работ, 2026-12-16)
+
+Выгрузка авторского профиля ORCID (0000-0002-7966-0698, Scopus Author ID
+57218242144). **Правило пользователя:** «via Scopus» ⇒ Scopus✓ (однонаправленно);
+«Crossref» (не via Scopus) ⇒ без изменений (не отрицание). Снапшот:
+`tasks/data/venues_orcid.json` (38 записей, создан родителем).
+
+33 «via Scopus» (Scopus✓) + 5 «Crossref» (без изменений). Маппинг на
+мастер-список (по DOI; no-DOI — по названию+авторам):
+
+| pub | Название (ORCID, кратко) | Год | Источник | Ключ |
 |---|---|---|---|---|
-| 4 | WOS:000387764200022 | Relaxed Parsing of Regular Approximations of String-Embedded Languages | Jan 1, 2016 | Lecture Notes in Computer Science |
-| 9 | WOS:000456052300010 | Context-Free Path Querying with Structural Representation of Result | Oct 20, 2017 | Cee-secr: Proceedings of the Central & Eastern European Software Engineering Conference in Russia |
-| 11 | WOS:000452830200003 | Extended Context-Free Grammars Parsing with Generalized LL | Jan 1, 2018 | Communications in Computer and Information Science |
-| 12 | WOS:000693623900004 | Context-Free Path Querying by Matrix Multiplication | Jun 10, 2018 | Grades-nda: Proceedings of the Acm Sigmod Joint International Workshop on Graph Data Management Experiences & Systems (grades) and Network Data Analytics (nda) (grades-nda) |
-| 13 | WOS:000511315000003 | Parser Combinators for Context-Free Path Querying | Sep 28, 2018 | Proceedings of the Acm Sigplan International Symposium on Scala (scala) |
-| 15 | WOS:000510647600001 | Path Querying with Conjunctive Grammars by Matrix Multiplication | Dec 1, 2019 | Programming and Computer Software |
-| 16 | WOS:000850512700012 | Evaluation of the Context-Free Path Querying Algorithm Based on Matrix Multiplication | Jan 1, 2019 | Proceedings of the Acm Sigmod Joint International Workshop on Graph Data Management Experiences & Systems (grades) and Network Data Analytics (nda) |
-| 18 | WOS:001555816600005 | Context-Free Path Querying with Single-Path Semantics by Matrix Multiplication | Jan 1, 2020 | Proceedings of the Acm Sigmod Joint International Workshop on Graph Data Management Experiences and Network Data Analytics, Grades-nda |
-| 19 | WOS:001352192700006 | Context-Free Path Querying by Kronecker Product | Aug 17, 2020 | Lecture Notes in Computer Science |
-| 20 | WOS:001351052100006 | Recursive Expressions for SPARQL Property Paths | Jan 1, 2020 | Communications in Computer and Information Science |
-| 21 | WOS:000620610400012 | Path Querying on Acyclic Graphs Using Boolean Grammars | Jan 1, 2021 | Programming and Computer Software |
-| 22 | WOS:001555813100003 | Context-Free Path Querying with All-Path Semantics by Matrix Multiplication | Jan 1, 2021 | Proceedings of the Acm Sigmod Joint International Workshop on Graph Data Management Experiences & Systems and Network Data Analytics, Grades-nda |
-| 27 | WOS:001893032500033 | GLL-based Context-Free Path Querying for Neo4j | Jun 1, 2026 | Lobachevskii Journal of Mathematics |
-| 29 | WOS:001525120300005 | Universal High-Performance CFL-Reachability via Matrix Multiplication | Jan 1, 2025 | Proceedings of the Acm Sigplan International Workshop on the State of the Art in Program Analysis, Soap |
-| 30 | WOS:001771849000001 | FastMatrixCFPQ: an efficient linear-algebra-based approach to CFL-reachability | May 21, 2026 | International Journal on Software Tools for Technology Transfer |
-| 32 | WOS:000873662200021 | Rational Index of Languages with Bounded Dimension of Parse Trees | Jan 1, 2022 | Lecture Notes in Computer Science |
-| 33 | WOS:001129620700001 | Rational Index of Languages Defined by Grammars with Bounded Dimension of Parse Trees | Jun 1, 2024 | Theory of Computing Systems |
-| 35 | WOS:000885080600017 | Bar-Hillel Theorem Mechanization in Coq | Jun 9, 2019 | Lecture Notes in Computer Science |
-| 36 | WOS:000564476500043 | Optimizing GPU Programs By Partial Evaluation | Feb 19, 2020 | ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP) |
-| 39 | WOS:000689576200035 | SPbLA: The Library of GPGPU-Powered Sparse Boolean Linear Algebra Operations | Jan 1, 2021 | IEEE International Parallel and Distributed Processing Symposium (IPDPS) |
-| 44 | WOS:000701532800023 | The Composition of Dense Neural Networks and Formal Grammars for Secondary Structure Analysis | Feb 22, 2019 | PROCEEDINGS OF THE INTERNATIONAL JOINT CONFERENCE ON BIOMEDICAL ENGINEERING SYSTEMS AND TECHNOLOGIES, VOL 3 (BIOINFORMATICS) |
-| 47 | WOS:000496433600018 | Improved Architecture of Artificial Neural Network for Secondary Structure Analysis | Nov 8, 2019 | BMC Bioinformatics |
-| 48 | WOS:000599499400016 | Secondary structure prediction by combination of formal grammars and neural networks | Dec 17, 2020 | BMC Bioinformatics |
-| 49 | WOS:001701735000003 | PySymGym: An Infrastructure to Train AI-Powered Navigation Assistant for Symbolic Execution Engine | Jan 1, 2025 | Ieee/acm International Workshop on Advancing Static Analysis for Researchers and Industry Practitioners in Software Engineering, Static |
+| 1 | GLR-based abstract parsing | 2013 | via Scopus | 10.1145/2556610.2556616 |
+| 2 | String-embedded language support in IDE | 2014 | via Scopus | 10.1145/2687233.2687247 |
+| 4 | Relaxed parsing of regular approximations… | 2016 | via Scopus | 10.1007/978-3-319-41579-6_22 |
+| 5 | On development of static analysis tools… | 2015 | via Scopus | 10.1145/2855667.2855672 |
+| 9 | CFPQ with structural representation of result | 2017 | via Scopus | 10.1145/3166094.3166104 |
+| 10 | CFPQ by Matrix Multiplication (arXiv) | 2017 | via Scopus | 10.48550/arXiv.1707.01007 |
+| 11 | Extended CFG parsing with generalized LL | 2018 | via Scopus | 10.1007/978-3-319-71734-0_3 |
+| 12 | CFPQ by matrix multiplication | 2018 | via Scopus | 10.1145/3210259.3210264 |
+| 13 | Parser combinators for CFPQ | 2018 | via Scopus | 10.1145/3241653.3241655 |
+| 15 | Path Querying with Conjunctive Grammars… | 2019 | via Scopus | 10.1134/S0361768819070041 |
+| 16 | Evaluation of the CFPQ algorithm… | 2019 | via Scopus | 10.1145/3327964.3328503 |
+| 18 | CFPQ with single-path semantics… | 2020 | via Scopus | 10.1145/3398682.3399163 |
+| 19 | CFPQ by Kronecker Product | 2020 | via Scopus | 10.1007/978-3-030-54832-2_6 |
+| 20 | Recursive Expressions for SPARQL Property Paths | 2020 | via Scopus | 10.1007/978-3-030-55814-7_6 |
+| 21 | Path Querying on Acyclic Graphs… | 2021 | via Scopus | 10.1134/S036176882008006X |
+| 22 | CFPQ with all-path semantics… | 2021 | via Scopus | 10.1145/3461837.3464513 |
+| 23 | CFPQ with all-path semantics using matrices… | 2021 | via Scopus | 10.17586/2226-1494-2021-21-4-499-505 |
+| 24 | Multiple-source CFPQ in terms of Linear Algebra | 2021 | via Scopus | 10.5441/002/edbt.2021.56 |
+| 25 | One algorithm to evaluate them all (arXiv) | 2021 | via Scopus | 10.48550/arxiv.2103.14688 |
+| 26 | Multiple CFPQ by matrix multiplication | 2023 | via Scopus | 10.17586/2226-1494-2023-23-2-271-278 |
+| 27 | GLL-based CFPQ for Neo4j (arXiv) | 2023 | via Scopus | 10.48550/arXiv.2312.11925 |
+| 28 | Single-Source RPQ in Terms of Linear Algebra (arXiv) | 2024 | via Scopus | 10.48550/arXiv.2412.10287 |
+| 29 | Universal High-Performance CFL-Reachability… | 2025 | Crossref | 10.1145/3735544.3735585 |
+| 30 | FastMatrixCFPQ… | 2026 | Crossref | 10.1007/s10009-026-00864-y |
+| 31 | Rational index of bounded-oscillation languages (arXiv) | 2020 | via Scopus | 10.48550/arxiv.2012.03567 |
+| 32 | Rational Index of Languages with Bounded Dim… | 2022 | via Scopus | 10.1007/978-3-031-05578-2_21 |
+| 33 | Rational Index of Languages Defined by Grammars… | 2024 | via Scopus | 10.1007/s00224-023-10159-3 |
+| 35 | Bar-Hillel Theorem Mechanization in Coq | 2019 | via Scopus | 10.1007/978-3-662-59533-6_17 |
+| 36 | Optimizing GPU programs by partial evaluation | 2020 | via Scopus | 10.1145/3332466.3374507 |
+| 37 | Viterbi algorithm specialization using linear algebra | 2021 | via Scopus | EID 2-s2.0-85116288209 (no DOI) |
+| 39 | SPbLA: The Library of GPGPU-Powered… | 2021 | via Scopus | 10.1109/IPDPSW52791.2021.00049 |
+| 40 | SPbLA: The Library of GPGPU-powered… (JOSS) | 2022 | Crossref | 10.21105/joss.03743 |
+| 41 | Brahma.FSharp… | 2026 | Crossref | 10.1007/978-3-032-06751-7_4 |
+| 42 | GraphBLAS-like API Design in Functional Style | 2026 | Crossref | 10.32603/2071-2340-2026-1-105-114 |
+| 44 | The composition of dense neural networks… | 2019 | via Scopus | 10.5220/0007472302340241 |
+| 45 | On secondary structure analysis… | 2020 | via Scopus | 10.1007/978-3-030-63061-4_18 |
+| 46 | Modification of Valiant's parsing algorithm… | 2020 | via Scopus | 10.1007/978-3-030-63061-4_17 |
+| 55 | Context-Free Path Querying In Terms of Linear Algebra | 2021 | via Scopus | EID 2-s2.0-85117032976 (no DOI) — **NEW, was FP** |
+
+Не в ORCID (статус не меняется): `#3 #6 #7 #8 #14 #17 #38 #43 #47 #48 #49 #50
+#51 #52 #53 #54`.
 
 ## Находки (основание обновлений)
 
-1. **10 вердиктов «не найдено» исправляются на ✓** (работы в WoS CC):
-   `#4` (LNCS 2016), `#9` (CEE-SECR 2017), `#12`, `#16`, `#18`, `#22` (GDMM),
-   `#13` (Scala), `#29` (SOAP), `#44` (BIOSYSTEMS), `#49` (STATIC).
+**WoS CC (датасет 1):**
+1. **10 вердиктов «не найдено» исправляются на ✓:** `#4` (LNCS 2016), `#9`
+   (CEE-SECR 2017), `#12`, `#16`, `#18`, `#22` (GDMM), `#13` (Scala), `#29`
+   (SOAP), `#44` (BIOSYSTEMS), `#49` (STATIC).
 2. **3 «не проверено» становятся ✓:** `#11`, `#20` (CCIS), `#39` (IPDPSW).
-3. **10 существующих ✓ подтверждаются первичным источником** (WOS ID):
-   `#15`, `#21`, `#27`, `#30`, `#32`, `#33`, `#35`, `#36`, `#47`, `#48`.
+3. **10 существующих ✓ подтверждаются** (WOS ID): `#15`, `#21`, `#27`, `#30`,
+   `#32`, `#33`, `#35`, `#36`, `#47`, `#48`.
 4. **Противоречие ADBIS разрешено:** `#19` (ADBIS 2020) — в WoS CC; текущий
-   «✗» в §8.2 был по записи ADBIS **2024** (ouci.dntb.gov.ua) — другой том.
-5. **2 перегенерализации «LNCS → CPCI» опровергнуты** (индексация per-volume):
-   `#41` (PCT 2025) и `#45`/`#46` (CMBB 2020) — НЕ в WoS CC, хотя §8.2 сейчас
-   говорит «✓ (CPCI/Clarivate)». Подтвердились per-volume: DLT 2022 ✓,
-   LLIWC 2019 ✓, ADBIS 2020 ✓, PSI/LNCS 2016 ✓.
-6. **Открытый пункт 5 закрывается:** `#24` (EDBT 2021) не найдено в авторском
-   профиле WoS CC → не индексируется в WoS CC; противоречивые данные
-   tlooto.com перевешаны первичным источником.
-7. **Открытый пункт 6 (WoS-часть) закрывается:** `#39` в WoS CC
-   (WOS:000689576200035; WoS называет площадку «IPDPS»). Scopus-часть
-   остаётся (проверяется пользователем отдельно).
+   «✗» в §8.2 был по записи ADBIS **2024** (ouci) — другой том.
+5. **2 перегенерализации «LNCS → CPCI» опровергнуты** (per-volume): `#41`
+   (PCT 2025) и `#45`/`#46` (CMBB 2020) — НЕ в WoS CC. Подтвердились
+   per-volume: DLT 2022 ✓, LLIWC 2019 ✓, ADBIS 2020 ✓, PSI/LNCS 2016 ✓.
+6. **Пункт 5 закрывается:** `#24` (EDBT 2021) не найдено в авторском профиле
+   WoS CC → не индексируется в WoS CC; данные tlooto.com перевешаны.
+7. **Пункт 6 (WoS-часть) закрывается:** `#39` в WoS CC (WOS:000689576200035;
+   WoS называет площадку «IPDPS»).
 8. **Отрицательные результаты** (не найдено в авторском профиле WoS CC,
-   2026-12-16) — sourced-отрицания, укрепляющие текущие ✗: `#3`, `#5`, `#7`,
-   `#8`, `#14`, `#17`, `#23`, `#24`, `#26`, `#37`, `#40`, `#41`, `#42`,
-   `#45`, `#46`, `#50`, `#51`, `#52`, `#53`, `#54`; `#38`/`#43` — площадка
-   неизвестна, но отсутствие в профиле означает, что сама работа не в CC.
+   2026-12-16) — sourced-отрицания: `#3`, `#5`, `#7`, `#8`, `#14`, `#17`,
+   `#23`, `#24`, `#26`, `#37`, `#40`, `#41`, `#42`, `#45`, `#46`, `#50`, `#51`,
+   `#52`, `#53`, `#54`; `#38`/`#43` — площадка неизвестна.
+
+**Scopus / ORCID (датасет 2):**
+9. **17 публикаций получают Scopus✓** (было «не найдено»/«ручная проверка»/
+   «не проверено»): COUNTABLE `#5 #9 #12 #13 #16 #18 #22 #32 #35 #37 #39 #44
+   #45 #46` + EXCLUDED `#1 #2 #4`.
+10. **11 публикаций уже были Scopus✓** (подтверждаются): `#11 #15 #19 #20 #21
+    #23 #24 #26 #27 #33 #36`.
+11. **5 Crossref-only** (Scopus НЕ подтверждается, статус не меняется):
+    `#29 #30 #40 #41 #42`.
+12. **`#37` (SEIM 2021)** — реальная коррекция: было «не найдено в
+    Scopus/WoS», ORCID показывает Scopus-индексацию (EID 2-s2.0-85116288209).
+13. **`#55` (PhD@VLDB 2021, CEUR Vol-2971)** — переклассификация FP →
+    COUNTABLE (была «Новая FP» в §5.1: «Григорьев указан как научрук, а не
+    автор»; ORCID подтверждает как соавтора).
 
 ## Конвенции
 
 - Номера публикаций в `publications.md` — всегда `\#n` (файловый рендеринг
   GFM уважает backslash-экскейп).
-- Подтверждение: `✓ (\#n — WOS:<id>; авторский профиль, 2026-12-16)`.
-- Sourced-отрицание: `✗ (\#n не найдено в авторском профиле WoS CC,
-  2026-12-16)` (множественное: «не найдены»).
+- **WoS CC:** подтверждение `✓ (\#n — WOS:<id>; авторский профиль, 2026-12-16)`;
+  sourced-отрицание `✗ (\#n не найдено в авторском профиле WoS CC, 2026-12-16)`
+  (множественное: «не найдены»).
+- **Scopus (ORCID):** подтверждение `✓ (ORCID, 2026-12-16)` (с сохранением
+  существующего квалификатора, напр. `✓ (ORCID, 2026-12-16; Q1, CiteScore 7.9)`).
 - Компактные строки §8.3: `WoS✓ (авторский профиль, 2026-12-16)` /
-  `WoS✗ (не найдено в авторском профиле, 2026-12-16)` — без WOS ID (ID живут
-  в §8.2 и в JSON-снапшоте).
+  `WoS✗ (не найдено в авторском профиле, 2026-12-16)` / `Scopus✓ (ORCID,
+  2026-12-16)` / `Scopus: не найдено (2026-12-16)` — без WOS ID / EID (ID живут
+  в §8.2 и в JSON-снапшотах).
 - Стиль: 4-space indent, без trailing whitespace, LF, UTF-8, один финальный
   newline.
-- Столбец «Источник» §8.2: для каждой изменённой строки WoS-часть источника
-  должна содержать «авторский профиль (2026-12-16)» — точные тексты ниже.
 
 ### S1: Снапшот WoS CC + план [done] 483001b
 
 **Code:** `tasks/data/venues_wos.json` (новый) + этот план-файл (новый).
-**Tests:** none — чистые данные; валидация `python3 -c "import json; …"`.
-**Docs:** none — чистый контент.
+**Spec:** `tasks/data/venues_wos.json` — 24 записи `{pub, wos_id, title, date,
+venue}` (см. датасет 1); валидация: 24 записи, уникальные wos_id, множество
+pub = {4, 9, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 27, 29, 30, 32, 33, 35,
+36, 39, 44, 47, 48, 49}. Коммиты: `483001b` (снапшот + план), `7ede5df`
+(mark done).
+
+### S2: Переклассификация #55 (FP → COUNTABLE)
+
+**Code:** `docs/dissertation/publications.md` (§3.1, §5.1, §7, §8 intro, §8.2,
+§8.3, §8.4) + `tasks/data/venues_orcid.json` (УЖЕ в рабочем дереве, untracked —
+коммитится в S2).
+**Tests:** none — чистый контент. **Docs:** none.
 
 **Spec:**
-- `tasks/data/venues_wos.json` — объект (паттерн `venues_vak.json`):
-  - `description`: «Подтверждённые в Web of Science Core Collection
-    публикации автора publications.md §8 (issue 14, ручная проверка
-    авторского профиля, 2026-12-16). 24 записи: 23 COUNTABLE + 1 EXCLUDED
-    (\#4). Количество цитирований намеренно не сохраняется (решение
-    пользователя).»
-  - `retrieved`: «2026-12-16»
-  - `source`: объект `{«method»: «ручная проверка авторского профиля WoS CC
-    (My publication records, refined by Web of Science Core Collection)»,
-    «recorded_in»: «issue 14, comment 7771513373»,
-    «url»: «https://github.com/gsvgit/Russian-Phd-LaTeX-Dissertation-Template/issues/14#issuecomment-7771513373»}`
-  - `records`: массив 24 объектов `{«pub»: <int>, «wos_id»: «WOS:…»,
-    «title»: …, «date»: …, «venue»: …}` — значения строго из таблицы
-    «Датасет» выше, порядок — по возрастанию `pub`.
-- Валидация: JSON парсится; 24 записи; `wos_id` уникальны; множество `pub` =
-  {4, 9, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 27, 29, 30, 32, 33, 35, 36,
-  39, 44, 47, 48, 49}.
-- Коммит: `docs(14-S1): add WoS CC snapshot (24 records) and task-14 plan`
-  (оба файла: снапшот + план).
+1. §5.1 — удалить строку (текущая строка 190):
+   `| Context-Free Path Querying In Terms of Linear Algebra | 2021 | Azimov (одиночно) | **Новая FP**: CEUR Vol-2971 (VLDB 2021 PhD Workshop); Григорьев указан как научный руководитель («supervised by Semyon Grigorev»), а не автор. |`
+2. §5.1 заголовок: `### 5.1. Ложные атрибуции (Grigorev НЕ автор) — FP (16)` →
+   `… — FP (15)`.
+3. §3.1 — добавить строку ПОСЛЕ строки `\#30` (последняя строка таблицы;
+    таблица отсортирована по номеру, `\#55` > `\#30`):
+   `| 55 | 2021 | Context-Free Path Querying In Terms of Linear Algebra | Azimov, Grigorev | PhD@VLDB 2021 (CEUR Vol-2971, paper04) | https://ceur-ws.org/Vol-2971/paper04.pdf | ORCID+CEUR | PhD-симпозиум (VLDB 2021); первый автор — Azimov, Grigorev — научрук (в ORCID — соавтор); Scopus EID 2-s2.0-85117032976; переклассифицировано из FP в COUNTABLE по решению пользователя (issue 14, 2026-12-16, ORCID-подтверждение) |`
+4. §3.1 заголовок: `### 3.1. Ядро CFPQ/FLPQ (формальные языки как ограничения на пути) — 22` → `… — 23`.
+5. §3 заголовок: `## 3. Зачётный набор (42)` → `## 3. Зачётный набор (43)`.
+6. §7 — точные замены:
+   - `| Ядро CFPQ/FLPQ | 22 | \#5, …, \#30 |` → `| Ядро CFPQ/FLPQ | 23 | \#5, …, \#30, \#55 |` (добавить `\#55` в конец списка, 22→23).
+   - `| **Итого** | **42** | |` → `| **Итого** | **43** | |`.
+   - `Проверка: 22 + 3 + 3 + 5 + 9 = 42 = общее число COUNTABLE.` → `Проверка: 23 + 3 + 3 + 5 + 9 = 43 = общее число COUNTABLE.`
+   - `| COUNTABLE | **42** |` → `| COUNTABLE | **43** |`.
+   - `| FP | 16 |` → `| FP | 15 |`.
+   - Абзац «Сверка с S1» (5 строк) заменить на:
+     «Сверка с S1: цифра S1 «Всего строк инвентаризации 55 (54 + 1 новая FP)»
+     считала 54 пронумерованные строки мастер-списка и вновь найденную FP (CEUR
+     Vol-2971); прочие 15 FP и 4 NP в эту цифру не входили. CEUR Vol-2971
+     переклассифицирована из FP в COUNTABLE как \#55 (issue 14, 2026-12-16,
+     ORCID-подтверждение). Полный инвентарь — 74 строки = 55 пронумерованных +
+     15 FP + 4 NP; каждая строка учтена ровно один раз: 43 + 7 + 5 + 15 + 4 =
+     74.»
+7. §8 intro (строка 306): `Для всех 49 публикаций (42 COUNTABLE + 7 EXCLUDED)` → `Для всех 50 публикаций (43 COUNTABLE + 7 EXCLUDED)`.
+8. §8.2 intro (строка 348): `35 площадок за 49 публикациями: 13 журналов + 20 конференций + 2 неизвестные` → `36 площадок за 50 публикациями: 13 журналов + 21 конференция + 2 неизвестные`.
+9. §8.2 проверка (строки 397–398): `Проверка: 13 + 20 + 2 = 35 площадок; 20 (журналы) + 27 (конференции) + 2 (неизвестные) = 49 публикаций.` → `Проверка: 13 + 21 + 2 = 36 площадок; 20 (журналы) + 28 (конференции) + 2 (неизвестные) = 50 публикаций.`
+10. §8.2 — добавить строку площадки между `\#53` (СиПроВер) и `\#3`
+    (Spring/Summer):
+    `| PhD@VLDB 2021 (CEUR Vol-2971) (ISSN —) | воркшоп, CEUR Vol-2971 (ceur-ws.org), без DOI | \#55 | ✗ (не найдено в авторском профиле WoS CC, 2026-12-16) | ✓ (ORCID, EID 2-s2.0-85117032976, 2026-12-16) | не проверено | ручной кросс-чек (eLibrary — session-wall) | н/п | н/п | н/п | н/п | н/п | тип — CEUR Vol-2971 (ceur-ws.org), без DOI (мастер-список, 2026-12-16); Scopus ✓ — ORCID (EID 2-s2.0-85117032976, 2026-12-16); WoS — не найдено в авторском профиле (2026-12-16) |`
+11. §8.3 intro (строка 402): `Все 49 публикаций (42 COUNTABLE + 7 EXCLUDED)` → `Все 50 публикаций (43 COUNTABLE + 7 EXCLUDED)`.
+12. §8.3 — добавить строку после `\#54` (последняя строка таблицы):
+    `| \#55 | 2021 | PhD@VLDB (CEUR Vol-2971) | воркшоп | воркшоп; Scopus✓ (ORCID, 2026-12-16); WoS✗ (не найдено в авторском профиле, 2026-12-16) |`
+13. §8.4: `все 35 площадок` (строка 468) → `все 36 площадок`; `на всех 35
+    строках` (строка 472) → `на всех 36 строках`.
+14. Шапка документа (строки 18–19): `(54 пронумерованные строки + 16 FP +` →
+    `(55 пронумерованные строки + 15 FP +` (74 строки инвентаризации — без
+    изменений).
+15. §7 «Соотношение групп с полями author.bib» (строки 275–298):
+    - список площадок `authorconf` (строка 276): `…, STATIC, PCT)` →
+      `…, STATIC, PCT, PhD@VLDB)`.
+    - строка группы (строка 291): `| Ядро CFPQ/FLPQ (22) | \#5, …, \#30 |` →
+      `| Ядро CFPQ/FLPQ (23) | \#5, …, \#30, \#55 |`; в той же строке
+      `` `authorconf` — 12 (\#5, …, \#29) `` → `` `authorconf` — 13 (\#5, …,
+      \#29, \#55) ``.
+    - итог (строки 297–298): `` `authorconf` — 23 `` → `` `authorconf` — 24 ``;
+      `(сумма 42)` → `(сумма 43)`.
+- Коммит: `docs(14-S2): add ORCID snapshot, reclassify #55 FP→COUNTABLE`
+  (файлы: `tasks/data/venues_orcid.json` + `docs/dissertation/publications.md`).
 
-### S2: §8.1 источник + §8.2 столбец WoS CC
+### S3: §8.1 источники + §8.2 столбцы WoS CC и Scopus
 
-**Code:** `docs/dissertation/publications.md` — §8.1 (таблица источников,
-+1 строка), §8.2 (вводный абзац + столбец «WoS CC» 35 строк + столбец
-«Источник» 35 строк).
-**Tests:** none — чистый прозаический контент.
-**Docs:** none — чистый контент.
+**Code:** `docs/dissertation/publications.md` — §8.1 (таблица источников, +2
+строки), §8.2 (вводный абзац + столбцы «WoS CC» и «Scopus» 35 существующих
+строк + столбец «Источник»). Строка `\#55` (добавлена в S2) НЕ меняется.
+**Tests:** none. **Docs:** none.
 
 **Spec:**
-- §8.1, таблица «Источники и их роли» — добавить строку (после строки
+- §8.1, таблица «Источники и их роли» — добавить 2 строки (после строки
   journalrank):
-  `| WoS (авторский профиль) | ручная проверка списка публикаций автора в Web of Science Core Collection (24 записи, комментарий issue 14 7771513373, 2026-12-16; снапшот: tasks/data/venues_wos.json) | первичный источник статуса WoS CC по каждой публикации; перевешивает консенсус агрегаторов и общее утверждение «LNCS → CPCI» (индексация per-volume) |`
-- §8.2, вводный абзац — после предложения «Все столбцы заполнены в S2–S8;
-  источники каждого утверждения — в столбце «Источник».» добавить:
-  «Столбец «WoS CC» обновлён 2026-12-16 по авторскому профилю WoS CC
-  (issue 14, 24 записи; снапшот `tasks/data/venues_wos.json`) — первичный
-  источник, перевешивает агрегаторы и общее «LNCS → CPCI» (per-volume).»
-- §8.2, столбец «WoS CC» — точные целевые тексты ячеек (35 строк, в порядке
-  таблицы; строки без изменений не перечислены — их менять НЕ надо):
+  - `| WoS (авторский профиль) | ручная проверка списка публикаций автора в Web of Science Core Collection (24 записи, комментарий issue 14 7771513373, 2026-12-16; снапшот: tasks/data/venues_wos.json) | первичный источник статуса WoS CC по каждой публикации; перевешивает консенсус агрегаторов и общее утверждение «LNCS → CPCI» (индексация per-volume) |`
+  - `| ORCID (авторский профиль) | выгрузка авторского профиля ORCID (38 работ, комментарий issue 14 7772175229, 2026-12-16; снапшот: tasks/data/venues_orcid.json) | первичный источник статуса Scopus: «via Scopus» ⇒ Scopus✓ (однонаправленно); «Crossref» — без изменений |`
+- §8.2, вводный абзац — после «источники каждого утверждения — в столбце
+  «Источник».» добавить: «Столбцы «WoS CC» и «Scopus» обновлены 2026-12-16:
+  WoS CC — по авторскому профилю WoS CC (issue 14, 24 записи; снапшот
+  `tasks/data/venues_wos.json`), Scopus — по авторскому профилю ORCID (issue
+  14, 38 работ; снапшот `tasks/data/venues_orcid.json`) — первичные источники,
+  перевешивают агрегаторы и общее «LNCS → CPCI» (per-volume).»
+- §8.2, столбец «WoS CC» — точные целевые тексты (35 строк, в порядке таблицы;
+  `\#55` не в списке — уже заполнен в S2):
   1. Труды ИСП РАН: `✗ (\#7, \#14, \#17, \#54 не найдены в авторском профиле WoS CC, 2026-12-16)`
   2. Системы и средства информатики: `✗ (\#6, \#8 не найдены в авторском профиле WoS CC, 2026-12-16)`
   3. Programming and Computer Software: `✓ (\#15 — WOS:000510647600001, \#21 — WOS:000620610400012; авторский профиль, 2026-12-16)`
@@ -187,112 +294,174 @@
   33. PSI 2015 (Ershov Memorial Conference): `✓ (LNCS-версия 2016: \#4 — WOS:000387764200022; авторский профиль, 2026-12-16)`
   34. `\#38 — издание уточнить`: `не найдено в авторском профиле WoS CC (2026-12-16); издание уточнить`
   35. `\#43 — издание уточнить`: `не найдено в авторском профиле WoS CC (2026-12-16); издание уточнить`
-- §8.2, столбец «Источник» — для 28 строк БЕЗ существующего WoS-текста в
-  ячейке «Источник» (все, кроме DLT, LLIWC, PCT, CMBB, ADBIS, PPoPP, EDBT)
-  **прибавить в конец** ячейки: `; WoS CC — авторский профиль (2026-12-16)`.
-  Для 7 строк с существующим WoS-текстом — точные новые ячейки «Источник»:
-  - DLT: `тип — Crossref per-DOI (2026-12-16); WoS CC ✓ — авторский профиль (WOS:000873662200021, 2026-12-16); серия — CPCI/Clarivate (link.springer.com/series/558); Scopus — ручная проверка (нужен доступ к Scopus)`
-  - LLIWC: `тип — Crossref per-DOI (2026-12-16); WoS CC ✓ — авторский профиль (WOS:000885080600017, 2026-12-16); серия — CPCI/Clarivate (link.springer.com/series/558); Scopus — ручная проверка (нужен доступ к Scopus)`
-  - PCT (LNCS): `тип — Crossref per-DOI (2026-12-16); WoS CC ✗ — авторский профиль (\#41 не найдено, 2026-12-16); серия — CPCI/Clarivate (link.springer.com/series/558) — per-volume не подтверждено; Scopus — ручная проверка (нужен доступ к Scopus)`
-  - CMBB (LNCS): `тип — Crossref per-DOI (2026-12-16); WoS CC ✗ — авторский профиль (\#45, \#46 не найдены, 2026-12-16); серия — CPCI/Clarivate (link.springer.com/series/558) — per-volume не подтверждено; Scopus — ручная проверка (нужен доступ к Scopus)`
-  - ADBIS: `тип — Crossref per-DOI (2026-12-16); Scopus ✓ — ouci.dntb.gov.ua, запись ADBIS 2024 (2026-12-16); WoS CC — авторский профиль (2026-12-16: ADBIS 2020 ✓ WOS:001352192700006; ADBIS 2024 ✗ по ouci)`
-  - PPoPP: `тип — Crossref per-DOI (2026-12-16); Scopus ✓ (Q1, CiteScore 7.9) — journalsfinder.com; WoS CC ✓ — авторский профиль (WOS:000564476500043, 2026-12-16)`
-  - EDBT: `тип — DOI → openproceedings.org/2021/conf/edbt/p48.pdf (Crossref 404, 2026-12-16); Scopus ✓ — journalsfinder.com, researchjournalrank.com (2026-12-16); WoS CC ✗ — авторский профиль (\#24 не найдено, 2026-12-16; данные tlooto.com перевешаны)`
-- Коммит: `docs(14-S2): update §8.1 source and §8.2 WoS CC column per author profile`
+- §8.2, столбец «Scopus» — точные целевые тексты (19 строк; остальные 16 строк
+  НЕ меняются — статус сохраняется):
+  1. Programming and Computer Software: `✓ (ORCID, 2026-12-16)`
+  2. НТВИМО: `✓ (ORCID, 2026-12-16)`
+  3. Lobachevskii Journal of Mathematics: `✓ (ORCID, 2026-12-16)`
+  4. Theory of Computing Systems: `✓ (ORCID, 2026-12-16)`
+  5. CEE-SECR: `✓ (ORCID, 2026-12-16)`
+  6. CCIS «Средства и методы анализа программ»: `✓ (ORCID, 2026-12-16)`
+  7. GDMM (GRADES/NDA): `✓ (ORCID, 2026-12-16)`
+  8. ACM SIGPLAN Symposium on Scala: `✓ (ORCID, 2026-12-16)`
+  9. ADBIS: `✓ (ORCID, ADBIS 2020, 2026-12-16; ouci, ADBIS 2024)`
+  10. ADBIS/TPDL/EDA 2020 Common Workshops (CCIS 1260): `✓ (ORCID, 2026-12-16)`
+  11. EDBT: `✓ (ORCID, 2026-12-16; Q3, CiteScore 2.4, ISSN 2367-2005)`
+  12. DLT: `✓ (ORCID, 2026-12-16)`
+  13. LLIWC: `✓ (ORCID, 2026-12-16)`
+  14. PPoPP: `✓ (ORCID, 2026-12-16; Q1, CiteScore 7.9)`
+  15. SEIM (CEUR Vol-2953): `✓ (ORCID, 2026-12-16)`
+  16. IPDPSW: `✓ (ORCID, 2026-12-16)`
+  17. BIOSYSTEMS: `✓ (ORCID, 2026-12-16)`
+  18. CMBB (LNCS): `✓ (ORCID, 2026-12-16)`
+  19. PSI 2015 (Ershov Memorial Conference): `✓ (ORCID, 2026-12-16)`
+- §8.2, столбец «Источник» — 4 группы (все 35 строк получают обновление):
+  - **Группа A — простое прибавление (13 строк):** Труды ИСП РАН, Системы и
+    средства информатики, Компьютерные инструменты в образовании, Вестник
+    университета, MAIS, НТВ СПбГПУ, STTT, JOSS, BMC Bioinformatics, СиПроВер,
+    Spring/Summer, `\#38`, `\#43` — в конец ячейки прибавить `; WoS CC —
+    авторский профиль (2026-12-16)`.
+  - **Группа B — прибавление WoS + Scopus (4 строки):** Programming and
+    Computer Software, НТВИМО, Lobachevskii, Theory of Computing Systems — в
+    конец ячейки прибавить `; WoS CC — авторский профиль (2026-12-16); Scopus
+    ✓ — ORCID (2026-12-16)`.
+  - **Группа C — замена устаревшего хвостового фрагмента «Scopus/WoS — …» /
+    «Scopus ✓/WoS — …» (11 строк):**
+    - CEE-SECR: → `Scopus ✓ — ORCID (2026-12-16); WoS ✓ \#9 — авторский
+      профиль, ✗ \#1, \#2, \#5 — не найдены (2026-12-16)`
+    - CCIS «Средства и методы анализа программ»: → `Scopus ✓ — ORCID
+      (2026-12-16); WoS ✓ — авторский профиль (2026-12-16)`
+    - GDMM: → `Scopus ✓ — ORCID (2026-12-16); WoS ✓ — авторский профиль
+      (2026-12-16)`
+    - Scala: → `Scopus ✓ — ORCID (2026-12-16); WoS ✓ — авторский профиль
+      (2026-12-16)`
+    - ADBIS/TPDL/EDA 2020 Common Workshops: → `Scopus ✓ — ORCID (2026-12-16);
+      WoS ✓ — авторский профиль (2026-12-16)`
+    - SOAP: → `Scopus — не найдено (2026-12-16); WoS ✓ — авторский профиль
+      (2026-12-16)`
+    - SEIM: → `Scopus ✓ — ORCID (2026-12-16); WoS ✗ — авторский профиль
+      (2026-12-16)`
+    - IPDPSW: → `Scopus ✓ — ORCID (2026-12-16); WoS ✓ — авторский профиль
+      (2026-12-16)`
+    - BIOSYSTEMS: → `Scopus ✓ — ORCID (2026-12-16); WoS ✓ — авторский профиль
+      (2026-12-16)`
+    - STATIC: → `Scopus — не найдено (2026-12-16); WoS ✓ — авторский профиль
+      (2026-12-16)`
+    - PSI 2015: → `Scopus ✓ — ORCID (2026-12-16); WoS ✓ — авторский профиль
+      (LNCS-версия 2016, 2026-12-16)`
+    (фрагмент «тип — …» в начале ячейки сохраняется).
+  - **Группа D — полная замена ячейки (7 строк):**
+    - DLT: `тип — Crossref per-DOI (2026-12-16); WoS CC ✓ — авторский профиль (2026-12-16), серия — CPCI/Clarivate (link.springer.com/series/558); Scopus ✓ — ORCID (2026-12-16)`
+    - LLIWC: `тип — Crossref per-DOI (2026-12-16); WoS CC ✓ — авторский профиль (2026-12-16), серия — CPCI/Clarivate (link.springer.com/series/558); Scopus ✓ — ORCID (2026-12-16)`
+    - PCT: `тип — Crossref per-DOI (2026-12-16); WoS CC ✗ — авторский профиль (2026-12-16), общее «LNCS → CPCI» для тома не подтверждено; Scopus — ручная проверка (нужен доступ к Scopus)`
+    - CMBB: `тип — Crossref per-DOI (2026-12-16); WoS CC ✗ — авторский профиль (2026-12-16), общее «LNCS → CPCI» для тома не подтверждено; Scopus ✓ — ORCID (2026-12-16)`
+    - ADBIS: `тип — Crossref per-DOI (2026-12-16); Scopus ✓ — ORCID (ADBIS 2020, 2026-12-16), ouci.dntb.gov.ua (ADBIS 2024); WoS ✓ — авторский профиль (ADBIS 2020, 2026-12-16), ✗ ADBIS 2024 (ouci.dntb.gov.ua)`
+    - PPoPP: `тип — Crossref per-DOI (2026-12-16); Scopus ✓ — ORCID (2026-12-16), Q1/CiteScore 7.9 — journalsfinder.com; WoS ✓ — авторский профиль (2026-12-16)`
+    - EDBT: `тип — DOI → openproceedings.org/2021/conf/edbt/p48.pdf (Crossref 404, 2026-12-16); Scopus ✓ — ORCID (2026-12-16), Q3/CiteScore 2.4 — journalsfinder.com, researchjournalrank.com; WoS ✗ — авторский профиль (2026-12-16), данные tlooto.com перевешаны`
+- Коммит: `docs(14-S3): update §8.1 sources and §8.2 WoS CC + Scopus columns`
 
-### S3: §8.3 компактные строки
+### S4: §8.3 компактные строки + §8.4 закрытие пунктов
 
-**Code:** `docs/dissertation/publications.md` — §8.3, ровно 18 строк.
-**Tests:** none — чистый прозаический контент.
-**Docs:** none — чистый контент.
-
-**Spec:** — точные новые значения столбца «Категории (компактно)»
-(остальные 31 строка §8.3 НЕ меняются):
-- `\#4*`: `конф. (российская); WoS✓ (LNCS-версия 2016, авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-- `\#9`: `конф.; WoS✓ (авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-- `\#11`: `конф. (российская); Scopus✓ (CCIS); WoS✓ (авторский профиль, 2026-12-16)`
-- `\#12`: `воркшоп; WoS✓ (авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-- `\#13`: `конф.; WoS✓ (авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-- `\#16`: `воркшоп; WoS✓ (авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-- `\#18`: `воркшоп; WoS✓ (авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-- `\#19`: `конф.; Scopus✓; WoS✓ (ADBIS 2020, авторский профиль, 2026-12-16; ADBIS 2024 — ✗ по ouci)`
-- `\#20`: `воркшоп; Scopus✓ (CCIS); WoS✓ (авторский профиль, 2026-12-16)`
-- `\#22`: `воркшоп; WoS✓ (авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-- `\#24`: `конф.; Scopus✓ (Q3, CiteScore 2.4); WoS✗ (не найдено в авторском профиле, 2026-12-16)`
-- `\#29`: `воркшоп; WoS✓ (авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-- `\#39`: `воркшоп; WoS✓ (авторский профиль, 2026-12-16; площадка в WoS — «IPDPS»); Scopus: не проверено`
-- `\#41`: `конф. (российская); WoS✗ (не найдено в авторском профиле, 2026-12-16); Scopus: ручная проверка`
-- `\#44`: `конф.; WoS✓ (авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-- `\#45`: `конф.; WoS✗ (не найдено в авторском профиле, 2026-12-16); Scopus: ручная проверка`
-- `\#46`: `конф.; WoS✗ (не найдено в авторском профиле, 2026-12-16); Scopus: ручная проверка`
-- `\#49`: `воркшоп; WoS✓ (авторский профиль, 2026-12-16); Scopus: не найдено (2026-12-16)`
-
-Коммит: `docs(14-S3): update §8.3 compact rows for 18 publications`
-
-### S4: §8.4 открытые пункты
-
-**Code:** `docs/dissertation/publications.md` — §8.4.
-**Tests:** none — чистый прозаический контент.
-**Docs:** none — чистый контент.
-
-**Spec:**
-- После вводного абзаца §8.4 (после «Инвентарь проверен родителем
-  2026-12-16.») добавить абзац:
-  «Обновление 2026-12-16 (issue 14): ручная проверка WoS CC (авторский
-  профиль, 24 записи, комментарий issue 14 7771513373): пункт 5 закрыт,
-  пункт 6 — WoS-часть закрыта, пункт 4 — WoS-часть закрыта (остался Scopus);
-  10 вердиктов «не найдено» исправлены, 2 перегенерализации «LNCS → CPCI»
-  опровергнуты (\#41, \#45/\#46).»
-- Пункт 4 — в конец текста пункта добавить:
-  «WoS-часть закрыта (2026-12-16, авторский профиль): ✓ \#32 (DLT 2022,
-  WOS:000873662200021), \#35 (LLIWC 2019, WOS:000885080600017), \#19 (ADBIS
-  2020, WOS:001352192700006); ✗ \#41 (PCT 2025), \#45/\#46 (CMBB 2020) — не
-  найдены в авторском профиле. Осталось: Scopus per-volume (нужен доступ).»
-- Пункт 5 — заменить целиком на:
-  «5. **EDBT WoS — \#24.** ✓ Закрыто (2026-12-16): \#24 не найдено в
-  авторском профиле WoS CC → не индексируется в WoS CC. Противоречивые
-  данные (tlooto.com) перевешаны первичным источником.»
-- Пункт 6 — заменить целиком на:
-  «6. **IPDPSW — \#39.** WoS-часть ✓ закрыта (2026-12-16): \#39 в WoS CC
-  (WOS:000689576200035; WoS называет площадку «IPDPS»). Осталось: Scopus
-  (проверяется отдельно).»
-- Коммит: `docs(14-S4): close §8.4 items 5 and 6 (WoS part), narrow item 4`
-
-### S5: Issue 14 чеклист + финальная верификация
-
-**Code:** репозиторий — только план-файл (mark done); issue 14 — чекбокс +
-комментарий.
-**Tests:** программная верификация (скрипт ниже, ephemeral — в /tmp, в
-репозиторий НЕ коммитится).
-**Docs:** none — чистый контент.
+**Code:** `docs/dissertation/publications.md` — §8.3 (24 строки), §8.4 (пункт 4,
+пункты 5–6, нумерация). Строка `\#55` (добавлена в S2) НЕ меняется.
+**Tests:** none. **Docs:** none.
 
 **Spec:**
-- Тело issue 14: отметить чекбокс EDBT:
-  `- [ ] **EDBT WoS — \`#24\`**: данные противоречивы (tlooto.com: «No Web of Science category data») — проверить в WoS.`
-  → `- [x] **EDBT WoS — \`#24\`**: …` (текст без изменений, только `[x]`).
-  Чекбоксы «LNCS per-volume Scopus» и «IPDPSW» НЕ отмечать (Scopus —
-  пользователь проверяет отдельно).
-- Комментарий на issue 14: краткий итог (что обновлено: §8.1/§8.2/§8.3/§8.4,
-  24 WOS ID, закрытые пункты 5 и 6 (WoS-часть), опровергнутые перегенерализации
-  #41/#45/#46, 10 исправленных вердиктов; Scopus остаётся открытым).
-- Верификация (python, /tmp):
-  1. `tasks/data/venues_wos.json`: парсится, 24 записи, wos_id уникальны,
-     множество pub = {4, 9, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 27, 29,
-     30, 32, 33, 35, 36, 39, 44, 47, 48, 49}.
-  2. Все 24 WOS ID присутствуют в `docs/dissertation/publications.md`.
-  3. §8.2: 35 строк таблицы; каждая строка даёт ровно 15 полей при разбиении
-     по `|`; 35 целевых текстов столбца WoS CC (из спеки S2) присутствуют
-     ровно по одному разу.
-  4. §8.3: 49 строк; 18 целевых компактных строк (из спеки S3) присутствуют
-     ровно по одному разу.
-  5. §8.4: пункты 5 и 6 содержат «Закрыто»/«закрыта»; пункт 4 содержит
-     «WoS-часть закрыта».
-  6. Стиль: нет trailing whitespace; один финальный newline; нет bare `#n`
-     (regex `(?<![A-Za-z0-9_\\`])#\d+` вне code-spans — только настоящие
-     issue-ссылки `issue #5`); нет двойных backticks.
-  7. Счётчики: 49 = 42 + 7; 35 = 13 + 20 + 2 (строки §8.2).
-- Коммит: `docs(14-S5): tick EDBT checkbox in issue 14, mark all subtasks done`
-  (план-файл со всеми [done]-метками).
+- §8.3 — точные целевые тексты ячейки «Категории (компактно)» (24 строки;
+  остальные 25 строк НЕ меняются):
+  1. `\#1*`: `конф.; Scopus✓ (ORCID, 2026-12-16); WoS✗ (не найдено в авторском профиле, 2026-12-16)`
+  2. `\#2*`: то же, что `\#1*`
+  3. `\#4*`: `конф. (российская); Scopus✓ (ORCID, 2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  4. `\#5`: `конф.; Scopus✓ (ORCID, 2026-12-16); WoS✗ (не найдено в авторском профиле, 2026-12-16)`
+  5. `\#9`: `конф.; Scopus✓ (ORCID, 2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  6. `\#11`: `конф. (российская); Scopus✓ (ORCID, 2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  7. `\#12`: `воркшоп; Scopus✓ (ORCID, 2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  8. `\#13`: `конф.; Scopus✓ (ORCID, 2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  9. `\#16`: то же, что `\#12`
+  10. `\#18`: то же, что `\#12`
+  11. `\#19`: `конф.; Scopus✓ (ORCID, ADBIS 2020, 2026-12-16); WoS✓ (ADBIS 2020 — авторский профиль, 2026-12-16)`
+  12. `\#20`: `воркшоп; Scopus✓ (ORCID, 2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  13. `\#22`: то же, что `\#12`
+  14. `\#24`: `конф.; Scopus✓ (ORCID, 2026-12-16; Q3, CiteScore 2.4); WoS✗ (не найдено в авторском профиле, 2026-12-16)`
+  15. `\#29`: `воркшоп; Scopus: не найдено (2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  16. `\#32`: `конф.; Scopus✓ (ORCID, 2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  17. `\#35`: то же, что `\#32`
+  18. `\#37`: `конф. (российская); Scopus✓ (ORCID, 2026-12-16); WoS✗ (не найдено в авторском профиле, 2026-12-16)`
+  19. `\#39`: `воркшоп; Scopus✓ (ORCID, 2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  20. `\#41`: `конф. (российская); Scopus: ручная проверка; WoS✗ (не найдено в авторском профиле, 2026-12-16)`
+  21. `\#44`: `конф.; Scopus✓ (ORCID, 2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+  22. `\#45`: `конф.; Scopus✓ (ORCID, 2026-12-16); WoS✗ (не найдено в авторском профиле, 2026-12-16)`
+  23. `\#46`: то же, что `\#45`
+  24. `\#49`: `воркшоп; Scopus: не найдено (2026-12-16); WoS✓ (авторский профиль, 2026-12-16)`
+- §8.4:
+  1. Пункт 4 — переписать (остаётся открытым только `\#41`):
+     `4. **LNCS per-volume Scopus — \#41.** Серия LNCS подаётся в CPCI (Clarivate) — link.springer.com/series/558 (первичный источник). \#32, \#35, \#45, \#46 закрыты: выгрузка ORCID (issue 14, comment 7772175229, 2026-12-16) — записи «via Scopus». \#41 открыт: ORCID-запись Crossref-only (не отрицание). Закрытие: ручная проверка в Scopus (нужен доступ).`
+  2. Пункты 5 (EDBT WoS) и 6 (IPDPSW) — УДАЛИТЬ из нумерованного списка и
+     перенести в новый подраздел в КОНЦЕ §8.4 (после пункта 10):
+     `#### Закрыто в issue 14 (2026-12-16)
+     
+     - **EDBT WoS — \#24 (бывший пункт 5).** Не найдено в авторском профиле WoS CC (24 записи, comment 7771513373) → EDBT 2021 не индексируется в WoS CC; данные tlooto.com перевешаны.
+     - **IPDPSW — \#39 (бывший пункт 6).** WoS CC ✓ (WOS:000689576200035, авторский профиль; WoS называет площадку «IPDPS»); Scopus ✓ (выгрузка ORCID, comment 7772175229).`
+  3. Перенумерация: бывшие пункты 7–10 → 5–8. В пункте RSCI (бывший 8 → новый
+     6): `20 конференций` → `21 конференция`.
+- Коммит: `docs(14-S4): update §8.3 compact rows, close §8.4 items (EDBT, IPDPSW, LNCS-Scopus)`
+
+### S5: issue 14 чекбоксы + summary-комментарий + финальная верификация
+
+**Code:** none (только GitHub). **Tests:** финальная программная верификация.
+**Docs:** none.
+
+**Spec:**
+1. Issue 14 body (PATCH, точные замены):
+   - `- [ ] **EDBT WoS — \`#24\`**: данные противоречивы (tlooto.com: «No Web of Science category data») — проверить в WoS.` →
+     `- [x] **EDBT WoS — \`#24\`**: закрыто (2026-12-16): не найдено в авторском профиле WoS CC (24 записи) → EDBT 2021 не индексируется в WoS CC; данные tlooto.com перевешаны.`
+   - `- [ ] **IPDPSW — \`#39\`**: статус workshop-proceedings в Scopus/WoS (основной IPDPS индексируется).` →
+     `- [x] **IPDPSW — \`#39\`**: закрыто (2026-12-16): WoS CC ✓ (WOS:000689576200035, авторский профиль; WoS называет площадку «IPDPS»); Scopus ✓ (выгрузка ORCID).`
+   - `- [ ] **LNCS per-volume Scopus — \`#32\`, \`#35\`, \`#41\`, \`#45\`, \`#46\`**: проверить конкретные тома в Scopus (серия подаётся в CPCI — link.springer.com/series/558).` →
+     `- [ ] **LNCS per-volume Scopus — \`#41\`**: \`#32\`, \`#35\`, \`#45\`, \`#46\` закрыты выгрузкой ORCID (2026-12-16); \`#41\` — ORCID-запись Crossref-only, нужна ручная проверка в Scopus.`
+   - `eLibrary (core) — все 35 площадок` → `eLibrary (core) — все 36 площадок`;
+     `RSCI для конференций — 20 конференций` → `RSCI для конференций — 21 конференция`.
+2. Summary-комментарий на issue 14 (структура):
+   - WoS CC: 24 подтверждённые записи (comment 7771513373) → 13 площадок ✓
+     (10 «не найдено» исправлены, 3 «не проверено» закрыты, 10 существующих ✓
+     подтверждены WOS ID), 26 sourced-отрицаний; ADBIS-противоречие разрешено
+     (2020 ✓ / 2024 ✗ — разные тома); перегенерализации LNCS→CPCI опровергнуты
+     для PCT 2025 и CMBB 2020.
+   - Scopus (ORCID, comment 7772175229): 38 работ = 33 «via Scopus» (Scopus✓:
+     14 новых + 11 подтверждённых + 3 EXCLUDED + 4 препринта) + 5 Crossref-only
+     (без изменений: `#29 #30 #40 #41 #42`).
+   - `#55` (PhD@VLDB 2021, CEUR Vol-2971): FP → COUNTABLE (решение
+     пользователя; ORCID-подтверждение).
+   - Новые счётчики: 43 COUNTABLE / 15 FP / 55 пронумерованных / 74 всего;
+     §8: 50 публикаций, 36 площадок (13ж + 21к + 2).
+   - Закрыто: EDBT WoS, IPDPSW, LNCS-Scopus (`#32 #35 #45 #46`).
+   - Остаётся открытым: eLibrary-core (36), RSCI-for-conf (21+2), ВАК-gap
+     2013–2015, «издание уточнить» (`#38 #43 #53`), `#41` Scopus, `#33/#52`
+     имена (решение пользователя), `#54` DOI, MJL API (опционально).
+   - Снапшоты: `tasks/data/venues_wos.json` (24), `tasks/data/venues_orcid.json`
+     (38).
+3. Финальная программная верификация (скрипт, парсит publications.md):
+   - `## 3. Зачётный набор (43)`; §3.1 заголовок `— 23` и 23 строки таблицы;
+     §5.1 `— FP (15)` и 15 строк; §7: 23/3/3/5/9, Итого 43, COUNTABLE 43,
+     FP 15, Всего 74, `Проверка: 23 + 3 + 3 + 5 + 9 = 43`, сверка `55
+     пронумерованных + 15 FP + 4 NP` и `43 + 7 + 5 + 15 + 4 = 74`; шапка:
+     `55 пронумерованные строки + 15 FP`; bib-таблица: `(23)`, `authorconf —
+     13`, `authorconf — 24`, `(сумма 43)`.
+   - §8 intro: `50 публикаций (43 COUNTABLE + 7 EXCLUDED)`; §8.2 intro: `36
+     площадок за 50 публикациями: 13 журналов + 21 конференция + 2
+     неизвестные`; §8.2 таблица — 36 строк данных; проверка `13 + 21 + 2 = 36`
+     и `20 (журналы) + 28 (конференции) + 2 (неизвестные) = 50`; §8.3 intro:
+     `50 публикаций`; §8.3 таблица — 50 строк данных; §8.4 пункт 1: `36
+     площадок` / `36 строках`; §8.4: 8 нумерованных пунктов + подраздел
+     «Закрыто в issue 14».
+   - Отсутствуют артефакты: `Зачётный набор (42)`, `FP (16)`, `49 публикаций`,
+     `35 площадок`, `54 пронумерованные`, `сумма 42`, `COUNTABLE | **42**`.
+   - Каждая строка §8.3 ссылается на площадку, существующую в §8.2 (по
+     колонке «Публикации» §8.2).
+4. Re-sync зеркала плана (comment 7772115901) — см. раздел «Зеркало плана».
+5. Push: `git fetch origin` → при наличии новых коммитов на
+   `origin/feature/14-wos-cc-confirmation` — `git rebase` (issue 3 пушит
+   параллельно) → `git push origin feature/14-wos-cc-confirmation`.
 
 ## Зеркало плана (вручную)
 
@@ -301,8 +470,5 @@
 
 ```bash
 BODY="$(printf '%s\n' '<!-- detailed-plan -->' "$(cat tasks/task14_detailed_plan.md)")"
-gh api -X PATCH repos/gsvgit/Russian-Phd-LaTeX-Dissertation-Template/issues/comments/<CID> -f "body=$BODY"
+gh api -X PATCH repos/gsvgit/Russian-Phd-LaTeX-Dissertation-Template/issues/comments/7772115901 -f "body=$BODY"
 ```
-
-(CID первого зеркала — в отчёте S1; при отсутствии комментария — создать:
-`gh issue comment 14 --body "$BODY"`.)
