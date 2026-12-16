@@ -370,3 +370,86 @@ citations.
 - Стиль: 4-space indent, без trailing whitespace, LF, UTF-8, один финальный
   newline.
 - Коммиты: один на подзадачу, один идентификатор `7-S<n>`.
+
+## Design Notes (discovered during implementation)
+
+### Подтверждённый дизайн (issue 7)
+
+- Записи `author.bib` — только экспорт из источников (USER GUIDANCE
+  2026-12-16): приоритет — страницы издателей, затем doi2bib.org, затем
+  Crossref API. Минимальные правки экспорта допускались по плану S2 (тип
+  записи, ключ, недостающие поля) — с фиксацией в `notes` манифеста.
+- Структура категорий — как в #6; сгруппированный список — только
+  автореферат (`BIBGROUPED=2`); диссертация — единый «Список литературы».
+- Верификация — полная матрица `make examples` (тронут
+  `common/characteristic.tex`): все сборки зелёные.
+
+### S5 заблокирован: bibtex8-сборки автореферата падают на новом `author.bib`
+
+- **Blocked Subtasks**: S5 (финальная верификация). S1–S4 выполнены и
+  закоммичены. Дефолтная сборка (xelatex+biber) зелёная; в матрице
+  `make examples` (126 сборок) зелёные 108, красные 18 — все красные это
+  bibtex-сборки автореферата (2 на комбинацию шрифтов × 9).
+- **Root Cause (fatal)**: запись `TyulyandinEtAl:SEIM2021` (`\#37`, экспорт
+  CEUR Vol-2953) содержит `crossref = {SEIM2021}` — ссылку на запись
+  proceedings-тома, которой нет ни в одной нашей базе. bibtex8 считает
+  dangling crossref ошибкой:
+  ```
+  A bad cross reference---entry "TyulyandinEtAl:SEIM2021"
+  refers to entry "SEIM2021", which doesn't exist
+  (There was 1 error message)
+  Collected error summary (may duplicate other messages):
+    bibtex synopsis_pdflatex_cm_bibtex: Bibtex errors: See file
+    'synopsis_pdflatex_cm_bibtex.blg'
+  make[1]: *** [Makefile:95: synopsis] Error 12
+  ```
+  Автореферат `\nocite`'ит все 45 ключей (S2), поэтому bibtex8 обрабатывает
+  все записи `author.bib`. Диссертация в bibtex8-режиме не падает:
+  `\autocite` — no-op (`biblio/predefined.tex`), авторские ключи не
+  цитируются, bibtex8 записи не видит. Проверено: на базовой ветке
+  (196f820) bibtex-сборка автореферата зелёная — регрессия введена
+  контентом S2, а не шаблоном или окружением.
+- **Root Cause (warnings, не fatale)**: 7 записей с `month=June` и 1 с
+  `month=Sept` — нестандартные для bibtex8 месяцы (стандарт: `jun`, `sep`):
+  `Warning--string name "june" is undefined` (×7 на сборку) и `... "sept"
+  ...` (×1). Месяц в выводе bibtex8 теряется. По AGENTS.md предупреждения
+  допустимы, ошибки — нет.
+- **Подводный камень матрицы**: в рецептах `examples.mk` сборка и
+  `clean-target` разделены `;`, поэтому упавшая сборка НЕ делает `make
+  examples` ненулевой (exit 0 при 18 падениях). Зелёность матрицы
+  проверяется по логам, а не по коду возврата.
+- **Approaches Tried**:
+  - Полный прогон `make examples` (126 сборок): 108 зелёных, 18 красных.
+  - Контрольная bibtex-сборка автореферата на базовой ветке (worktree,
+    196f820) — зелёная: причина в контенте `author.bib`, а не в
+    шаблоне/окружении.
+  - Инвентаризация bibtex8-опасностей в `author.bib`: единственный
+    `crossref` — строка 207; нестандартные месяцы — только `June` (×7) и
+    `Sept` (×1); остальные значения (`Jan`, `Feb`, `Apr`, `May`, `Aug`,
+    `Oct`, `Dec`) — стандартные.
+  - Исправление `author.bib` (удаление/нормализация) НЕ выполнялось:
+    ограничение S5 — только `publications.md` и план; реальные дефекты —
+    через Blocked Work Protocol.
+- **Remaining Work** (после решения пользователя):
+  1. Fatal: устранить dangling crossref в `TyulyandinEtAl:SEIM2021`.
+     Варианты: (a) удалить поле `crossref` — `booktitle` уже содержит
+     название proceedings (минимальная правка контента, зафиксировать в
+     `notes` манифеста); (b) оставить экспорт как есть и сделать
+     bibtex8-путь шаблона толерантным к dangling crossref (изменение слоя
+     шаблона — отдельная задача).
+  2. Warnings (по решению): нормализовать `month=June` → `jun`,
+     `month=Sept` → `sep` (корректно и для biber) либо принять
+     предупреждения (AGENTS.md их допускает).
+  3. Перезапустить `make examples` до полной зелени (проверять по логам,
+     см. «Подводный камень матрицы»).
+  4. Завершить S5: summary-комментарий на issue 7, mark-done,
+     `Closes #7`.
+  5. Применить подготовленную (НЕ закоммиченную) правку
+     `docs/dissertation/publications.md` §7: заметка «`\#38`, `\#43`,
+     `\#53` — вне `author.bib`…» заменена на «`\#43` — вне `author.bib` до
+     закрытия «издание уточнить» (issue 14); `\#38`, `\#53` — просто
+     доклады (§5.3), в зачётный набор не входят» (найдено верификацией
+     родителя; лежит в рабочем дереве).
+- **Unresolved Items**: `\todo` в контенте нет. Незакоммичена одна
+  подготовленная строка в `publications.md` §7 (Remaining Work 5) — по
+  протоколу частичная работа не коммитится.
