@@ -1,0 +1,318 @@
+{
+    "description": "Выгрузка авторского профиля ORCID (0000-0002-7966-0698, Scopus Author ID 57218242144), 38 работ (issue 14, 2026-12-16). 33 записи с источником «via Scopus - Elsevier» (Scopus-подтверждение), 5 — «Crossref». Правило пользователя: «via Scopus» ⇒ Scopus✓ (однонаправленно); «Crossref» (не via Scopus) ⇒ без изменений (не отрицание). Запись #55 (CEUR Vol-2971) переклассифицирована из FP в COUNTABLE по решению пользователя.",
+    "retrieved": "2026-12-16",
+    "source": {
+        "method": "выгрузка авторского профиля ORCID (Activities → Works)",
+        "orcid": "0000-0002-7966-0698",
+        "scopus_author_id": "57218242144",
+        "recorded_in": "issue 14, comment 7772175229",
+        "url": "https://github.com/gsvgit/Russian-Phd-LaTeX-Dissertation-Template/issues/14#issuecomment-7772175229"
+    },
+    "rule": "«via Scopus» ⇒ Scopus✓ (подтверждение); «Crossref» (не via Scopus) ⇒ без изменений (не отрицание)",
+    "records": [
+        {
+            "pub": 1,
+            "title": "GLR-based abstract parsing",
+            "date": "2013",
+            "doi": "10.1145/2556610.2556616",
+            "eid": "2-s2.0-84894600163",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 2,
+            "title": "String-embedded language support in integrated development environment",
+            "date": "2014",
+            "doi": "10.1145/2687233.2687247",
+            "eid": "2-s2.0-84984994802",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 4,
+            "title": "Relaxed parsing of regular approximations of string-embedded languages",
+            "date": "2016",
+            "doi": "10.1007/978-3-319-41579-6_22",
+            "eid": "2-s2.0-84978955012",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 5,
+            "title": "On development of static analysis tools for string-embedded languages",
+            "date": "2015",
+            "doi": "10.1145/2855667.2855672",
+            "eid": "2-s2.0-84976319530",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 9,
+            "title": "Context-free path querying with structural representation of result",
+            "date": "2017",
+            "doi": "10.1145/3166094.3166104",
+            "eid": "2-s2.0-85041122514",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 10,
+            "title": "Context-Free Path Querying by Matrix Multiplication",
+            "date": "2017",
+            "doi": "10.48550/arXiv.1707.01007",
+            "eid": "2-s2.0-85149723440",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 11,
+            "title": "Extended context-free grammars parsing with generalized LL",
+            "date": "2018",
+            "doi": "10.1007/978-3-319-71734-0_3",
+            "eid": "2-s2.0-85040222352",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 12,
+            "title": "Context-free path querying by matrix multiplication",
+            "date": "2018",
+            "doi": "10.1145/3210259.3210264",
+            "eid": "2-s2.0-85050280638",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 13,
+            "title": "Parser combinators for context-free path querying",
+            "date": "2018",
+            "doi": "10.1145/3241653.3241655",
+            "eid": "2-s2.0-85056744255",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 15,
+            "title": "Path Querying with Conjunctive Grammars by Matrix Multiplication",
+            "date": "2019",
+            "doi": "10.1134/S0361768819070041",
+            "eid": "2-s2.0-85076473892",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 16,
+            "title": "Evaluation of the context-free path querying algorithm based on matrix multiplication",
+            "date": "2019",
+            "doi": "10.1145/3327964.3328503",
+            "eid": "2-s2.0-85074447325",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 18,
+            "title": "Context-free path querying with single-path semantics by matrix multiplication",
+            "date": "2020",
+            "doi": "10.1145/3398682.3399163",
+            "eid": "2-s2.0-85091198350",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 19,
+            "title": "Context-Free Path Querying by Kronecker Product",
+            "date": "2020",
+            "doi": "10.1007/978-3-030-54832-2_6",
+            "eid": "2-s2.0-85090095406",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 20,
+            "title": "Recursive Expressions for SPARQL Property Paths",
+            "date": "2020",
+            "doi": "10.1007/978-3-030-55814-7_6",
+            "eid": "2-s2.0-85090096640",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 21,
+            "title": "Path Querying on Acyclic Graphs Using Boolean Grammars",
+            "date": "2021",
+            "doi": "10.1134/S036176882008006X",
+            "eid": "2-s2.0-85101623229",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 22,
+            "title": "Context-free path querying with all-path semantics by matrix multiplication",
+            "date": "2021",
+            "doi": "10.1145/3461837.3464513",
+            "eid": "2-s2.0-85109863153",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 23,
+            "title": "Context-free path querying with all-path semantics using matrices with sets of intermediate vertices",
+            "date": "2021",
+            "doi": "10.17586/2226-1494-2021-21-4-499-505",
+            "eid": "2-s2.0-85116029549",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 24,
+            "title": "Multiple-source context-free path querying in terms of Linear Algebra",
+            "date": "2021",
+            "doi": "10.5441/002/edbt.2021.56",
+            "eid": "2-s2.0-85110011618",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 25,
+            "title": "One algorithm to evaluate them all: Unified linear algebra based approach to evaluate both regular and context-free path queries",
+            "date": "2021",
+            "doi": "10.48550/arxiv.2103.14688",
+            "eid": "2-s2.0-85170134004",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 26,
+            "title": "Multiple context-free path querying by matrix multiplication,Решение задачи достижимости в графе с заданными ограничениями в виде многокомпонентной контекстно-свободной грамматики с использованием умножения матриц",
+            "date": "2023",
+            "doi": "10.17586/2226-1494-2023-23-2-271-278",
+            "eid": "2-s2.0-85164809677",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 27,
+            "title": "GLL-based Context-Free Path Querying for Neo4j",
+            "date": "2023",
+            "doi": "10.48550/arXiv.2312.11925",
+            "eid": "2-s2.0-85181476521",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 28,
+            "title": "Single-Source Regular Path Querying in Terms of Linear Algebra",
+            "date": "2024",
+            "doi": "10.48550/arXiv.2412.10287",
+            "eid": "2-s2.0-85213474443",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 29,
+            "title": "Universal High-Performance CFL-Reachability via Matrix Multiplication",
+            "date": "2025",
+            "doi": "10.1145/3735544.3735585",
+            "eid": "",
+            "source": "Crossref"
+        },
+        {
+            "pub": 30,
+            "title": "FastMatrixCFPQ: an efficient linear-algebra-based approach to CFL-reachability",
+            "date": "2026",
+            "doi": "10.1007/s10009-026-00864-y",
+            "eid": "",
+            "source": "Crossref"
+        },
+        {
+            "pub": 31,
+            "title": "Rational index of bounded-oscillation languages",
+            "date": "2020",
+            "doi": "10.48550/arxiv.2012.03567",
+            "eid": "2-s2.0-85181600368",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 32,
+            "title": "Rational Index of Languages with Bounded Dimension of Parse Trees",
+            "date": "2022",
+            "doi": "10.1007/978-3-031-05578-2_21",
+            "eid": "2-s2.0-85130210888",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 33,
+            "title": "Rational Index of Languages Defined by Grammars with Bounded Dimension of Parse Trees",
+            "date": "2024",
+            "doi": "10.1007/s00224-023-10159-3",
+            "eid": "2-s2.0-85180195382",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 35,
+            "title": "Bar-Hillel Theorem Mechanization in Coq",
+            "date": "2019",
+            "doi": "10.1007/978-3-662-59533-6_17",
+            "eid": "2-s2.0-85068615424",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 36,
+            "title": "Optimizing GPU programs by partial evaluation",
+            "date": "2020",
+            "doi": "10.1145/3332466.3374507",
+            "eid": "2-s2.0-85082389104",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 37,
+            "title": "Viterbi algorithm specialization using linear algebra",
+            "date": "2021",
+            "doi": "",
+            "eid": "2-s2.0-85116288209",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 39,
+            "title": "SPbLA: The Library of GPGPU-Powered Sparse Boolean Linear Algebra Operations",
+            "date": "2021",
+            "doi": "10.1109/IPDPSW52791.2021.00049",
+            "eid": "2-s2.0-85114407389",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 40,
+            "title": "SPbLA: The Library of GPGPU-powered Sparse Boolean Linear Algebra Operations",
+            "date": "2022",
+            "doi": "10.21105/joss.03743",
+            "eid": "",
+            "source": "Crossref"
+        },
+        {
+            "pub": 41,
+            "title": "Brahma.FSharp: Power of Functional Programming to Create Portable GPGPU-Enabled.NET Applications",
+            "date": "2026",
+            "doi": "10.1007/978-3-032-06751-7_4",
+            "eid": "",
+            "source": "Crossref"
+        },
+        {
+            "pub": 42,
+            "title": "GraphBLAS-like API Design in Functional Style",
+            "date": "2026",
+            "doi": "10.32603/2071-2340-2026-1-105-114",
+            "eid": "",
+            "source": "Crossref"
+        },
+        {
+            "pub": 44,
+            "title": "The composition of dense neural networks and formal grammars for secondary structure analysis",
+            "date": "2019",
+            "doi": "10.5220/0007472302340241",
+            "eid": "2-s2.0-85064687958",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 45,
+            "title": "On secondary structure analysis by using formal grammars and artificial neural networks",
+            "date": "2020",
+            "doi": "10.1007/978-3-030-63061-4_18",
+            "eid": "2-s2.0-85098266756",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 46,
+            "title": "Modification of valiant’s parsing algorithm for the string-searching problem",
+            "date": "2020",
+            "doi": "10.1007/978-3-030-63061-4_17",
+            "eid": "2-s2.0-85098283704",
+            "source": "via Scopus"
+        },
+        {
+            "pub": 55,
+            "title": "Context-free path querying in terms of linear algebra",
+            "date": "2021",
+            "doi": "",
+            "eid": "2-s2.0-85117032976",
+            "source": "via Scopus"
+        }
+    ]
+}
