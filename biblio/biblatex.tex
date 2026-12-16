@@ -995,6 +995,188 @@ sorting=none,% настройка сортировки списка литера
     \printbibliography[heading=pubsubgroup, section=0, keyword=biblioauthorother,  title=\bibtitleauthorother,resetnumbers=false]% Прочие работы автора
 }
 
+% Вариант вывода печатных работ автора, сгруппированных по структуре,
+% ожидаемой диссертационным советом СПбГУ: вложенные группы
+% «категория издания → журнальные/конференционные».
+% Пустые категории и подразделы не печатаются (подавление по счётчикам,
+% заполненным невидимой библиографией в common/characteristic.tex).
+% Порядок команд `\printbibliography` должен соответствовать порядку в файле common/characteristic.tex
+% Счётчик-временка \spbuCatSumCnt — сумма счётчиков двух подразделов категории:
+% `\ifnum` в используемой версии TeX не поддерживает арифметику в условии
+% (см. Design Notes в tasks/detailed_plan.md), поэтому сумма считается через `\advance`.
+\newcount\spbuCatSumCnt
+\newcommand*{\insertbiblioauthorgroupedspbu}{
+    \section*{\bibtitleauthor}
+    % Перечень ВАК, категория К1
+    \spbuCatSumCnt=\value{citeauthorvakK1journal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorvakK1conf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorvakKI}\par
+        \ifnum \value{citeauthorvakK1journal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \ifsynopsis
+            \printbibliography[heading=nobibheading, section=0, filter=vakK1journal, resetnumbers=true]
+            \else
+            \printbibliography[heading=nobibheading, section=0, filter=vakK1journal, resetnumbers=false]
+            \fi
+        \fi
+        \ifnum \value{citeauthorvakK1conf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=vakK1conf, resetnumbers=false]
+        \fi
+    \fi
+    % Перечень ВАК, категория К2
+    \spbuCatSumCnt=\value{citeauthorvakK2journal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorvakK2conf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorvakKII}\par
+        \ifnum \value{citeauthorvakK2journal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=vakK2journal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorvakK2conf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=vakK2conf, resetnumbers=false]
+        \fi
+    \fi
+    % Перечень ВАК, категория К3
+    \spbuCatSumCnt=\value{citeauthorvakK3journal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorvakK3conf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorvakKIII}\par
+        \ifnum \value{citeauthorvakK3journal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=vakK3journal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorvakK3conf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=vakK3conf, resetnumbers=false]
+        \fi
+    \fi
+    % Белый список, уровень 1 (К1)
+    \spbuCatSumCnt=\value{citeauthorwlK1journal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorwlK1conf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorwlKI}\par
+        \ifnum \value{citeauthorwlK1journal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wlK1journal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorwlK1conf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wlK1conf, resetnumbers=false]
+        \fi
+    \fi
+    % Белый список, уровень 2 (К2)
+    \spbuCatSumCnt=\value{citeauthorwlK2journal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorwlK2conf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorwlKII}\par
+        \ifnum \value{citeauthorwlK2journal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wlK2journal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorwlK2conf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wlK2conf, resetnumbers=false]
+        \fi
+    \fi
+    % Белый список, уровень 3 (К3)
+    \spbuCatSumCnt=\value{citeauthorwlK3journal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorwlK3conf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorwlKIII}\par
+        \ifnum \value{citeauthorwlK3journal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wlK3journal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorwlK3conf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wlK3conf, resetnumbers=false]
+        \fi
+    \fi
+    % Белый список, уровень 4 (К4)
+    \spbuCatSumCnt=\value{citeauthorwlK4journal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorwlK4conf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorwlKIV}\par
+        \ifnum \value{citeauthorwlK4journal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wlK4journal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorwlK4conf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wlK4conf, resetnumbers=false]
+        \fi
+    \fi
+    % Издания, индексируемые RSCI
+    \spbuCatSumCnt=\value{citeauthorrscijournal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorrsciconf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorrsci}\par
+        \ifnum \value{citeauthorrscijournal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=rscijournal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorrsciconf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=rsciconf, resetnumbers=false]
+        \fi
+    \fi
+    % Издания, индексируемые Scopus
+    \spbuCatSumCnt=\value{citeauthorscopusjournal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorscopusconf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorscopus}\par
+        \ifnum \value{citeauthorscopusjournal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=scopusjournal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorscopusconf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=scopusconf, resetnumbers=false]
+        \fi
+    \fi
+    % Издания, индексируемые Web of Science
+    \spbuCatSumCnt=\value{citeauthorwosjournal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorwosconf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorwos}\par
+        \ifnum \value{citeauthorwosjournal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wosjournal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorwosconf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=wosconf, resetnumbers=false]
+        \fi
+    \fi
+    % Патенты
+    \ifnum \value{citeauthorpatent}>0
+        \noindent\textbf{\bibtitleauthorpatent}\par
+        \printbibliography[heading=nobibheading, section=0, keyword=biblioauthorpatent, resetnumbers=false]
+    \fi
+    % Зарегистрированные программы для ЭВМ
+    \ifnum \value{citeauthorprogram}>0
+        \noindent\textbf{\bibtitleauthorprogram}\par
+        \printbibliography[heading=nobibheading, section=0, keyword=biblioauthorprogram, resetnumbers=false]
+    \fi
+    % Прочие издания
+    \spbuCatSumCnt=\value{citeauthorotherjournal}\relax
+    \advance\spbuCatSumCnt by \value{citeauthorotherconf}\relax
+    \ifnum \spbuCatSumCnt>0
+        \noindent\textbf{\bibtitleauthorother}\par
+        \ifnum \value{citeauthorotherjournal}>0
+            \noindent\textit{\bibtitlejournal}\par
+            \printbibliography[heading=nobibheading, section=0, filter=otherjournal, resetnumbers=false]
+        \fi
+        \ifnum \value{citeauthorotherconf}>0
+            \noindent\textit{\bibtitleconf}\par
+            \printbibliography[heading=nobibheading, section=0, filter=otherconf, resetnumbers=false]
+        \fi
+    \fi
+}
+
 \newcommand*{\insertbiblioexternal}{
     \printbibliography[heading=pubgroup,    section=0, keyword=biblioexternal,     title=\bibtitlefull]
 }
