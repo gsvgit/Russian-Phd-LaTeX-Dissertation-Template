@@ -344,7 +344,7 @@ sudo bash ./install.sh
 * `make pdflatex` сборка полной версии с движком `pdflatex` (несколько
   быстрее для автореферата, чем `xelatex`, движок для библиографии в
   соответствии с настройками
-  [`setup.tex`](../common/setup.tex)).
+  [`setup.tex`](../../common/setup.tex)).
 
 Презентация может собираться собираться любым из трёх движков:
 `pdflatex`, `xelatex`, `lualatex`.
@@ -411,7 +411,7 @@ make compress-lowdpi
 Сжатый файл будет создан с суффиксом `*_lowdpi.pdf`
 
 По умолчанию, разрешение изображений снижается до 144 DPI. Изменить разрешение
-и другие нюансы можно путём редактирования файла [`compress.mk`](../compress.mk#L36-L60)
+и другие нюансы можно путём редактирования файла [`compress.mk`](../../compress.mk#L36-L60)
 
 Сжать произвольный pdf файл `somefile.pdf` можно командой:
 
@@ -429,7 +429,7 @@ make compress-lowdpi COMPRESS_FILE=somefile
 ```bash
 make compress-cmyk
 ```
-Принцип работы и возможные побочные эффекты описаны в [`compress.mk`](../compress.mk#L64-L143).
+Принцип работы и возможные побочные эффекты описаны в [`compress.mk`](../../compress.mk#L64-L143).
 
 ### Отчёт о времени сборки
 

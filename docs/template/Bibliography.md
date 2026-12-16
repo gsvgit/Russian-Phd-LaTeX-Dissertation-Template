@@ -53,14 +53,14 @@
 `biblatex-gost`](http://mirrors.ctan.org/macros/latex/contrib/biblatex-contrib/biblatex-gost/doc/biblatex-gost-examples.pdf).
 
 ## Назначение и размещение файлов с библиографией
-Файлы с библиографией расположены в папке [biblio/](../biblio/):
-* работы автора — [author.bib](../biblio/author.bib);
-* зарегистрированные патенты и программы для ЭВМ — [registered.bib](../biblio/reigstered.bib);
-* чужие работы, на которые автор ссылается — [external.bib](../biblio/external.bib).
+Файлы с библиографией расположены в папке [biblio/](../../biblio/):
+* работы автора — [author.bib](../../biblio/author.bib);
+* зарегистрированные патенты и программы для ЭВМ — [registered.bib](../../biblio/registered.bib);
+* чужие работы, на которые автор ссылается — [external.bib](../../biblio/external.bib).
 
 Кроме того, в этой же папке находится файл для автоматической проверки
 библиографической информации на возможные дубликаты —
-[check-bib-dupes-and-usage.py](../biblio/check-bib-dupes-and-usage.py)
+[check-bib-dupes-and-usage.py](../../biblio/check-bib-dupes-and-usage.py)
 Скрипт пытается найти повторяющиеся библиографические записи, которые внесены в
 файлы с разными тегами (такое может произойти, если у вас уже есть несколько
 публикаций, подготовленных в LaTeX. Их списки литературы могут пересекаться
@@ -224,7 +224,7 @@ BibTeX-стиль, который бы ему полностью соответ�
 близок к стандарту. Впрочем, при написании диссертации редко кто требует
 точного соответствия ГОСТ-у, лишь всё было оформлено красиво и однообразно.
 Если utf8gost71u.bst вас не устраивает, то вы можете выбрать любой другой стиль
-(из папки [BibTeX-Styles](../BibTeX-Styles/) или найденный в интернете). В файле
+(из папки [BibTeX-Styles](../../BibTeX-Styles/) или найденный в интернете). В файле
 biblio.bib аккуратно приведена вся библиография из ГОСТ Р 7.0.11–2011 и примеры
 всех типов документов на английском, так что вы можете попробовать все
 интересующие вас стили и увидеть, как каждый из них форматирует библиографию.
@@ -236,7 +236,7 @@ biblio.bib аккуратно приведена вся библиография
 с utf8 работать не будут. Соответствующим образом надо заполнять `*.bib`
 файл.
 * Подборка русских стилевых пакетов BibTeX под UTF-8 размещена в папке
-[BibTeX-Styles/](../BibTeX-Styles/).
+[BibTeX-Styles/](../../BibTeX-Styles/).
 
 #### ugost2008mod.bst
 Доработанный шаблон `ugost2008.bst`:
@@ -275,7 +275,7 @@ biblio.bib аккуратно приведена вся библиография
 В списке статей презентации не требуется соблюдение ГОСТ.
 Для экономии места на слайде можно убрать лишнюю информацию о статьях автора, оставив лишь самое
 необходимое.
-Для этого в файле [biblatex.tex/](../biblio/biblatex.tex)
+Для этого в файле [biblatex.tex/](../../biblio/biblatex.tex)
 находится *Список лишних полей в презентации*.
 В нём можно выбрать поля, которые требуется убрать из списка статей презентации.
 
@@ -315,7 +315,7 @@ I found no \citation commands---while reading file dissertation.aux
 Если нумерация списка литературы начинается с неправильного номера, то
 возможной причиной является старые версии используемых пакетов `biblatex` и
 `biber`. Решается обновлением пакетов, обновлением всей установки TeX, или
-можно в файле [biblatex.tex](../biblio/biblatex.tex) выставить в `false` или
+можно в файле [biblatex.tex](../../biblio/biblatex.tex) выставить в `false` или
 закомментировать опцию пакета `biblatex`:
 ```tex
 defernumbers=true,
@@ -328,7 +328,7 @@ defernumbers=true,
 Для правильной сортировки работ требуется:
 
 * откомментировать строку `defernumbers=true,` в файле
-[biblio/biblatex.tex](../biblio/biblatex.tex),
-* в файле [common/characteristic.tex](../common/characteristic.tex) вынести строку
+[biblio/biblatex.tex](../../biblio/biblatex.tex),
+* в файле [common/characteristic.tex](../../common/characteristic.tex) вынести строку
   `\printbibliography[heading=nobibheading,section=0,env=countexternal,keyword=biblioexternal]`
   за пределы условного оператора.
