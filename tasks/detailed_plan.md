@@ -87,7 +87,7 @@
 
 ## Subtasks
 
-### S1: Модель данных — поля, sourcemap, фильтры, счётчики + демо-разметка
+### S1: Модель данных — поля, sourcemap, фильтры, счётчики + демо-разметка [done] (135e5fe)
 
 **Code:** `biblio/biblatex.tex` — (1) в sourcemap после мапа `authorprogram`
 (~строка 218) добавить мап `authorrsci` → `,biblioauthorrsci`; (2) после
