@@ -297,7 +297,7 @@ RSCI ∪ Scopus ∪ WoS по 9 демо-записям, только `@article` 
   определён после S3 — `common/setup.tex`).
 - Старый вариант — побайтово без изменений (только перенесён в `\else`).
 
-### S5: Документация
+### S5: Документация [done] (2650f69)
 
 **Code:** `docs/template/Bibliography.md` — (1) секция полей (~строка 38):
 добавить `authorvakcat`, `authorwl`, `authorrsci` с описанием значений;
