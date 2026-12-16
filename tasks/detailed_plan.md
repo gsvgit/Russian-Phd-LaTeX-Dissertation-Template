@@ -108,7 +108,7 @@
   - `phd/Synopsis_content.tex` — без изменений (вне scope)
 - Содержимое документов не менять — только пути.
 
-### S3: New root README.md — thin entry point to the dissertation [ ]
+### S3: New root README.md — thin entry point to the dissertation [done] (dadb4bd)
 
 **Code:** `README.md` — переписать (русский), только навигация.
 
