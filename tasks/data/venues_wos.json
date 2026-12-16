@@ -1,0 +1,179 @@
+{
+    "description": "Подтверждённые в Web of Science Core Collection публикации автора publications.md §8 (issue 14, ручная проверка авторского профиля, 2026-12-16). 24 записи: 23 COUNTABLE + 1 EXCLUDED (#4). Количество цитирований намеренно не сохраняется (решение пользователя).",
+    "retrieved": "2026-12-16",
+    "source": {
+        "method": "ручная проверка авторского профиля WoS CC (My publication records, refined by Web of Science Core Collection)",
+        "recorded_in": "issue 14, comment 7771513373",
+        "url": "https://github.com/gsvgit/Russian-Phd-LaTeX-Dissertation-Template/issues/14#issuecomment-7771513373"
+    },
+    "records": [
+        {
+            "pub": 4,
+            "wos_id": "WOS:000387764200022",
+            "title": "Relaxed Parsing of Regular Approximations of String-Embedded Languages",
+            "date": "Jan 1, 2016",
+            "venue": "Lecture Notes in Computer Science"
+        },
+        {
+            "pub": 9,
+            "wos_id": "WOS:000456052300010",
+            "title": "Context-Free Path Querying with Structural Representation of Result",
+            "date": "Oct 20, 2017",
+            "venue": "Cee-secr: Proceedings of the Central & Eastern European Software Engineering Conference in Russia"
+        },
+        {
+            "pub": 11,
+            "wos_id": "WOS:000452830200003",
+            "title": "Extended Context-Free Grammars Parsing with Generalized LL",
+            "date": "Jan 1, 2018",
+            "venue": "Communications in Computer and Information Science"
+        },
+        {
+            "pub": 12,
+            "wos_id": "WOS:000693623900004",
+            "title": "Context-Free Path Querying by Matrix Multiplication",
+            "date": "Jun 10, 2018",
+            "venue": "Grades-nda: Proceedings of the Acm Sigmod Joint International Workshop on Graph Data Management Experiences & Systems (grades) and Network Data Analytics (nda) (grades-nda)"
+        },
+        {
+            "pub": 13,
+            "wos_id": "WOS:000511315000003",
+            "title": "Parser Combinators for Context-Free Path Querying",
+            "date": "Sep 28, 2018",
+            "venue": "Proceedings of the Acm Sigplan International Symposium on Scala (scala)"
+        },
+        {
+            "pub": 15,
+            "wos_id": "WOS:000510647600001",
+            "title": "Path Querying with Conjunctive Grammars by Matrix Multiplication",
+            "date": "Dec 1, 2019",
+            "venue": "Programming and Computer Software"
+        },
+        {
+            "pub": 16,
+            "wos_id": "WOS:000850512700012",
+            "title": "Evaluation of the Context-Free Path Querying Algorithm Based on Matrix Multiplication",
+            "date": "Jan 1, 2019",
+            "venue": "Proceedings of the Acm Sigmod Joint International Workshop on Graph Data Management Experiences & Systems (grades) and Network Data Analytics (nda)"
+        },
+        {
+            "pub": 18,
+            "wos_id": "WOS:001555816600005",
+            "title": "Context-Free Path Querying with Single-Path Semantics by Matrix Multiplication",
+            "date": "Jan 1, 2020",
+            "venue": "Proceedings of the Acm Sigmod Joint International Workshop on Graph Data Management Experiences and Network Data Analytics, Grades-nda"
+        },
+        {
+            "pub": 19,
+            "wos_id": "WOS:001352192700006",
+            "title": "Context-Free Path Querying by Kronecker Product",
+            "date": "Aug 17, 2020",
+            "venue": "Lecture Notes in Computer Science"
+        },
+        {
+            "pub": 20,
+            "wos_id": "WOS:001351052100006",
+            "title": "Recursive Expressions for SPARQL Property Paths",
+            "date": "Jan 1, 2020",
+            "venue": "Communications in Computer and Information Science"
+        },
+        {
+            "pub": 21,
+            "wos_id": "WOS:000620610400012",
+            "title": "Path Querying on Acyclic Graphs Using Boolean Grammars",
+            "date": "Jan 1, 2021",
+            "venue": "Programming and Computer Software"
+        },
+        {
+            "pub": 22,
+            "wos_id": "WOS:001555813100003",
+            "title": "Context-Free Path Querying with All-Path Semantics by Matrix Multiplication",
+            "date": "Jan 1, 2021",
+            "venue": "Proceedings of the Acm Sigmod Joint International Workshop on Graph Data Management Experiences & Systems and Network Data Analytics, Grades-nda"
+        },
+        {
+            "pub": 27,
+            "wos_id": "WOS:001893032500033",
+            "title": "GLL-based Context-Free Path Querying for Neo4j",
+            "date": "Jun 1, 2026",
+            "venue": "Lobachevskii Journal of Mathematics"
+        },
+        {
+            "pub": 29,
+            "wos_id": "WOS:001525120300005",
+            "title": "Universal High-Performance CFL-Reachability via Matrix Multiplication",
+            "date": "Jan 1, 2025",
+            "venue": "Proceedings of the Acm Sigplan International Workshop on the State of the Art in Program Analysis, Soap"
+        },
+        {
+            "pub": 30,
+            "wos_id": "WOS:001771849000001",
+            "title": "FastMatrixCFPQ: an efficient linear-algebra-based approach to CFL-reachability",
+            "date": "May 21, 2026",
+            "venue": "International Journal on Software Tools for Technology Transfer"
+        },
+        {
+            "pub": 32,
+            "wos_id": "WOS:000873662200021",
+            "title": "Rational Index of Languages with Bounded Dimension of Parse Trees",
+            "date": "Jan 1, 2022",
+            "venue": "Lecture Notes in Computer Science"
+        },
+        {
+            "pub": 33,
+            "wos_id": "WOS:001129620700001",
+            "title": "Rational Index of Languages Defined by Grammars with Bounded Dimension of Parse Trees",
+            "date": "Jun 1, 2024",
+            "venue": "Theory of Computing Systems"
+        },
+        {
+            "pub": 35,
+            "wos_id": "WOS:000885080600017",
+            "title": "Bar-Hillel Theorem Mechanization in Coq",
+            "date": "Jun 9, 2019",
+            "venue": "Lecture Notes in Computer Science"
+        },
+        {
+            "pub": 36,
+            "wos_id": "WOS:000564476500043",
+            "title": "Optimizing GPU Programs By Partial Evaluation",
+            "date": "Feb 19, 2020",
+            "venue": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP)"
+        },
+        {
+            "pub": 39,
+            "wos_id": "WOS:000689576200035",
+            "title": "SPbLA: The Library of GPGPU-Powered Sparse Boolean Linear Algebra Operations",
+            "date": "Jan 1, 2021",
+            "venue": "IEEE International Parallel and Distributed Processing Symposium (IPDPS)"
+        },
+        {
+            "pub": 44,
+            "wos_id": "WOS:000701532800023",
+            "title": "The Composition of Dense Neural Networks and Formal Grammars for Secondary Structure Analysis",
+            "date": "Feb 22, 2019",
+            "venue": "PROCEEDINGS OF THE INTERNATIONAL JOINT CONFERENCE ON BIOMEDICAL ENGINEERING SYSTEMS AND TECHNOLOGIES, VOL 3 (BIOINFORMATICS)"
+        },
+        {
+            "pub": 47,
+            "wos_id": "WOS:000496433600018",
+            "title": "Improved Architecture of Artificial Neural Network for Secondary Structure Analysis",
+            "date": "Nov 8, 2019",
+            "venue": "BMC Bioinformatics"
+        },
+        {
+            "pub": 48,
+            "wos_id": "WOS:000599499400016",
+            "title": "Secondary structure prediction by combination of formal grammars and neural networks",
+            "date": "Dec 17, 2020",
+            "venue": "BMC Bioinformatics"
+        },
+        {
+            "pub": 49,
+            "wos_id": "WOS:001701735000003",
+            "title": "PySymGym: An Infrastructure to Train AI-Powered Navigation Assistant for Symbolic Execution Engine",
+            "date": "Jan 1, 2025",
+            "venue": "Ieee/acm International Workshop on Advancing Static Analysis for Researchers and Industry Practitioners in Software Engineering, Static"
+        }
+    ]
+}
