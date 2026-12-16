@@ -77,46 +77,46 @@ OpenAlex/издателя перед публикацией. «?» = прове�
 
 | Площадка | Публикации (#, год) |
 |---|---|
-| Труды ИСП РАН | #7 (2016), #14 (2018), #17 (2019), #54 (2025) |
-| Системы и средства информатики | #8 (2016), #6 (2015, EXC) |
-| Programming and Computer Software | #15 (2019), #21 (2021) |
-| НТВИМО | #23 (2021), #26 (2023) |
-| Lobachevskii Journal of Mathematics | #27 (2026) |
-| Компьютерные инструменты в образовании | #42 (2026) |
-| Вестник университета. Сев.-Кавк. регион | #52 (2017) |
-| MAIS | #51 (2014, EXC) |
-| НТВ СПбГПУ (Информатика, телекоммуникации, управление) | #50 (2013, EXC) |
-| STTT | #30 (2026) |
-| Theory of Computing Systems | #33 (2024) |
-| JOSS | #40 (2022) |
-| BMC Bioinformatics | #47 (2019), #48 (2020) |
+| Труды ИСП РАН | `#7` (2016), `#14` (2018), `#17` (2019), `#54` (2025) |
+| Системы и средства информатики | `#8` (2016), `#6` (2015, EXC) |
+| Programming and Computer Software | `#15` (2019), `#21` (2021) |
+| НТВИМО | `#23` (2021), `#26` (2023) |
+| Lobachevskii Journal of Mathematics | `#27` (2026) |
+| Компьютерные инструменты в образовании | `#42` (2026) |
+| Вестник университета. Сев.-Кавк. регион | `#52` (2017) |
+| MAIS | `#51` (2014, EXC) |
+| НТВ СПбГПУ (Информатика, телекоммуникации, управление) | `#50` (2013, EXC) |
+| STTT | `#30` (2026) |
+| Theory of Computing Systems | `#33` (2024) |
+| JOSS | `#40` (2022) |
+| BMC Bioinformatics | `#47` (2019), `#48` (2020) |
 
 **Конференции (20):**
 
 | Площадка | Публикации (#, год) |
 |---|---|
-| CEE-SECR | #5 (2015), #9 (2017), #1 (2013, EXC), #2 (2014, EXC) |
-| CCIS «Средства и методы анализа программ» | #11 (2017) |
-| GDMM (GRADES/NDA) | #12 (2018), #16 (2019), #18 (2020), #22 (2021) |
-| ACM SIGPLAN Symposium on Scala | #13 (2018) |
-| ADBIS | #19 (2020) |
-| ADBIS/TPDL/EDA 2020 Common Workshops (CCIS 1260) | #20 (2020) |
-| EDBT | #24 (2021) |
-| SOAP | #29 (2025) |
-| DLT | #32 (2022) |
-| LLIWC | #35 (2019) |
-| PPoPP | #36 (2020) |
-| SEIM (CEUR Vol-2953) | #37 (2021) |
-| IPDPSW | #39 (2021) |
-| PCT (LNCS) | #41 (2025) |
-| BIOSYSTEMS | #44 (2019) |
-| CMBB (LNCS) | #45 (2020), #46 (2020) |
-| STATIC | #49 (2025) |
-| СиПроВер | #53 (2017) |
-| Spring/Summer Young Researchers' Colloquium on SE | #3 (2014, EXC) |
-| PSI 2015 (Ershov Memorial Conference) | #4 (2015, EXC) |
+| CEE-SECR | `#5` (2015), `#9` (2017), `#1` (2013, EXC), `#2` (2014, EXC) |
+| CCIS «Средства и методы анализа программ» | `#11` (2017) |
+| GDMM (GRADES/NDA) | `#12` (2018), `#16` (2019), `#18` (2020), `#22` (2021) |
+| ACM SIGPLAN Symposium on Scala | `#13` (2018) |
+| ADBIS | `#19` (2020) |
+| ADBIS/TPDL/EDA 2020 Common Workshops (CCIS 1260) | `#20` (2020) |
+| EDBT | `#24` (2021) |
+| SOAP | `#29` (2025) |
+| DLT | `#32` (2022) |
+| LLIWC | `#35` (2019) |
+| PPoPP | `#36` (2020) |
+| SEIM (CEUR Vol-2953) | `#37` (2021) |
+| IPDPSW | `#39` (2021) |
+| PCT (LNCS) | `#41` (2025) |
+| BIOSYSTEMS | `#44` (2019) |
+| CMBB (LNCS) | `#45` (2020), `#46` (2020) |
+| STATIC | `#49` (2025) |
+| СиПроВер | `#53` (2017) |
+| Spring/Summer Young Researchers' Colloquium on SE | `#3` (2014, EXC) |
+| PSI 2015 (Ershov Memorial Conference) | `#4` (2015, EXC) |
 
-**Неизвестные площадки (2):** #38, #43 («издание уточнить» — унаследовано от
+**Неизвестные площадки (2):** `#38`, `#43` («издание уточнить» — унаследовано от
 issue #5; тип площадки неизвестен).
 
 Проверка: 20 (журналы) + 27 (конференции) + 2 (неизвестные) = 49. ✓
@@ -151,7 +151,7 @@ eLibrary | ВАК | БС (K1–K4) | Q1–Q4 | Специальности (ВА�
   `tasks/data/venues_journalrank.json` (массив объектов journalrank; сырой
   46-МБ файл НЕ коммитить).
 - Строки 8.2: все 35 площадок из инвентаря (13 журналов + 20 конференций +
-  2 неизвестные «#38/#43 — издание уточнить»); у журналов — ISSNs; у
+  2 неизвестные «`#38`/`#43` — издание уточнить»); у журналов — ISSNs; у
   конференций — ISSN «—».
 - НЕ заполнять категорийные столбцы (это S2–S6).
 
@@ -171,7 +171,7 @@ eLibrary | ВАК | БС (K1–K4) | Q1–Q4 | Специальности (ВА�
 - БС (K1–K4) указывать как «4→2 (2023→2025)» (уровни по годам); `level_2026`
   пуст — не выдумывать.
 - Вестник университета. Сев.-Кавк. регион — «нет в БС (на 2026-12-16)».
-- НТВ СПбГПУ (#50): ISSN отсутствует в репо — разрешить через OpenAlex
+- НТВ СПбГПУ (`#50`): ISSN отсутствует в репо — разрешить через OpenAlex
   (поиск по названию «Научно-технические ведомости Санкт-Петербургского
   государственного политехнического университета. Информатика,
   телекоммуникации, управление») или страницу mathnet.ru; затем поиск в
@@ -270,16 +270,16 @@ eLibrary | ВАК | БС (K1–K4) | Q1–Q4 | Специальности (ВА�
 - **Уже проверено родителем (снапшот 30.12.2016, не переоткрывать):**
   Труды ИСП РАН — в перечне (№1292, 01.01.00, включён 01.12.2015);
   Системы и средства информатики — в перечне (№1187, 05.11.00, 01.12.2015);
-  MAIS — в перечне (№1616, включён **29.12.2015** → публикация #51 (2014)
+  MAIS — в перечне (№1616, включён **29.12.2015** → публикация `#51` (2014)
   ДО включения); НТВ СПбГПУ — в перечне (несколько серий, 01.12.2015);
   КИО — в перечне (№1578, 05.13.00, 29.12.2015); Вестник университета —
   в перечне (№401, 08.00.00/22.00.00, 01.12.2015; проверить ВСЕ строки с
-  этим названием — возможны другие серии/коды; NB: наш #52 — это «Известия
+  этим названием — возможны другие серии/коды; NB: наш `#52` — это «Известия
   вузов. СК регион. Технические науки», см. S3); НТВИМО — НЕ найден в 2016
   (проверить снапшоты 2021/2023); PCS — НЕ найден в 2016 (проверить
   снапшоты 2019/2021); Lobachevskii J. Math. — НЕ найден в 2016 (англ.
   журнал; проверить снапшот 2025/актуальный).
-- **2013–2015** (НТВ СПбГПУ #50 2013, MAIS #51 2014, ССИ #6 2015): spmi.ru
+- **2013–2015** (НТВ СПбГПУ `#50` 2013, MAIS `#51` 2014, ССИ `#6` 2015): spmi.ru
   не имеет. Best-effort: колонка «Дата включения» из ранних снапшотов +
   поиск списков 2013–2015 на других зеркалах (веб-поиск «Перечень ВАК 2014
   pdf»); неустановленное — `TBD` + что проверено.
@@ -325,9 +325,9 @@ Bioinformatics: WoS CC, Scopus, Q1–Q4, Источник.
   (в ground truth плана были 0342-5517/1432-435X — неверно); JOSS — верный
   ISSN **2475-9066** (в ground truth был 2470-1472 — неверно). Исправить
   строки §8.2 (TCS, JOSS) с указанием источника (Crossref, дата).
-- **ИСПРАВЛЕНИЕ НАЗВАНИЯ ПЛОЩАДКИ #33 (проверено родителем):** в
+- **ИСПРАВЛЕНИЕ НАЗВАНИЯ ПЛОЩАДКИ `#33` (проверено родителем):** в
   мастер-списке §3 написано «Theoretical Computer Science» (Elsevier,
-  ISSN 0304-3975), но DOI #33 (10.1007/s00224-023-10159-3) ведёт на
+  ISSN 0304-3975), но DOI `#33` (10.1007/s00224-023-10159-3) ведёт на
   **Theory of Computing Systems** (Springer) — Crossref container-title.
   В §8.2 строку назвать правильно; расхождение с §3 зафиксировать в §8.4
   (кандидат на исправление мастер-списка — решение пользователя).
@@ -336,7 +336,7 @@ Bioinformatics: WoS CC, Scopus, Q1–Q4, Источник.
   найти квартиль (Scopus CiteScore-квартиль и/или JCR); TCS — Q3 (уже
   найдено); JOSS — «н/п (не индексируется в Scopus/WoS)». Недоступно —
   `TBD` + причина.
-- **Тип (нюанс):** #47, #48 — не полные статьи, а **абстракты в супплементе**
+- **Тип (нюанс):** `#47`, `#48` — не полные статьи, а **абстракты в супплементе**
   BMC Bioinformatics (BiATA 2019/2020 conference abstracts, «Suppl 17/20,
   abstract P2/P1») — отразить в §8.3 (S7) и при необходимости в примечании к
   строке BMC в §8.2.
@@ -357,64 +357,64 @@ Bioinformatics: WoS CC, Scopus, Q1–Q4, Источник.
 
 **Spec:**
 - **Тип подтверждён родителем 2026-12-16 (Crossref per-DOI; не переоткрывать):**
-  - CEE-SECR '13/'14/'15/'17 (#1, #2, #5, #9): `proceedings-article`, ACM
+  - CEE-SECR '13/'14/'15/'17 (`#1`, `#2`, `#5`, `#9`): `proceedings-article`, ACM
     (event CEE-SECR 'NN).
-  - CCIS «Средства и методы анализа программ» 2017 (#11): `book-chapter` в
+  - CCIS «Средства и методы анализа программ» 2017 (`#11`): `book-chapter` в
     Communications in Computer and Information Science (Springer); том
     «Tools and Methods of Program Analysis».
-  - GDMM/GRADES+NDA 2018/2019/2020/2021 (#12, #16, #18, #22):
+  - GDMM/GRADES+NDA 2018/2019/2020/2021 (`#12`, `#16`, `#18`, `#22`):
     `proceedings-article`, ACM (workshop, co-located с SIGMOD/PODS).
-  - ACM SIGPLAN Symposium on Scala 2018 (#13): `proceedings-article`, ACM
+  - ACM SIGPLAN Symposium on Scala 2018 (`#13`): `proceedings-article`, ACM
     (co-located с ICFP '18).
-  - ADBIS 2020 (#19): `book-chapter` в LNCS; том «Advances in Databases and
+  - ADBIS 2020 (`#19`): `book-chapter` в LNCS; том «Advances in Databases and
     Information Systems».
-  - ADBIS/TPDL/EDA 2020 Common Workshops (#20): `book-chapter` в CCIS
+  - ADBIS/TPDL/EDA 2020 Common Workshops (`#20`): `book-chapter` в CCIS
     (Springer).
-  - EDBT 2021 (#24): Crossref 404 (DOI 10.5441/002/edbt.2021.56 — цифровой
+  - EDBT 2021 (`#24`): Crossref 404 (DOI 10.5441/002/edbt.2021.56 — цифровой
     архив ICDE/EDAS); DOI резолвится в `openproceedings.org/2021/conf/edbt/p48.pdf`
     — proceedings EDBT 2021 (проверено родителем). OpenAlex ошибочно
     атрибутирует префикс 10.5441 Movebank — не использовать.
-  - SOAP 2025 (#29): `proceedings-article`, ACM (workshop).
-  - DLT 2022 (#32): `book-chapter` в LNCS; том «Developments in Language
+  - SOAP 2025 (`#29`): `proceedings-article`, ACM (workshop).
+  - DLT 2022 (`#32`): `book-chapter` в LNCS; том «Developments in Language
     Theory».
-  - LLIWC 2019 (#35): `book-chapter` в LNCS; том «Logic, Language,
+  - LLIWC 2019 (`#35`): `book-chapter` в LNCS; том «Logic, Language,
     Information, and Computation».
-  - PPoPP 2020 (#36): `proceedings-article`, ACM.
-  - SEIM 2021 (#37): без DOI; CEUR Vol-2953 (ceur-ws.org) — конференция
+  - PPoPP 2020 (`#36`): `proceedings-article`, ACM.
+  - SEIM 2021 (`#37`): без DOI; CEUR Vol-2953 (ceur-ws.org) — конференция
     (подтвердить по ссылке CEUR в мастер-списке).
-  - IPDPSW 2021 (#39): `proceedings-article`, IEEE (workshop).
-  - PCT 2025 (#41): `book-chapter` в LNCS; том «Parallel Computing
+  - IPDPSW 2021 (`#39`): `proceedings-article`, IEEE (workshop).
+  - PCT 2025 (`#41`): `book-chapter` в LNCS; том «Parallel Computing
     Technologies».
-  - BIOSYSTEMS 2019 (#44): `proceedings-article`, SCITEPRESS (joint conf.,
+  - BIOSYSTEMS 2019 (`#44`): `proceedings-article`, SCITEPRESS (joint conf.,
     co-located с BiOM).
-  - CMBB 2020 (#45, #46): `book-chapter` в LNCS; том «Computational
+  - CMBB 2020 (`#45`, `#46`): `book-chapter` в LNCS; том «Computational
     Intelligence Methods for Bioinformatics and Biostatistics».
-  - STATIC 2025 (#49): `proceedings-article`, IEEE/ACM (workshop).
-  - СиПроВер 2017 (#53): без DOI; российская конференция (по данным
+  - STATIC 2025 (`#49`): `proceedings-article`, IEEE/ACM (workshop).
+  - СиПроВер 2017 (`#53`): без DOI; российская конференция (по данным
     мастер-списка).
-  - Spring/Summer Young Researchers' Colloquium on SE (#3), PSI 2015 (#4):
+  - Spring/Summer Young Researchers' Colloquium on SE (`#3`), PSI 2015 (`#4`):
     без DOI; российские конференции (по данным мастер-списка).
-  - #38, #43: «издание уточнить» — сохранить.
+  - `#38`, `#43`: «издание уточнить» — сохранить.
 - **Индексация (проверено родителем 2026-12-16, веб-поиск; цитировать
   источники + дату):**
-  - **PPoPP** (#36): Scopus ✓ (Q1, CiteScore 7.9 — journalsfinder.com) +
+  - **PPoPP** (`#36`): Scopus ✓ (Q1, CiteScore 7.9 — journalsfinder.com) +
     WoS ✓ (journalimpact.org: «Web of Science indexed»).
-  - **EDBT** (#24): Scopus ✓ (Q3, CiteScore 2.4, ISSN серии 2367-2005 —
+  - **EDBT** (`#24`): Scopus ✓ (Q3, CiteScore 2.4, ISSN серии 2367-2005 —
     journalsfinder.com, researchjournalrank.com); WoS — данные противоречивы
     (tlooto.com: «No Web of Science category data») — «не проверено» +
     причина.
-  - **ADBIS** (#19): Scopus ✓, WoS ✗ (ouci.dntb.gov.ua, запись ADBIS 2024).
-  - **CCIS** (#11, #20): «CCIS is abstracted/indexed in DBLP, Google
+  - **ADBIS** (`#19`): Scopus ✓, WoS ✗ (ouci.dntb.gov.ua, запись ADBIS 2024).
+  - **CCIS** (`#11`, `#20`): «CCIS is abstracted/indexed in DBLP, Google
     Scholar, EI-Compendex, Mathematical Reviews, SCImago, Scopus. CCIS
     volumes are also submitted for the inclusion in ISI Proceedings» —
     страница Springer тома 10.1007/978-3-030-55814-7 (первичный источник).
-  - **LNCS** (#19, #32, #35, #41, #45, #46): «LNCS submits the content and
+  - **LNCS** (`#19`, `#32`, `#35`, `#41`, `#45`, `#46`): «LNCS submits the content and
     bibliographic metadata of proceedings volumes to the major abstracting
     and indexing services, including the Conference Proceedings Citation
     Index (CPCI), part of Clarivate» — страница серии
     link.springer.com/series/558 (первичный источник). Статус конкретного
     тома в Scopus — «ручная проверка (нужен доступ к Scopus)» / TBD.
-  - **IPDPSW** (#39): воркшоп IEEE; основной IPDPS индексируется в
+  - **IPDPSW** (`#39`): воркшоп IEEE; основной IPDPS индексируется в
     Scopus/WoS, статус воркшоп-proceedings отдельно — «не проверено» +
     причина (best-effort).
   - **Остальные** (CEE-SECR, GDMM, Scala, SOAP, BIOSYSTEMS, STATIC, SEIM,
@@ -442,30 +442,30 @@ Bioinformatics: WoS CC, Scopus, Q1–Q4, Источник.
   строки §8.2 (напр. «WoS✓ Scopus✓ БС-K2; ВАК 1.2.2, 2.3.5» или «конф.; не
   найдено в Scopus/WoS»). Примеры: STTT «WoS✓ Scopus✓ Q2»; TCS «WoS✓(SCIE)
   Scopus✓ Q3»; JOSS «не в Scopus/WoS; DOAJ+PMC»; BMC «WoS✓ Scopus✓ Q1».
-- #38, #43 — «издание уточнить (issue #5)» + что известно.
+- `#38`, `#43` — «издание уточнить (issue #5)» + что известно.
 - **Проверено родителем 2026-12-16:**
   - Инвентарь: 49 = мастер-номера 1–54 минус {10, 25, 28, 31, 34};
-    EXCLUDED = {#1, #2, #3, #4, #6, #50, #51}; строки по возрастанию номера.
+    EXCLUDED = {`#1`, `#2`, `#3`, `#4`, `#6`, `#50`, `#51`}; строки по возрастанию номера.
   - **ЭКРАНИРОВАНИЕ (требование пользователя, коммит 4a77b8e):** номера
     публикаций писать как `\#n` (иначе GFM превращает их в ссылки на
     GitHub-issue); настоящие issue-ссылки (`issue #5`) НЕ экранировать.
   - Строки EXCLUDED помечать `*` (в колонке `#`), легенда под таблицей:
     «* — EXCLUDED (см. §2)».
-  - #47, #48 — не полные статьи, а абстракты в супплементе BMC
+  - `#47`, `#48` — не полные статьи, а абстракты в супплементе BMC
     Bioinformatics (BiATA 2019/2020, Suppl 17/20, abstract P2/P1) — отразить
     в строках.
-  - #33 — площадка **Theory of Computing Systems** (Springer), а не
+  - `#33` — площадка **Theory of Computing Systems** (Springer), а не
     «Theoretical Computer Science» (Elsevier), как в §3 (DOI
     10.1007/s00224-023-10159-3, Crossref); §3 НЕ редактировать —
     расхождение фиксируется в §8.4 (S8).
-  - #52 — площадка «Известия вузов. Северо-Кавказский регион. Технические
+  - `#52` — площадка «Известия вузов. Северо-Кавказский регион. Технические
     науки» (название в мастер-списке — мистрансляция Crossref).
-  - #38 — год «?» (неизвестен) — сохранить.
+  - `#38` — год «?» (неизвестен) — сохранить.
 
 ### S8: Открытые пункты, консистентность, финальный QA [done] (d709dbc)
 
 **Code:** `publications.md` §8.4 — заполнить открытые пункты (eLibrary
-ручной кросс-чек; Q1–Q4 TBD; исторические пробелы; #38/#43); финальный
+ручной кросс-чек; Q1–Q4 TBD; исторические пробелы; `#38`/`#43`); финальный
 проход по всему §8 на консистентность; при необходимости поправить
 «Открытые пункты» в §7 (добавить ссылку на §8.4).
 **Tests:** none — чистый контент; проверить: все 49 строк §8.3 заполнены или
@@ -481,34 +481,34 @@ Bioinformatics: WoS CC, Scopus, Q1–Q4, Источник.
   Каждый пункт: что, почему не закрыто, кто/как может закрыть:
   1. eLibrary-core — все 35 строк: session-wall, ручной кросс-чек (см.
      также §7 «Открытые пункты»).
-  2. Издание уточнить — \#38, \#43 (issue #5) и \#53 (мастер-список сам
+  2. Издание уточнить — `#38`, `#43` (issue #5) и `#53` (мастер-список сам
      помечает «Издание уточнить»; §8.2 использует «СиПроВер 2017» по
      данным мастер-списка).
   3. Расхождения имён в мастер-списке (кандидаты на исправление —
-     решение пользователя; §2/§3 НЕ редактировать): \#33 — в §3
+     решение пользователя; §2/§3 НЕ редактировать): `#33` — в §3
      «Theoretical Computer Science» (Elsevier, ISSN 0304-3975), но DOI
      10.1007/s00224-023-10159-3 ведёт на Theory of Computing Systems
-     (Springer, ISSN 1433-0490/1432-4350) — Crossref; \#52 — в
+     (Springer, ISSN 1433-0490/1432-4350) — Crossref; `#52` — в
      мастер-списке «Вестник университета. Сев.-Кавк. регион», официальное
      название «Известия вузов. Северо-Кавказский регион. Технические
      науки» (ISSN 0321-2653, ВАК ID 6181) — мистрансляция Crossref.
-  4. LNCS per-volume Scopus — \#32, \#35, \#41, \#45, \#46: «ручная
+  4. LNCS per-volume Scopus — `#32`, `#35`, `#41`, `#45`, `#46`: «ручная
      проверка (нужен доступ к Scopus)» (серия подаётся в CPCI —
      link.springer.com/series/558).
-  5. EDBT WoS — \#24: данные противоречивы (tlooto.com: «No Web of
+  5. EDBT WoS — `#24`: данные противоречивы (tlooto.com: «No Web of
      Science category data»).
-  6. IPDPSW — \#39: основная конференция индексируется, статус
+  6. IPDPSW — `#39`: основная конференция индексируется, статус
      workshop-proceedings не проверено.
   7. Исторический пробел ВАК 2013–2015: снапшотов нет (spmi.ru 404,
      Wayback без архивов); best-effort по колонке «Дата включения»
-     снапшота 30.12.2016 (задокументировано в ячейках §8.2 для \#50,
-     \#51, \#6).
+     снапшота 30.12.2016 (задокументировано в ячейках §8.2 для `#50`,
+     `#51`, `#6`).
   8. RSCI для конференций — не проверено (датасет journalrank — только
      журналы).
   9. MJL API (опциональный лед): первичная проверка WoS через
      mjl.clarivate.com — 400 без полного DTO (DTO в JS-бандле
      main.e5427e840c07bffc.js); консенсус агрегаторов сочтён достаточным.
-  10. \#54 (PereFlex): DOI не подтверждена (том 2025 не зарегистрирован в
+  10. `#54` (PereFlex): DOI не подтверждена (том 2025 не зарегистрирован в
       Crossref) — перекрёстная ссылка на §7 «Открытые пункты».
 - **§7 «Открытые пункты»:** добавить указатель на §8.4 (полный список
   открытых пунктов по базам/типам/категориям).
