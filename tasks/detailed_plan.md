@@ -205,7 +205,7 @@
 - `planning/SKILL.md`: пункт «Docs»: `Readme/` → `docs/template/`.
 - Логику скиллов не менять — только пути.
 
-### S6: Final QA [ ]
+### S6: Final QA [done] (4239b10)
 
 **Code:** нет (правки, если проверки найдут проблемы).
 
