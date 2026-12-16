@@ -10,6 +10,23 @@
 \makeatletter
 \renewcommand{\@biblabel}[1]{#1.}   % Заменяем библиографию с квадратных скобок на точку
 \makeatother
+%% Названия месяцев: bst utf8gost71u выводит в .bbl макросы \bbl<месяц>{}
+%% (MACRO {jan} {"\bbljan{}"} и т.д.), которые должны быть определены в преамбуле.
+%% Точка после месяца уже есть в .bbl (\bbljan{}. ---), поэтому в макросе её нет.
+%% Сокращения совпадают с русским локалем biblatex (russian.lbx); буква заглавная —
+%% как в выводе biblatex, где месяц следует за \newblock (капитализируется).
+\newcommand*{\bbljan}{Янв}
+\newcommand*{\bblfeb}{Февр}
+\newcommand*{\bblmar}{Март}
+\newcommand*{\bblapr}{Апр}
+\newcommand*{\bblmay}{Май}
+\newcommand*{\bbljun}{Июн}
+\newcommand*{\bbljul}{Июл}
+\newcommand*{\bblaug}{Авг}
+\newcommand*{\bblsep}{Сент}
+\newcommand*{\bbloct}{Окт}
+\newcommand*{\bblnov}{Нояб}
+\newcommand*{\bbldec}{Дек}
 %% Управление отступами между записями
 %% требует etoolbox
 %% http://tex.stackexchange.com/a/105642
