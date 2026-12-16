@@ -64,3 +64,21 @@
 (REGULATORY_DOCS.md, publications.md) и стиль (LF, без trailing ws).
 **Docs:** зеркалирование плана в issue #3 через
 `scripts/sync_plan_comment.py 3`.
+
+### S4: Интеграция зарубежных бенчмарк-диссертаций из issue #3 [ ]
+
+**Code:** `docs/dissertation/META_ANALYSIS.md` §4.3 — заменить сломанный stub
+«Glier 2005 (Edinburgh)» (фактическая ошибка: неверный университет и титул) на
+«Зарубежные бенчмарк-диссертации (кластер 2014–2026)» по §0 issue #3:
+Tier 1 (Glier 2005 TU Darmstadt — исправленный, с DOI/«что делает/не
+делает»/2 переносимых результата/прецедент BJM 1998; Hollingum 2017),
+Tier 2 (Lei 2022, Leiden 2012, Winnipeg 2018), Tier 3 (York 2016, UFRN 2022,
+TU Munich 2015, Edinburgh 2014, UCSB 2014, Texas A&M 2026, Chile 2024) +
+«Ключевые статьи, задающие поле» (GRADES-NDA 2018 — своя; Santos 2018 —
+критикованная; PLDI 2004; POPL 2022; SuiteSparse:GraphBLAS; GraphBLast;
+RedisGraph IPDPSW 2019). Полный поглавный разбор Glier остаётся в §0 issue #3
+(указатель, без дублирования).
+**Tests:** none — чистый markdown; проверить длину строк (<90), стиль
+(LF, без trailing ws), что §4.4 (недоступные отечественные аналоги) не задет.
+**Docs:** зеркалирование плана в issue #3 через
+`scripts/sync_plan_comment.py 3`.

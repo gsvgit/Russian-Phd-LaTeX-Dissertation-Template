@@ -257,11 +257,80 @@ CFPQ_PyAlgo». Отсутствие количественных результ�
   3. «Эквивалентна докторской» — высокая планка: докторская должна явно
      превзойти кандидатскую по объёму и глубине.
 
-### 4.3. Glier 2005 (Edinburgh) — зарубежный бенчмарк
+### 4.3. Зарубежные бенчмарк-диссертации (кластер 2014–2026)
 
-**«Querying Graphs Using Regular Expressions»** — начало линии CFPQ. Регулярные
-языки как ограничения на пути; базовая постановка, на которую ссылаются все
-последующие работы. Используется как точка отсчёта в §0 issue #3.
+Кластер зарубежных диссертаций по CFPQ/CFL-R/path queries/GraphBLAS, с которыми
+надо чётко дифференцироваться. Полный разбор (включая поглавное чтение Glier,
+120 стр.) — в §0 issue #3; здесь — сводка.
+
+#### Tier 1 — почти точные аналоги
+
+- **Glier 2005** (TU Darmstadt, Dr. rer. nat.) — «Persistent Arrays, Path
+  Problems, and Context-free Languages». DOI: 10.26083/tuprints-00000618.
+  **Исправлено:** ранее ошибочно «Edinburgh, *Querying Graphs Using Regular
+  Expressions*». Год — **2005** (OpenAlex даёт 2008 — это дата загрузки в
+  tuprints, не год защиты).
+  - Теоретическая диссертация по persistent arrays с **одной** главой о
+    КС-ограниченных кратчайших путях (CF-APSP/CF-APSD, APMS). Результаты
+    локальные — **хорошая новость**: ближайшее «теоретическое» пересечение
+    слабее, чем казалось; Glier — цитируемый фундамент, а не конкурент.
+  - **Не делает** (а делает планируемая работа): системную таксономию FLPQ как
+    семейства задач; разрешимость по классам языков; «язык путей» как
+    представление ответа; графовые БД/GQL; эксперименты/датасеты/GPGPU.
+  - **Переносимые результаты** (цитаты): NP-трудность «простой путь +
+    регулярное ограничение» (редукция из Hamiltonian Path) — обоснование
+    исключения простых путей; ассоциативность CYK ↔ регулярность языка
+    (идемпотентные полукольца) — почему регулярные языки «сладкая точка».
+  - **Термин FLPQ имеет прецедент:** Glier ссылается на [BJM 1998] Barrett,
+    Jacob, Marathe, «Formal Language Constrained Path Problems» — занять
+    позицию «систематизации» уже существовавшего понятия.
+- **Hollingum 2017** (Univ. of Sydney) — «On the Practice and Application of
+  Context-Free Language Reachability». Ближайший предшественник **по мотивации**
+  («нужны лучшие решатели CFL-R»). Настоящее конкурентное давление — от него и
+  группы UFRN/Orléans (Santos et al.).
+
+#### Tier 2 — эффективность графового статанализа / CFL-R
+
+- **Lei 2022** (UTS) — «Improving the Efficiency of Graph-Based Static Analysis»
+  (динамическое транзитивное замыкание, устранение избыточности).
+- **Leiden 2012** — «Static analysis of unbounded structures in object-oriented
+  programs».
+- **Winnipeg 2018** — «On the Evaluation of Pattern Match Queries in Large Graph
+  Databases».
+
+#### Tier 3 — смежные (регулярные path queries / графовые БД / GraphBLAS)
+
+- **York 2016** — «Optimization of Regular Path Queries in Graph Databases».
+- **UFRN 2022** — «Improvements on graph path queries: expression, evaluation,
+  and minimum-weight satisfiability» (та же группа UFRN/Orléans, что и матричные
+  CFPQ-статьи).
+- **TU Munich 2015** — «Query Processing and Optimization in Graph Databases».
+- **Edinburgh 2014** — «Graph Patterns: Structure, Query Answering and
+  Applications in Schema Mappings and Formal Language Theory».
+- **UCSB 2014** — «Scalable Graph Algorithms in a High-Level Language Using
+  Primitives Inspired by Linear Algebra» (GraphBLAS-стиль).
+- **Texas A&M 2026** — «Graph Generators in the Language of Linear Algebra With
+  GraphBLAS».
+- **Chile 2024** — «Optimizing 2-way regular path queries in graph databases
+  with leapfrog triejoin».
+
+#### Ключевые статьи, задающие поле (не диссертации)
+
+- **GRADES-NDA 2018** — «Context-free path querying by matrix multiplication» —
+  **статья самого автора**.
+- **Santos et al. 2018** (UFRN, LNCS) — «A Bottom-Up Algorithm for Answering
+  Context-Free Path Queries in Graph Databases» — **работа, которую автореферат
+  критикует**; arXiv-прекурсор 2015.
+- **PLDI 2004** — «The set constraint/CFL reachability connection in practice»
+  (фундамент CFL-R).
+- **POPL 2022** — «Subcubic certificates for CFL reachability» (открытая
+  субкубическая проблема).
+- **SuiteSparse:GraphBLAS** — Algorithm 1000 (2019), Algorithm 1037 Parallel
+  (2023).
+- **GraphBLast** (2022, LBNL/UC) — «A High-Performance Linear Algebra-based
+  Graph Framework on the GPU».
+- **RedisGraph GraphBLAS** (IPDPSW 2019) — прямое отношение к заявленной
+  интеграции в RedisGraph.
 
 ### 4.4. Недоступные прямые аналоги
 
