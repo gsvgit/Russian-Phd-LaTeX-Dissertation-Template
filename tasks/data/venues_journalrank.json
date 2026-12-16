@@ -1,0 +1,1441 @@
+[
+  {
+    "title": [
+      "BMC BIOINFORMATICS"
+    ],
+    "issns": [
+      "1471-2105"
+    ],
+    "level_2023": 1,
+    "wos_cc": {
+      "value": true,
+      "update": "04.10.2024"
+    },
+    "scopus": {
+      "value": true,
+      "id": [
+        "17929"
+      ],
+      "update": "01.08.2026"
+    },
+    "rsci": {
+      "value": false
+    },
+    "sherpa": {
+      "value": true,
+      "id": [
+        "2207"
+      ],
+      "update": "10.10.2024"
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": true,
+      "id": [
+        "6f520b8fdb2e48df93a9a7bde5cd89b9"
+      ],
+      "update": "12.09.2025"
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": true,
+      "update": "01.07.2024"
+    },
+    "dblp": {
+      "value": true,
+      "id": [
+        "bmcbi"
+      ],
+      "update": "27.02.2025"
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": true,
+      "id": [
+        "100965194"
+      ],
+      "update": "12.09.2025"
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": true,
+      "update": "01.10.2024"
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": true,
+      "id": [
+        "S19032547"
+      ],
+      "update": "12.09.2025"
+    },
+    "job": {
+      "value": true,
+      "id": [
+        "e9eb11a4-904b-4546-8c40-c7f5712754cb"
+      ],
+      "update": "10.10.2024"
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": true,
+      "id": [
+        "058290036"
+      ],
+      "update": "16.04.2023"
+    },
+    "cref": {
+      "value": true,
+      "update": "12.09.2025"
+    },
+    "scilit": {
+      "value": true,
+      "id": [
+        "1959"
+      ],
+      "update": "03.12.2022"
+    },
+    "wikidata": {
+      "value": true,
+      "id": [
+        "Q4835939"
+      ],
+      "update": "27.03.2024"
+    },
+    "fatcat": {
+      "value": true,
+      "id": [
+        "n5zrklrhlzhtdorf4rk4rmeo3i"
+      ],
+      "update": "16.02.2024"
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": true,
+      "update": "12.09.2025"
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": true,
+      "id": [
+        "021523126"
+      ],
+      "update": "15.05.2023"
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "20.10.2022"
+  },
+  {
+    "title": [
+      "INTERNATIONAL JOURNAL ON SOFTWARE TOOLS FOR TECHNOLOGY TRANSFER"
+    ],
+    "issns": [
+      "1433-2787",
+      "1433-2779"
+    ],
+    "level_2023": 2,
+    "wos_cc": {
+      "value": true,
+      "update": "04.10.2024"
+    },
+    "scopus": {
+      "value": true,
+      "id": [
+        "19271"
+      ],
+      "update": "01.08.2026"
+    },
+    "rsci": {
+      "value": false
+    },
+    "sherpa": {
+      "value": true,
+      "id": [
+        "8039"
+      ],
+      "update": "10.10.2024"
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": false
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": true,
+      "update": "01.07.2024"
+    },
+    "dblp": {
+      "value": true,
+      "id": [
+        "sttt"
+      ],
+      "update": "27.02.2025"
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": false
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": true,
+      "update": "01.10.2024"
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": true,
+      "id": [
+        "S122567160"
+      ],
+      "update": "12.09.2025"
+    },
+    "job": {
+      "value": true,
+      "id": [
+        "2218fc13-17bb-4237-a1eb-4bd41327cf07"
+      ],
+      "update": "10.10.2024"
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": true,
+      "id": [
+        "044892845",
+        "044892853"
+      ],
+      "update": "16.04.2023"
+    },
+    "cref": {
+      "value": true,
+      "update": "12.09.2025"
+    },
+    "scilit": {
+      "value": true,
+      "id": [
+        "8373"
+      ],
+      "update": "03.12.2022"
+    },
+    "wikidata": {
+      "value": true,
+      "id": [
+        "Q15762441"
+      ],
+      "update": "27.03.2024"
+    },
+    "fatcat": {
+      "value": true,
+      "id": [
+        "zzy5ovlifvatfirg4js7u4uetq"
+      ],
+      "update": "16.02.2024"
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": false
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": true,
+      "id": [
+        "019239181",
+        "019743173"
+      ],
+      "update": "15.05.2023"
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "20.10.2022"
+  },
+  {
+    "title": [
+      "LOBACHEVSKII JOURNAL OF MATHEMATICS"
+    ],
+    "issns": [
+      "1995-0802",
+      "1818-9962"
+    ],
+    "level_2023": 2,
+    "wos_cc": {
+      "value": true,
+      "update": "04.10.2024"
+    },
+    "scopus": {
+      "value": true,
+      "id": [
+        "24479"
+      ],
+      "update": "01.08.2026"
+    },
+    "rsci": {
+      "value": true
+    },
+    "sherpa": {
+      "value": true,
+      "id": [
+        "6612"
+      ],
+      "update": "10.10.2024"
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": false
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": false
+    },
+    "dblp": {
+      "value": false
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": false
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": false
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": true,
+      "id": [
+        "S106263159"
+      ],
+      "update": "12.09.2025"
+    },
+    "job": {
+      "value": true,
+      "id": [
+        "ecbb83a9-42a9-4ca7-bbb8-4b127eaeafea"
+      ],
+      "update": "10.10.2024"
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": true,
+      "id": [
+        "104898933"
+      ],
+      "update": "16.04.2023"
+    },
+    "cref": {
+      "value": true,
+      "update": "12.09.2025"
+    },
+    "scilit": {
+      "value": true,
+      "id": [
+        "35746"
+      ],
+      "update": "03.12.2022"
+    },
+    "wikidata": {
+      "value": true,
+      "id": [
+        "Q15765295"
+      ],
+      "update": "27.03.2024"
+    },
+    "fatcat": {
+      "value": true,
+      "id": [
+        "w4jw6irfmrhhfjxj6vtaz5fkvm"
+      ],
+      "update": "16.02.2024"
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": false
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": false
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "20.10.2022"
+  },
+  {
+    "title": [
+      "PROGRAMMING AND COMPUTER SOFTWARE"
+    ],
+    "issns": [
+      "1608-3261",
+      "0361-7688"
+    ],
+    "level_2023": 2,
+    "wos_cc": {
+      "value": true,
+      "update": "04.10.2024"
+    },
+    "scopus": {
+      "value": true,
+      "id": [
+        "19869"
+      ],
+      "update": "01.08.2026"
+    },
+    "rsci": {
+      "value": false
+    },
+    "sherpa": {
+      "value": true,
+      "id": [
+        "6682"
+      ],
+      "update": "10.10.2024"
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": false
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": true,
+      "update": "01.07.2024"
+    },
+    "dblp": {
+      "value": true,
+      "id": [
+        "pcs"
+      ],
+      "update": "27.02.2025"
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": false
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": true,
+      "update": "01.10.2024"
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": true,
+      "id": [
+        "S150218641"
+      ],
+      "update": "12.09.2025"
+    },
+    "job": {
+      "value": false
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": true,
+      "id": [
+        "122500555",
+        "039507386"
+      ],
+      "update": "16.04.2023"
+    },
+    "cref": {
+      "value": true,
+      "update": "12.09.2025"
+    },
+    "scilit": {
+      "value": true,
+      "id": [
+        "23158"
+      ],
+      "update": "03.12.2022"
+    },
+    "wikidata": {
+      "value": true,
+      "id": [
+        "Q15761710"
+      ],
+      "update": "27.03.2024"
+    },
+    "fatcat": {
+      "value": true,
+      "id": [
+        "ooyzpvfeuvgobees33ipb3baee"
+      ],
+      "update": "16.02.2024"
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": false
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": true,
+      "id": [
+        "011131683"
+      ],
+      "update": "15.05.2023"
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "20.10.2022"
+  },
+  {
+    "title": [
+      "SCIENTIFIC AND TECHNICAL JOURNAL OF INFORMATION TECHNOLOGIES, MECHANICS AND OPTICS",
+      "НАУЧНО-ТЕХНИЧЕСКИЙ ВЕСТНИК ИНФОРМАЦИОННЫХ ТЕХНОЛОГИЙ, МЕХАНИКИ И ОПТИКИ"
+    ],
+    "issns": [
+      "2500-0373",
+      "2226-1494"
+    ],
+    "level_2023": 3,
+    "level_2025": 2,
+    "wos_cc": {
+      "value": false
+    },
+    "scopus": {
+      "value": true,
+      "id": [
+        "21101030114"
+      ],
+      "update": "01.08.2026"
+    },
+    "rsci": {
+      "value": true
+    },
+    "sherpa": {
+      "value": false
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": true,
+      "id": [
+        "be251dc0eb704ef1b752b3558809cb44"
+      ],
+      "update": "12.09.2025"
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": false
+    },
+    "dblp": {
+      "value": false
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": false
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": false
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": true,
+      "id": [
+        "S2738455068"
+      ],
+      "update": "12.09.2025"
+    },
+    "job": {
+      "value": true,
+      "id": [
+        "f3b1b2d7-2a10-4983-856b-ed97ed0d60bf"
+      ],
+      "update": "10.10.2024"
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": true,
+      "id": [
+        "194240045"
+      ],
+      "update": "16.04.2023"
+    },
+    "cref": {
+      "value": true,
+      "update": "12.09.2025"
+    },
+    "scilit": {
+      "value": true,
+      "id": [
+        "33016"
+      ],
+      "update": "03.12.2022"
+    },
+    "wikidata": {
+      "value": true,
+      "id": [
+        "Q50810921"
+      ],
+      "update": "27.03.2024"
+    },
+    "fatcat": {
+      "value": true,
+      "id": [
+        "rumo3yziovhj7by6qs4svtfihe"
+      ],
+      "update": "16.02.2024"
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": false
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": true,
+      "id": [
+        "1140754467"
+      ],
+      "update": "15.05.2023"
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "20.10.2022"
+  },
+  {
+    "title": [
+      "МОДЕЛИРОВАНИЕ И АНАЛИЗ ИНФОРМАЦИОННЫХ СИСТЕМ"
+    ],
+    "issns": [
+      "2313-5417",
+      "1818-1015"
+    ],
+    "level_2023": 4,
+    "level_2025": 2,
+    "wos_cc": {
+      "value": false
+    },
+    "scopus": {
+      "value": false
+    },
+    "rsci": {
+      "value": true
+    },
+    "sherpa": {
+      "value": false
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": true,
+      "id": [
+        "1bb35433ea3a4f019f38866f785d5df5"
+      ],
+      "update": "12.09.2025"
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": false
+    },
+    "dblp": {
+      "value": false
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": false
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": false
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": true,
+      "id": [
+        "S2739003635"
+      ],
+      "update": "12.09.2025"
+    },
+    "job": {
+      "value": true,
+      "id": [
+        "02214d71-fc95-4172-875b-086a01661a9b"
+      ],
+      "update": "10.10.2024"
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": true,
+      "id": [
+        "180533592"
+      ],
+      "update": "16.04.2023"
+    },
+    "cref": {
+      "value": true,
+      "update": "12.09.2025"
+    },
+    "scilit": {
+      "value": true,
+      "id": [
+        "63265"
+      ],
+      "update": "03.12.2022"
+    },
+    "wikidata": {
+      "value": true,
+      "id": [
+        "Q50552620"
+      ],
+      "update": "27.03.2024"
+    },
+    "fatcat": {
+      "value": true,
+      "id": [
+        "ncxiygzfhzhfxkbn3wr25lwbcq"
+      ],
+      "update": "16.02.2024"
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": false
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": true,
+      "id": [
+        "1019999918",
+        "019135572"
+      ],
+      "update": "15.05.2023"
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "20.10.2022"
+  },
+  {
+    "title": [
+      "СИСТЕМЫ И СРЕДСТВА ИНФОРМАТИКИ"
+    ],
+    "issns": [
+      "2311-0325",
+      "0869-6527"
+    ],
+    "level_2023": 3,
+    "level_2025": 2,
+    "wos_cc": {
+      "value": false
+    },
+    "scopus": {
+      "value": false
+    },
+    "rsci": {
+      "value": true
+    },
+    "sherpa": {
+      "value": false
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": false
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": false
+    },
+    "dblp": {
+      "value": false
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": false
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": false
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": true,
+      "id": [
+        "S4210183563"
+      ],
+      "update": "12.09.2025"
+    },
+    "job": {
+      "value": false
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": false
+    },
+    "cref": {
+      "value": false
+    },
+    "scilit": {
+      "value": true,
+      "id": [
+        "58598"
+      ],
+      "update": "03.12.2022"
+    },
+    "wikidata": {
+      "value": true,
+      "id": [
+        "Q96733849"
+      ],
+      "update": "27.03.2024"
+    },
+    "fatcat": {
+      "value": true,
+      "id": [
+        "f4x257jmbbblxhhn46lbvrdjna"
+      ],
+      "update": "16.02.2024"
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": false
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": true,
+      "id": [
+        "015800172",
+        "997446463",
+        "1168055083"
+      ],
+      "update": "15.05.2023"
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "20.10.2022"
+  },
+  {
+    "title": [
+      "ТРУДЫ ИНСТИТУТА СИСТЕМНОГО ПРОГРАММИРОВАНИЯ РАН"
+    ],
+    "issns": [
+      "2220-6426",
+      "2079-8156"
+    ],
+    "level_2023": 4,
+    "level_2025": 2,
+    "wos_cc": {
+      "value": false
+    },
+    "scopus": {
+      "value": false
+    },
+    "rsci": {
+      "value": true
+    },
+    "sherpa": {
+      "value": false
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": true,
+      "id": [
+        "3342b3479598435e989420ee78d4500f"
+      ],
+      "update": "12.09.2025"
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": false
+    },
+    "dblp": {
+      "value": false
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": false
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": false
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": true,
+      "id": [
+        "S4210189999"
+      ],
+      "update": "12.09.2025"
+    },
+    "job": {
+      "value": true,
+      "id": [
+        "7f26248a-2b1b-4de6-bba2-ac1bab4e951b"
+      ],
+      "update": "10.10.2024"
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": false
+    },
+    "cref": {
+      "value": true,
+      "update": "12.09.2025"
+    },
+    "scilit": {
+      "value": true,
+      "id": [
+        "12648"
+      ],
+      "update": "03.12.2022"
+    },
+    "wikidata": {
+      "value": true,
+      "id": [
+        "Q96728918"
+      ],
+      "update": "27.03.2024"
+    },
+    "fatcat": {
+      "value": true,
+      "id": [
+        "q5rpshlfgfb5vn5yo6kwvnmsqe"
+      ],
+      "update": "16.02.2024"
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": false
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": true,
+      "id": [
+        "983984980",
+        "1144663288"
+      ],
+      "update": "15.05.2023"
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "20.10.2022"
+  },
+  {
+    "title": [
+      "КОМПЬЮТЕРНЫЕ ИНСТРУМЕНТЫ В ОБРАЗОВАНИИ"
+    ],
+    "issns": [
+      "2071-2340",
+      "2071-2359"
+    ],
+    "level_2025": 3,
+    "wos_cc": {
+      "value": false
+    },
+    "scopus": {
+      "value": false
+    },
+    "rsci": {
+      "value": false
+    },
+    "sherpa": {
+      "value": false
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": false
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": false
+    },
+    "dblp": {
+      "value": false
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": false
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": false
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": true,
+      "id": [
+        "S4210179257"
+      ],
+      "update": "12.09.2025"
+    },
+    "job": {
+      "value": false
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": false
+    },
+    "cref": {
+      "value": true,
+      "update": "12.09.2025"
+    },
+    "scilit": {
+      "value": false
+    },
+    "wikidata": {
+      "value": true,
+      "id": [
+        "Q96702531"
+      ],
+      "update": "27.03.2024"
+    },
+    "fatcat": {
+      "value": true,
+      "id": [
+        "edl47axtirfdxalndudpavcrfy"
+      ],
+      "update": "16.02.2024"
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": false
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": false
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "09.09.2025"
+  }
+]
