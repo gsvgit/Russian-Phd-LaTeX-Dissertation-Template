@@ -298,7 +298,7 @@ citations.
    2024: #33; 2025: #29, #41, #49, #54; 2026: #27, #30, #42.
 7. Коммит: `feat(7-S2): rebuild author.bib with 45 classified records`.
 
-### S3: Автореферат — `BIBGROUPED=2` + проверка групп [ ]
+### S3: Автореферат — `BIBGROUPED=2` + проверка групп [done] (b8f5045)
 
 **Code:** `usercfg.mk` (`BIBGROUPED = 2`).
 **Tests:** `make synopsis` — без ошибок; `pdftotext` автореферата: фраза
