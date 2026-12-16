@@ -316,7 +316,7 @@ citations.
 2. Проверить PDF по Tests (счётчики и группы — по «Ожидаемым счётчикам»).
 3. Коммит: `feat(7-S3): enable SPbU grouped bibliography in synopsis (BIBGROUPED=2)`.
 
-### S4: Документация [ ]
+### S4: Документация [done] (dbf734e)
 
 **Code:** `docs/dissertation/publications.md` (§7, §8.2, §8.3, «Открытые
 пункты»), при необходимости `docs/template/Bibliography.md`.
