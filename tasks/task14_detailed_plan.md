@@ -409,7 +409,7 @@ pub = {4, 9, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 27, 29, 30, 32, 33, 35,
      issue 14).
 - Коммит: `docs(14-S4): update §8.3 compact rows, close §8.4 items (EDBT, IPDPSW, LNCS-Scopus)`
 
-### S5: issue 14 чекбоксы + summary-комментарий + финальная верификация
+### S5: issue 14 чекбоксы + summary-комментарий + финальная верификация [done]
 
 **Code:** none (только GitHub). **Tests:** финальная программная верификация.
 **Docs:** none.
