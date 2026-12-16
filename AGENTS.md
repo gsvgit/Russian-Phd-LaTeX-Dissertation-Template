@@ -140,6 +140,12 @@ them. Format: a short title, the decision, and the *why*.
   entry point to the dissertation. The split mirrors the code layering;
   the upstream template keeps these files at the repo root, so future
   upstream syncs may conflict on the moved files — the fork layout wins.
+- **Publication `#n` refs in GitHub issue bodies.** Backslash escaping
+  (`\#n`) suppresses autolinks only in file rendering (GFM/cmark); in
+  issue/PR bodies and comments GitHub's issue-reference autolinker ignores
+  it (in a fork it resolves to the parent repo's issue). Use inline code
+  (`` `#n` ``) for publication numbers in issue bodies and comments;
+  genuine issue references (`issue #5`) stay unescaped.
 
 ## Build & verification
 
