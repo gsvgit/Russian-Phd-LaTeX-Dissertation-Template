@@ -25,7 +25,7 @@
 
 ## Subtasks
 
-### S1: Перенос и адаптация META_ANALYSIS.md, очистка storage [ ]
+### S1: Перенос и адаптация META_ANALYSIS.md, очистка storage [done] (c2975de)
 
 **Code:** `docs/dissertation/META_ANALYSIS.md` — создать из
 `/mnt/storage/flpq_benchmarks/notes/meta_analysis_final.md` с адаптацией:
