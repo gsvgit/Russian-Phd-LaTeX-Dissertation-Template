@@ -1,0 +1,452 @@
+[
+  {
+    "pub": 5,
+    "key": "Khabibullin_2015",
+    "doi": "10.1145/2855667.2855672",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/2855667.2855672",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+  },
+  {
+    "pub": 7,
+    "key": "Polubelova_2016",
+    "doi": "10.15514/ispras-2016-28(2)-8",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.15514/ispras-2016-28(2)-8",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "экспорт ISPRAS OJS дефектен (год=2018 вместо 2016, название обрезано); источник заменён на doi2bib"
+  },
+  {
+    "pub": 8,
+    "key": "polubelova2016lexical",
+    "doi": "10.14357/08696527160203",
+    "source": "Системы и средства информатики",
+    "url": "http://www.ipiran.ru/journal_system/article/08696527160203.html",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "страница журнала (ipiran.ru): метаданные Crossref неполны (нет авторов/тома/страниц); запись собрана со страницы"
+  },
+  {
+    "pub": 9,
+    "key": "Grigorev_2017",
+    "doi": "10.1145/3166094.3166104",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3166094.3166104",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+  },
+  {
+    "pub": 11,
+    "key": "Gorokhov_2017",
+    "doi": "10.1007/978-3-319-71734-0_3",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/978-3-319-71734-0_3",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib; тип в экспорте @inbook -> поправлен на @inproceedings"
+  },
+  {
+    "pub": 12,
+    "key": "Azimov_2018",
+    "doi": "10.1145/3210259.3210264",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3210259.3210264",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+  },
+  {
+    "pub": 13,
+    "key": "Verbitskaia_2018",
+    "doi": "10.1145/3241653.3241655",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3241653.3241655",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+  },
+  {
+    "pub": 14,
+    "key": "azimov2018sintakticheskiy",
+    "doi": "10.15514/ispras-2018-30(2)-8",
+    "source": "ISPRAS",
+    "url": "https://ispranproceedings.elpub.ru/jour/article/view/486",
+    "fetched": "2026-12-16",
+    "validated": false,
+    "notes": "ключ экспорта OJS повреждён (название журнала + ID) -> сгенерирован; название в экспорте русское (мастер-список: английский + русский); разделитель авторов «и» (некорректный BibTeX) -> заменён на «and»"
+  },
+  {
+    "pub": 15,
+    "key": "Azimov2019",
+    "doi": "10.1134/S0361768819070041",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1134/S0361768819070041",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib"
+  },
+  {
+    "pub": 16,
+    "key": "Mishin_2019",
+    "doi": "10.1145/3327964.3328503",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3327964.3328503",
+    "fetched": "2026-12-16",
+    "validated": false,
+    "notes": "название в мастер-списке сокращено (CFPQ); в экспорте — полное"
+  },
+  {
+    "pub": 17,
+    "key": "shemetova2019zadacha",
+    "doi": "10.15514/ispras-2019-31(4)-14",
+    "source": "ISPRAS",
+    "url": "https://ispranproceedings.elpub.ru/jour/article/view/1204",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ключ экспорта OJS повреждён (название журнала + ID) -> сгенерирован; разделитель авторов «и» (некорректный BibTeX) -> заменён на «and»"
+  },
+  {
+    "pub": 18,
+    "key": "Terekhov_2020",
+    "doi": "10.1145/3398682.3399163",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3398682.3399163",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+  },
+  {
+    "pub": 19,
+    "key": "Orachev_2020",
+    "doi": "10.1007/978-3-030-54832-2_6",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/978-3-030-54832-2_6",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib; тип в экспорте @inbook -> поправлен на @inproceedings"
+  },
+  {
+    "pub": 20,
+    "key": "Medeiros_2020",
+    "doi": "10.1007/978-3-030-55814-7_6",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/978-3-030-55814-7_6",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib; тип в экспорте @inbook -> поправлен на @inproceedings"
+  },
+  {
+    "pub": 21,
+    "key": "Shemetova2021",
+    "doi": "10.1134/S036176882008006X",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1134/S036176882008006X",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib"
+  },
+  {
+    "pub": 22,
+    "key": "Azimov_2021",
+    "doi": "10.1145/3461837.3464513",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3461837.3464513",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+  },
+  {
+    "pub": 23,
+    "key": "azimov2021context",
+    "doi": "10.17586/2226-1494-2021-21-4-499-505",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.17586/2226-1494-2021-21-4-499-505",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "страница журнала НТВИМО не даёт BibTeX-экспорта (только citation-меты); источник — doi2bib"
+  },
+  {
+    "pub": 24,
+    "key": "terekhov2021multiple",
+    "doi": "10.5441/002/edbt.2021.56",
+    "source": "openproceedings",
+    "url": "https://openproceedings.org/2021/conf/edbt/p48.pdf",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "openproceedings: индексная страница 403; запись собрана из PDF статьи (p48, стр. 487–492)"
+  },
+  {
+    "pub": 26,
+    "key": "epelbaum2023multiple",
+    "doi": "10.17586/2226-1494-2023-23-2-271-278",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.17586/2226-1494-2023-23-2-271-278",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "страница журнала НТВИМО не даёт BibTeX-экспорта (только citation-меты); источник — doi2bib"
+  },
+  {
+    "pub": 27,
+    "key": "Abzalov_2026",
+    "doi": "10.1134/s1995080226616723",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1134/s1995080226616723",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib"
+  },
+  {
+    "pub": 29,
+    "key": "Muravev_2025",
+    "doi": "10.1145/3735544.3735585",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3735544.3735585",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+  },
+  {
+    "pub": 30,
+    "key": "Muravev_2026",
+    "doi": "10.1007/s10009-026-00864-y",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/s10009-026-00864-y",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib"
+  },
+  {
+    "pub": 32,
+    "key": "Shemetova_2022",
+    "doi": "10.1007/978-3-031-05578-2_21",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/978-3-031-05578-2_21",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib; тип в экспорте @inbook -> поправлен на @inproceedings"
+  },
+  {
+    "pub": 33,
+    "key": "Shemetova2023",
+    "doi": "10.1007/s00224-023-10159-3",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/s00224-023-10159-3",
+    "fetched": "2026-12-16",
+    "validated": false,
+    "notes": "год в экспорте 2023 (online first); в мастер-списке 2024 (номер журнала)"
+  },
+  {
+    "pub": 35,
+    "key": "Bozhko_2019",
+    "doi": "10.1007/978-3-662-59533-6_17",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/978-3-662-59533-6_17",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib; тип в экспорте @inbook -> поправлен на @inproceedings"
+  },
+  {
+    "pub": 36,
+    "key": "Tyurin_2020",
+    "doi": "10.1145/3332466.3374507",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3332466.3374507",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+  },
+  {
+    "pub": 37,
+    "key": "TyulyandinEtAl:SEIM2021",
+    "doi": null,
+    "source": "ceur",
+    "url": "https://ceur-ws.org/Vol-2953/seim212021.bib",
+    "fetched": "2026-12-16",
+    "validated": false,
+    "notes": "в bib-экспорте CEUR отсутствуют поля year/booktitle (опущены по правилу); год по мастер-списку — 2021"
+  },
+  {
+    "pub": 39,
+    "key": "Orachev_2021",
+    "doi": "10.1109/IPDPSW52791.2021.00049",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1109/IPDPSW52791.2021.00049",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "IEEE Xplore закрыт бот-защитой (202 challenge); источник заменён на doi2bib"
+  },
+  {
+    "pub": 40,
+    "key": "Orachev2022",
+    "doi": "10.21105/joss.03743",
+    "source": "JOSS",
+    "url": "https://joss.theoj.org/papers/10.21105/joss.03743",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "страница статьи JOSS (блок BibTeX)"
+  },
+  {
+    "pub": 41,
+    "key": "Ponomarev_2025",
+    "doi": "10.1007/978-3-032-06751-7_4",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/978-3-032-06751-7_4",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib; тип в экспорте @inbook -> поправлен на @inproceedings"
+  },
+  {
+    "pub": 42,
+    "key": "Гарбар_Ерин_Черников_Панфилёнок_Григорьев_2026",
+    "doi": "10.32603/2071-2340-2026-1-105-114",
+    "source": "Компьютерные инструменты в образовании",
+    "url": "http://cte.eltech.ru/ojs/index.php/kio/ru/article/view/1904",
+    "fetched": "2026-12-16",
+    "validated": false,
+    "notes": "в экспорте издателя не хватает закрывающей скобки (добавлена); название в экспорте русское (мастер-список: английское)"
+  },
+  {
+    "pub": 44,
+    "key": "bioinformatics19",
+    "doi": "10.5220/0007472302340241",
+    "source": "SCITEPRESS",
+    "url": "https://www.scitepress.org/Link.aspx?doi=10.5220/0007472302340241",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "страница SCITEPRESS; тип в экспорте @conference -> поправлен на @inproceedings"
+  },
+  {
+    "pub": 45,
+    "key": "Lunina_2020",
+    "doi": "10.1007/978-3-030-63061-4_18",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/978-3-030-63061-4_18",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib; тип в экспорте @inbook -> поправлен на @inproceedings"
+  },
+  {
+    "pub": 46,
+    "key": "Susanina_2020",
+    "doi": "10.1007/978-3-030-63061-4_17",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1007/978-3-030-63061-4_17",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib; тип в экспорте @inbook -> поправлен на @inproceedings"
+  },
+  {
+    "pub": 47,
+    "key": "grigorev2019improved",
+    "doi": "10.1186/s12859-019-3122-9",
+    "source": "BMC Bioinformatics (Springer)",
+    "url": "https://link.springer.com/article/10.1186/s12859-019-3122-9",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "DOI указывает на выпуск-супплемент (BiATA 2019); название/авторы со страницы супплемента Springer (абстракт P2), volume/number/year — из Crossref"
+  },
+  {
+    "pub": 48,
+    "key": "grigorev2020secondary",
+    "doi": "10.1186/s12859-020-03838-2",
+    "source": "BMC Bioinformatics (Springer)",
+    "url": "https://link.springer.com/article/10.1186/s12859-020-03838-2",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "DOI указывает на выпуск-супплемент (BiATA 2020); название/авторы со страницы супплемента Springer (абстракт P1), volume/number/year — из Crossref"
+  },
+  {
+    "pub": 49,
+    "key": "Chistyakova_2025",
+    "doi": "10.1109/static66697.2025.00007",
+    "source": "doi2bib",
+    "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1109/static66697.2025.00007",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "IEEE Xplore закрыт бот-защитой (202 challenge); источник заменён на doi2bib"
+  },
+  {
+    "pub": 52,
+    "key": "grigorev2017algorithm",
+    "doi": "10.17213/0321-2653-2017-3-43-48",
+    "source": "Известия вузов. Северо-Кавказский регион. Технические науки",
+    "url": "https://technauka.npi-tu.ru/ru/archive/2017/issue3/grigorev",
+    "fetched": "2026-12-16",
+    "validated": false,
+    "notes": "страница журнала (technauka.npi-tu.ru): метаданные Crossref неполны (только первый автор); запись собрана со страницы; название в мастер-списке сокращено (КС-аппроксимации)"
+  },
+  {
+    "pub": 54,
+    "key": "бачище2025pereflex",
+    "doi": "10.15514/ISPRAS-2025-37(6)-40",
+    "source": "ISPRAS",
+    "url": "https://ispranproceedings.elpub.ru/jour/article/view/2087",
+    "fetched": "2026-12-16",
+    "validated": false,
+    "notes": "фиксированный ключ (план); ключ экспорта OJS повреждён -> заменён; порядок авторов в экспорте: Бачище первая, Григорьев последний (мастер-список: Григорьев первый); в экспорте разделитель авторов «и» (некорректный BibTeX) -> заменён на «and»; название в мастер-списке сокращено («в парсерах»), официальное название издателя — «в синтаксических анализаторах»; DOI из экспорта не зарегистрирован в Crossref (том 2025 не зарегистрирован)"
+  },
+  {
+    "pub": 55,
+    "key": "azimov2021contextfree",
+    "doi": null,
+    "source": "ceur",
+    "url": "https://ceur-ws.org/Vol-2971/",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "CEUR Vol-2971: BibTeX на статью отсутствует; запись собрана со страницы тома + paper04.pdf; Grigorev — научрук (в мастер-списке/ORCID — соавтор)"
+  },
+  {
+    "pub": 56,
+    "key": "verbitskaya2013abstract",
+    "doi": null,
+    "source": "elibrary",
+    "url": "https://www.elibrary.ru/item.asp?id=26296920",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "страница eLibrary не даёт BibTeX-экспорта; запись собрана из метаданных страницы"
+  },
+  {
+    "pub": 57,
+    "key": "grigorev2013automated",
+    "doi": null,
+    "source": "elibrary",
+    "url": "https://www.elibrary.ru/item.asp?id=26094724",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "страница eLibrary не даёт BibTeX-экспорта; запись собрана из метаданных страницы"
+  },
+  {
+    "pub": 58,
+    "key": "ragozina2014tool",
+    "doi": null,
+    "source": "elibrary",
+    "url": "https://www.elibrary.ru/item.asp?id=22817484",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "страница eLibrary не даёт BibTeX-экспорта; запись собрана из метаданных страницы"
+  },
+  {
+    "pub": 59,
+    "key": "azimov2017syntax",
+    "doi": null,
+    "source": "elibrary",
+    "url": "https://www.elibrary.ru/item.asp?id=29440268",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "страница eLibrary не даёт BibTeX-экспорта; запись собрана из метаданных страницы"
+  },
+  {
+    "pub": 60,
+    "key": "susanina2020modifikatsiya",
+    "doi": "10.15514/ISPRAS-2020-32(2)-11",
+    "source": "ISPRAS",
+    "url": "https://ispranproceedings.elpub.ru/jour/article/view/1289",
+    "fetched": "2026-12-16",
+    "validated": true,
+    "notes": "ключ экспорта OJS повреждён (название журнала + ID) -> сгенерирован; разделитель авторов «и» (некорректный BibTeX) -> заменён на «and»"
+  }
+]

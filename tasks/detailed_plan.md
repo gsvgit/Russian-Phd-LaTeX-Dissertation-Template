@@ -1,479 +1,362 @@
-# Detailed Plan — Issue 6: Подтюнинговать инструменты TeX-шаблона под требования совета СПбГУ
+# Detailed Plan — Issue 7: Сгруппировать публикации по категориям
 
 ## Context
 
-- **Task:** расширить инструменты шаблона для сгруппированного списка
-  публикаций автора под структуру, ожидаемую диссертационным советом СПбГУ
-  (результаты issue #4, `docs/dissertation/REGULATORY_DOCS.md`, раздел
-  «Требования к публикациям»): ≥10 публикаций в рецензируемых изданиях, из них
-  ≥5 — в изданиях Перечня ВАК категорий К-1/К-2, либо RSCI, либо Scopus/WoS;
-  трактовка совета — все 10 «хорошие» **журнальные**, конференционные — только
-  дополнительные.
-- **Deliverable:** новые фильтры/счётчики/макросы/переключатель в том же стиле,
-  что существующие (рядом с ними), + вложенная структура «категория →
-  журнальные/конференционные» + вариант фразы характеристики в формулировке
-  совета. Поведение по умолчанию НЕ меняется (добавляющие изменения — цель:
-  контрибьют в upstream).
-- **Scope (решения пользователя, 2026-12-16, зафиксированы комментарием на
-  issue):** только инструменты + демо-записи (9 существующих записей
-  `author.bib`); разметка всех 42 публикаций — отдельная задача после 12.
-  Категории: ВАК К1–К3, белый список K1–K4, RSCI, Scopus, WoS, прочие.
-  Структура: вложенная. Фраза характеристики: новый вариант.
-- **Feature branch:** `feature/6-spbu-council-tools` (от MAIN
-  `gsv/formal_languages_constrained_path_querying`), worktree
-  `~/.local/share/opencode/worktree/44a1f7/6-spbu-council-tools`.
-- **Commits:** `feat(6-S<n>): <summary>` (S5 — `docs(6-S<n>)`); в коммите
-  последней подзадачи (S6) standalone-строка `Closes #6`.
-- **Задача 12 параллельно** работает в основном репо (ветка
-  `feature/12-publication-databases-categories`) — её файлы
-  (`docs/dissertation/publications.md`, `tasks/data/`) в этом worktree НЕ
-  существуют в актуальном виде; данные для демо-разметки взяты из
-  закомментированного в issue 12 плана (§8.2) — см. S1.
+- **Task:** issue 7 «Сгруппировать публикации по категориям». Зависимости:
+  #5 (актуализированный список публикаций, закрыта) и #6 (инструменты
+  TeX-шаблона под совет СПбГУ, закрыта).
+- **Deliverable:** `biblio/author.bib` — все 45 зачётных (COUNTABLE)
+  публикаций с полями классификации (записи — экспорт из источников, не
+  транскрипция); сгруппированный список в автореферате в стиле совета СПбГУ
+  (`BIBGROUPED=2`); документация.
+- **Scope (решения пользователя, 2026-12-16, зафиксированы на issue):**
+  1. Структура категорий — как в #6: ВАК К1–К3, БС K1–K4, RSCI, Scopus, WoS,
+     прочие; вложенные «Журнальные:/Конференционные:»; пустые группы
+     подавляются счётчиками.
+  2. `#38`, `#43`, `#53` — вне `author.bib` до закрытия «издание уточнить»
+     (issue 14) → **45 записей**.
+  3. `#23` RU/EN — одна запись, **английская** версия (ключ
+     `azimov2021context`); дублирующая русская запись
+     `азимов2021алгоритм` удаляется.
+  4. `#51` (EXCLUDED, кандидатская) — перенос в `external.bib` **без полей
+     `author*`** (иначе попадёт в авторский список через sourcemap).
+  5. БС единообразно по снапшоту journalrank: `#26`→3, `#54`→2, `#42`→3,
+     `#30`→2, `#27`→2 (best-effort, данные 2023; за 2025/2026 данных нет).
+  6. `#47`/`#48` (абстракты в супплементе BMC) — `@article` (журнальные).
+  7. Сгруппированный список — **только автореферат** (`BIBGROUPED=2` в
+     `usercfg.mk`); диссертация — единый «Список литературы»
+     (`\insertbibliofull`).
+  8. **[USER GUIDANCE]** Записи — только экспорт из источников: приоритет —
+     страницы издателей (ACM, IEEE, Elsevier/Springer и т.д., «Cite →
+     BibTeX»), затем doi2bib.org, затем Crossref API.
+- **Feature branch:** `feature/7-group-publications` (от MAIN
+  `gsv/formal_languages_constrained_path_querying`).
+- **Commits:** `<type>(7-S<n>): <summary>`; в коммите последней подзадачи
+  (S5) standalone-строка `Closes #7`.
+- **Файлы задачи:** `biblio/author.bib`, `biblio/external.bib`,
+  `Synopsis/content.tex`, `common/characteristic.tex` (одна строка),
+  `usercfg.mk`, `docs/dissertation/publications.md`, `tasks/data/bibtex*`.
 
 ## Существующая инфраструктура (переиспользуется, не дублировать)
 
 - `biblio/biblatex.tex`:
-  - sourcemap: каждое булево поле `authorX` → отдельный `\map[overwrite]`,
-    добавляющий ключевое слово `biblioauthorX` (строки ~191–218; foreach-вариант
-    закомментирован — реализация foreach различается в biblatex v3.12/v3.13);
-  - фильтры `\defbibfilter{vakscopuswos}`, `{scopuswos}`, `{papersregistered}`
-    (строки ~334–344);
-  - счётчики `\newtotcounter{citeauthor*}` + окружения `\defbibenvironment{count*}`
-    в блоке `\makeatletter...\makeatother` (строки ~482–560);
-  - заголовки `\defbibheading{nobibheading}{}` (пустой), `{pubgroup}{\section*{#1}}`,
-    `{pubsubgroup}{\noindent\textbf{#1}}` (строки ~562–564);
-  - макросы `\insertbiblioauthor`, `\insertbiblioauthorgrouped` (строки ~608–630);
-    в `\insertbiblioauthorgrouped` первая группа (ВАК) при `\ifsynopsis` —
-    `resetnumbers=true`, иначе `resetnumbers=false`, остальные — `false`.
-- `common/newnames.tex` — заголовки групп `\bibtitleauthor*` (строки ~34–43);
-  переиспользуются: `\bibtitleauthor`, `\bibtitleauthorscopus`,
-  `\bibtitleauthorwos`, `\bibtitleauthorother`, `\bibtitleauthorpatent`,
-  `\bibtitleauthorprogram`.
-- `common/characteristic.tex` — невидимый подсчёт (блок
-  `\phantom{\printbibliography[heading=nobibheading, section=1, env=count*, ...]}`
-  внутри `\begin{refsection}[bl-author, bl-registered]` + `\nocite{*}`, строки
-  ~184–194) и фраза «Основные результаты…» (строки ~198–225).
-- `common/setup.tex` — общие счётчики-переключатели с `\@ifundefined`-гардом
-  (паттерн: `draft`, `bibliosel`, …).
-- `Synopsis/setup.tex` — счётчик `bibgrouped` (0/1) с гардом;
-  `Synopsis/content.tex` — три блока `\ifnum \value{bibgrouped}>0` (строки
-  ~362, 371, 378) в ветке biblatex; ветка bibtex (строки ~330–334) не трогается
-  (bibtex не умеет несколько библиографий).
-- `Dissertation/references.tex` — ручной выбор макроса комментариями
-  (строки ~6–11); `\insertbibliofull` активен.
-- `Makefile` / `usercfg.mk` — переменная `BIBGROUPED` (комментарий `0=no;1=yes`);
-  `latexmkrc` передаёт любое значение в преамбулу
-  (`\newcounter{bibgrouped}\setcounter{bibgrouped}{N}`) — менять не нужно.
-- `docs/template/Bibliography.md` — документация полей/`bibgrouped`/макросов
-  (строки ~38, ~87–130, ~148–149).
+  - sourcemap: булево поле `authorX` → ключевое слово `biblioauthorX`
+    (без привязки к datasource!); `authorvakcat=K<n>` + тип записи →
+    `biblioauthorvakK<n>journal|conf`; `authorwl=n` + тип →
+    `biblioauthorwlK<n>journal|conf`; `authorrsci`/`authorscopus`/`authorwos`/
+    `authorother` + тип → `…journal|conf`; все `inproceedings` из
+    `author.bib` → `biblioauthorinproc`; все записи всех баз → `bibliofull`;
+    `author.bib` → `biblioauthor`, `external.bib` → `biblioexternal`.
+  - фильтры: `vakK<n>journal|conf`, `wlK<n>journal|conf`,
+    `rscijournal|conf`, `scopusjournal|conf`, `wosjournal|conf`,
+    `otherjournal|conf`, `spbugoodjournal` (ВАК К1/К2 ∪ RSCI ∪ Scopus ∪ WoS,
+    журнальные), `spbiconf` (все inproceedings автора).
+  - счётчики `citeauthor*` + окружения `count*`;
+    `\insertbiblioauthorgroupedspbu` — вложенная структура, пустые группы
+    подавляются по счётчикам (заполняются невидимой библиографией в
+    `common/characteristic.tex`).
+  - `sorting=none` — порядок вывода = порядок цитирования.
+- `common/characteristic.tex` — невидимый подсчёт (refsection 1,
+  `\nocite{*}`, datasources `bl-author, bl-registered` — external.bib в
+  подсчёт НЕ входит) + фраза «Основные результаты…» (вариант СПбГУ при
+  `bibgrouped>1`); блок «Личный вклад» (черновик, issue 8) с `\autocite` на
+  9 ключей (строки ~288–296).
+- `Synopsis/content.tex` — явный `\nocite`-список (9 демо-ключей, строки
+  ~344–352) + `\insertbiblioauthorselected` (0/1/2 по счётчику `bibgrouped`).
+- `Makefile`/`usercfg.mk` — `BIBGROUPED` (0/1/2), передаётся в преамбулу
+  через `latexmkrc` (`\setcounter{bibgrouped}{N}`).
+- `biblio/check-bib-dupes-and-usage.py` — дедупликация и неиспользуемые
+  ключи.
+- `scripts/sync_plan_comment.py` — зеркало плана на issue.
+- Снапшоты данных: `tasks/data/venues_elibrary.json` (eLibrary-ID),
+  `tasks/data/venues_journalrank.json` (БС-уровни), `publications.md`
+  §8.2/§8.3 (статусы с источниками).
 
-## Модель данных (решение)
+## Модель данных
 
-Новые поля записей `biblio/author.bib` (опциональные; запись без них просто не
-попадает в новые группы):
+### Поля (определены в #6)
 
 | Поле | Значения | Смысл |
 |---|---|---|
-| `authorvakcat` | `K1` \| `K2` \| `K3` | категория издания в Перечне ВАК (текущая, по сост. на 2026) |
-| `authorwl` | `1` \| `2` \| `3` \| `4` | уровень белого списка (БС) на момент публикации (БС существует с 20.10.2022; раньше — поле не ставится) |
+| `authorvak` | `true` | в Перечне ВАК на момент публикации |
+| `authorvakcat` | `K1`\|`K2`\|`K3` | категория Перечня ВАК на момент публикации |
+| `authorwl` | `1`–`4` | уровень белого списка на момент публикации (БС существует с 20.10.2022; раньше — не ставится) |
 | `authorrsci` | `true` | индексируется RSCI |
+| `authorscopus` | `true` | индексируется Scopus |
+| `authorwos` | `true` | индексируется Web of Science CC |
+| `authorconf` | `true` | конференционная работа |
+| `authorother` | `true` | издание вне всех категорий (журнал или конференция) |
 
-Журнал/конференция — из типа записи (`entrytype=article` /
-`entrytype=inproceedings`), отдельное поле НЕ вводится.
+Тип записи определяет вложенное деление: `@article` → «Журнальные:»,
+`@inproceedings` → «Конференционные:».
 
-Ключевые слова: `authorrsci` мапится в `biblioauthorrsci` (паттерн sourcemap);
-`authorvakcat`/`authorwl` — напрямую в фильтрах по значению поля (маппинг не
-нужен).
+### Распределение полей (45 записей; статусы — `publications.md` §8.2/§8.3)
 
-## Subtasks
+| # | Год | Площадка | Тип | vak | vakcat | wl | rsci | scopus | wos | conf | other |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | 2015 | CEE-SECR | conf |  |  |  |  | ✓ |  | ✓ |  |
+| 7 | 2016 | Труды ИСП РАН | journal | ✓ | K1 |  | ✓ |  |  |  |  |
+| 8 | 2016 | Системы и средства информатики | journal | ✓ | K1 |  | ✓ |  |  |  |  |
+| 9 | 2017 | CEE-SECR | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 11 | 2017 | CCIS «Средства и методы анализа программ» | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 12 | 2018 | GDMM (GRADES/NDA) | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 13 | 2018 | ACM SIGPLAN Symposium on Scala | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 14 | 2018 | Труды ИСП РАН | journal | ✓ | K1 |  | ✓ |  |  |  |  |
+| 15 | 2019 | Programming and Computer Software | journal |  |  |  |  | ✓ | ✓ |  |  |
+| 16 | 2019 | GDMM (GRADES/NDA) | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 17 | 2019 | Труды ИСП РАН | journal | ✓ | K1 |  | ✓ |  |  |  |  |
+| 18 | 2020 | GDMM (GRADES/NDA) | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 19 | 2020 | ADBIS | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 20 | 2020 | ADBIS/TPDL/EDA 2020 Common Workshops (CCIS 1260) | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 21 | 2021 | Programming and Computer Software | journal |  |  |  |  | ✓ | ✓ |  |  |
+| 22 | 2021 | GDMM (GRADES/NDA) | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 23 | 2021 | НТВИМО | journal | ✓ | K2 |  | ✓ | ✓ |  |  |  |
+| 24 | 2021 | EDBT | conf |  |  |  |  | ✓ |  | ✓ |  |
+| 26 | 2023 | НТВИМО | journal | ✓ | K2 | 3 | ✓ | ✓ |  |  |  |
+| 27 | 2026 | Lobachevskii Journal of Mathematics | journal |  |  | 2 | ✓ | ✓ | ✓ |  |  |
+| 29 | 2025 | SOAP | conf |  |  |  |  |  | ✓ | ✓ |  |
+| 30 | 2026 | STTT | journal |  |  | 2 |  | ✓ | ✓ |  |  |
+| 32 | 2022 | DLT | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 33 | 2024 | Theory of Computing Systems | journal |  |  |  |  | ✓ | ✓ |  |  |
+| 35 | 2019 | LLIWC | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 36 | 2020 | PPoPP | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 37 | 2021 | SEIM (CEUR Vol-2953) | conf |  |  |  |  | ✓ |  | ✓ |  |
+| 39 | 2021 | IPDPSW | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 40 | 2022 | JOSS | journal |  |  |  |  |  |  |  | ✓ |
+| 41 | 2025 | PCT (LNCS) | conf |  |  |  |  |  |  | ✓ | ✓ |
+| 42 | 2026 | Компьютерные инструменты в образовании | journal | ✓ | K2 | 3 |  |  |  |  |  |
+| 44 | 2019 | BIOSYSTEMS | conf |  |  |  |  | ✓ | ✓ | ✓ |  |
+| 45 | 2020 | CMBB (LNCS) | conf |  |  |  |  | ✓ |  | ✓ |  |
+| 46 | 2020 | CMBB (LNCS) | conf |  |  |  |  | ✓ |  | ✓ |  |
+| 47 | 2019 | BMC Bioinformatics (Suppl 17, abstract P2) | journal |  |  |  |  | ✓ | ✓ |  |  |
+| 48 | 2020 | BMC Bioinformatics (Suppl 20, abstract P1) | journal |  |  |  |  | ✓ | ✓ |  |  |
+| 49 | 2025 | STATIC | conf |  |  |  |  |  | ✓ | ✓ |  |
+| 52 | 2017 | Известия вузов. Северо-Кавказский регион. Технические науки | journal | ✓ | K2 |  |  |  |  |  |  |
+| 54 | 2025 | Труды ИСП РАН | journal | ✓ | K1 | 2 | ✓ |  |  |  |  |
+| 55 | 2021 | PhD@VLDB (CEUR Vol-2971) | conf |  |  |  |  | ✓ |  | ✓ |  |
+| 56 | 2013 | СПИСОК-2013 | conf |  |  |  |  |  |  | ✓ | ✓ |
+| 57 | 2013 | Системное программирование | journal |  |  |  |  |  |  |  | ✓ |
+| 58 | 2014 | Наука и инновации в технических университетах | conf |  |  |  |  |  |  | ✓ | ✓ |
+| 59 | 2017 | Языки программирования и компиляторы-2017 | conf |  |  |  |  |  |  | ✓ | ✓ |
+| 60 | 2020 | Труды ИСП РАН | journal | ✓ | K1 |  | ✓ |  |  |  |  |
 
-### S1: Модель данных — поля, sourcemap, фильтры, счётчики + демо-разметка [done] (135e5fe)
+Итого: 19 журнальных + 26 конференционных = 45. `authorvak` — 10
+(K1: 6, K2: 4); `authorwl` — 5; `authorrsci` — 9; `authorscopus` — 29
+(9 ж + 20 к); `authorwos` — 23 (7 ж + 16 к); `authorconf` — 26;
+`authorother` — 6 (`#40`, `#57` — журнальные; `#41`, `#56`, `#58`, `#59` —
+конференционные; без `authorother` они не попали бы ни в одну группу
+сгруппированного списка).
 
-**Code:** `biblio/biblatex.tex` — (1) в sourcemap после мапа `authorprogram`
-(~строка 218) добавить мап `authorrsci` → `,biblioauthorrsci`; (2) после
-существующих `\defbibfilter` (~строка 344) добавить 24 фильтра; (3) в блоке
-счётчиков (~строки 482–560) добавить 24 пары `\newtotcounter` +
-`\defbibenvironment`. `biblio/author.bib` — демо-разметка 9 существующих
-записей новыми полями (таблица ниже).
-**Tests:** `make synopsis` (biber) и `make dissertation` собираются чисто;
-новые поля не ломают bibtex-сборку (`make synopsis USEBIBER=0` — `biblio/biblatex.tex`
-в этом режиме не загружается, но проверить, что `author.bib` с новыми полями
-не ломает bibtex8: неизвестные поля bibtex игнорирует).
-**Docs:** none — документация в S5 (единым блоком, чтобы не дробить).
+### Ожидаемые счётчики (верификация S3/S5)
 
-**Spec:**
-- Фильтры (24), имена и условия:
-  - по ВАК: `vakK1journal`/`vakK1conf` — `authorvakcat=K1 and entrytype=article` /
-    `authorvakcat=K1 and entrytype=inproceedings`; аналогично `vakK2*`, `vakK3*`;
-  - по белому списку: `wlK1journal`/`wlK1conf` — `authorwl=1 and entrytype=article` /
-    `...inproceedings`; аналогично `wlK2*`, `wlK3*`, `wlK4*`;
-  - `rscijournal`/`rsciconf` — `keyword=biblioauthorrsci and entrytype=article` /
-    `...inproceedings`;
-  - `scopusjournal`/`scopusconf` — `keyword=biblioauthorscopus and entrytype=article` /
-    `...inproceedings`;
-  - `wosjournal`/`wosconf` — `keyword=biblioauthorwos and entrytype=article` /
-    `...inproceedings`;
-  - `otherjournal`/`otherconf` — `keyword=biblioauthorother and entrytype=article` /
-    `...inproceedings`;
-  - объединение «хорошие журнальные» (правило 10/5 совета): `spbugoodjournal` —
-    `(authorvakcat=K1 or authorvakcat=K2 or keyword=biblioauthorrsci or
-    keyword=biblioauthorscopus or keyword=biblioauthorwos) and entrytype=article`;
-  - все конференционные работы автора (для фразы «в тезисах докладов»):
-    `spbiconf` — `keyword=biblioauthor and entrytype=inproceedings`
-    (`biblioauthor` мапится на все записи `author.bib` sourcemap'ом,
-    ~строки 223–226).
-- Счётчики (24) — имена = `citeauthor` + имя фильтра, т.е.
-  `citeauthorvakK1journal`, `citeauthorvakK1conf`, …, `citeauthorotherconf`,
-  плюс `citespbugoodjournal` и `citespbuconf`; окружения `countauthorvakK1journal`
-  и т.д. (паттерн: `count` + имя счётчика без `cite`), в том же
-  `\makeatletter`-блоке.
-- Демо-разметка 9 записей (данные — §8.2 плана issue 12, верифицировано
-  2026-12-16; `authorvakcat` — текущая категория Перечня ВАК; `authorwl` —
-  уровень БС на момент публикации; существующие поля `authorvak`/`authorscopus`/
-  `authorwos` НЕ трогать — их аудит за рамками задачи):
+- `citeauthor` = **45**; `citespbugoodjournal` = **17** (`#7 #8 #14 #15 #17
+  #21 #23 #26 #27 #30 #33 #42 #47 #48 #52 #54 #60`); `citespbuconf` = **26**.
+- Фраза в автореферате и введении: «…изложены в 45 печатных изданиях, из
+  которых 17 — журнальные публикации в изданиях категорий К1/К2 Перечня
+  рецензируемых научных изданий или в изданиях, индексируемых RSCI, Scopus
+  или Web of Science, 26 — в тезисах докладов.»
+- Непустые группы СПБГУ-списка: ВАК К1 ж=6; ВАК К2 ж=4; БС K2 ж=3
+  (`#27 #30 #54`); БС K3 ж=2 (`#26 #42`); RSCI ж=9; Scopus ж=9 к=20; WoS ж=7
+  к=16; Прочие ж=2 к=4.
 
-  | Запись | Издание, год | authorvakcat | authorwl | authorrsci |
-  |---|---|---|---|---|
-  | `epelbaum2023multiple` | НТВИМО, 2023 | `K2` | `3` | `true` |
-  | `azimov2021context` | НТВИМО, 2021 | `K2` | — (БС не существовал) | `true` |
-  | `Shemetova2021` | PCS, 2021 | — (не в Перечне) | — | — (RSCI ✗) |
-  | `Orachev2022` | JOSS, 2022 | — (межд.) | — | — |
-  | `Azimov2019` | PCS, 2019 | — | — | — |
-  | `азимов2021алгоритм` | НТВИМО, 2021 | `K2` | — | `true` |
-  | `семен2014инструментальная` | MAIS, 2014 | `K1` | — | `true` |
-  | `Shemetova2023` | TCS, 2023 | — (межд.) | — | — |
-  | `бачище2025pereflex` | Труды ИСП РАН, 2025 | `K1` | `2` | `true` |
+## Источники экспорта (S1)
 
-  Поля добавлять после существующих `author*`-полей записи, в том же стиле
-  (`authorvakcat = {K2}` — с пробелами вокруг `=`, как соседние).
-- Известные расхождения legacy-тегов с верифицированными данными §8.2
-  (фиксация, правка НЕ входит в задачу — аудит старых полей отдельная задача):
-  `Shemetova2021`/`Azimov2019` имеют `authorvak=true`, но PCS не входит в
-  Перечень ВАК (проверено по снапшотам 2019/2021 и актуальному перечню);
-  `Orachev2022` имеет `authorscopus=true`/`authorwos=true`, но JOSS не
-  индексируется в Scopus/WoS (подтверждено редактором JOSS). Новые группы
-  строятся только по новым полям, поэтому на них расхождения не влияют;
-  группы Scopus/WoS (по старым ключевым словам) включают эти записи —
-  ожидаемые числа ниже даны «по существующим тегам».
-- Ожидаемое покрытие демо (для проверки в S2/S4): ВАК К1 — 2 (журн.), ВАК К2 —
-  3 (журн.), ВАК К3 — 0, БС K2 — 1, БС K3 — 1, БС K1/K4 — 0, RSCI — 5 (журн.),
-  Scopus — 6 (журн., по существующим тегам), WoS — 5 (журн., по существующим
-  тегам), прочие — 0, `spbiconf` — 0, `spbugoodjournal` — 9 (все 9 записей:
-  5 через ВАК К1/К2 ∪ RSCI, 4 через Scopus; все — `@article`).
-  Конференционная ветка проверяется структурно — фильтры/подавление пустых
-  групп; реальными конференционными записями наполнится в задаче разметки 42.
+Цепочка на каждую запись (USER GUIDANCE): **страница издателя** («Cite →
+BibTeX») → **doi2bib.org** → **Crossref API**
+(`curl -sL -H "Accept: application/x-bibtex" https://api.crossref.org/works/<DOI>`).
+eLibrary (session-wall): обход как в task 14 S6 (редирект start_session.asp,
+cookie-jar, Firefox UA).
 
-### S2: Макрос `\insertbiblioauthorgroupedspbu` + заголовки [done] (c7ba2d5)
+| # | DOI | Первичный источник | Fallback |
+|---|---|---|---|
+| 5 | 10.1145/2855667.2855672 | ACM DL | doi2bib → Crossref |
+| 7 | 10.15514/ispras-2016-28(2)-8 | ISPRAS (doi.org) | doi2bib → Crossref → eLibrary 26480309 |
+| 8 | 10.14357/08696527160203 | страница журнала (doi.org) | doi2bib → Crossref → eLibrary 26009647 |
+| 9 | 10.1145/3166094.3166104 | ACM DL | doi2bib → Crossref |
+| 11 | 10.1007/978-3-319-71734-0_3 | SpringerLink | doi2bib → Crossref |
+| 12 | 10.1145/3210259.3210264 | ACM DL | doi2bib → Crossref |
+| 13 | 10.1145/3241653.3241655 | ACM DL | doi2bib → Crossref |
+| 14 | 10.15514/ispras-2018-30(2)-8 | ISPRAS (doi.org) | doi2bib → Crossref → eLibrary 34996256 |
+| 15 | 10.1134/S0361768819070041 | SpringerLink (Pleiades) | doi2bib → Crossref |
+| 16 | 10.1145/3327964.3328503 | ACM DL | doi2bib → Crossref |
+| 17 | 10.15514/ispras-2019-31(4)-14 | ISPRAS (doi.org) | doi2bib → Crossref |
+| 18 | 10.1145/3398682.3399163 | ACM DL | doi2bib → Crossref |
+| 19 | 10.1007/978-3-030-54832-2_6 | SpringerLink | doi2bib → Crossref |
+| 20 | 10.1007/978-3-030-55814-7_6 | SpringerLink | doi2bib → Crossref |
+| 21 | 10.1134/S036176882008006X | SpringerLink (Pleiades) | doi2bib → Crossref |
+| 22 | 10.1145/3461837.3464513 | ACM DL | doi2bib → Crossref |
+| 23 | 10.17586/2226-1494-2021-21-4-499-505 | страница журнала НТВИМО (doi.org) | doi2bib → Crossref |
+| 24 | 10.5441/002/edbt.2021.56 | openproceedings.org/2021/conf/edbt/ | Crossref 404 (известно) |
+| 26 | 10.17586/2226-1494-2023-23-2-271-278 | страница журнала НТВИМО (doi.org) | doi2bib → Crossref |
+| 27 | 10.1134/s1995080226616723 | SpringerLink (Pleiades) | doi2bib → Crossref |
+| 29 | 10.1145/3735544.3735585 | ACM DL | doi2bib → Crossref |
+| 30 | 10.1007/s10009-026-00864-y | SpringerLink | doi2bib → Crossref |
+| 32 | 10.1007/978-3-031-05578-2_21 | SpringerLink | doi2bib → Crossref |
+| 33 | 10.1007/s00224-023-10159-3 | SpringerLink | doi2bib → Crossref |
+| 35 | 10.1007/978-3-662-59533-6_17 | SpringerLink | doi2bib → Crossref |
+| 36 | 10.1145/3332466.3374507 | ACM DL | doi2bib → Crossref |
+| 37 | — | CEUR Vol-2953 (ceur-ws.org/Vol-2953) | — |
+| 39 | 10.1109/IPDPSW52791.2021.00049 | IEEE Xplore | doi2bib → Crossref |
+| 40 | 10.21105/joss.03743 | JOSS (openjournals.net) | doi2bib → Crossref |
+| 41 | 10.1007/978-3-032-06751-7_4 | SpringerLink | doi2bib → Crossref |
+| 42 | 10.32603/2071-2340-2026-1-105-114 | страница журнала КИвО (doi.org) | doi2bib → Crossref |
+| 44 | 10.5220/0007472302340241 | SCITEPRESS | doi2bib → Crossref |
+| 45 | 10.1007/978-3-030-63061-4_18 | SpringerLink | doi2bib → Crossref |
+| 46 | 10.1007/978-3-030-63061-4_17 | SpringerLink | doi2bib → Crossref |
+| 47 | 10.1186/s12859-019-3122-9 | BMC (SpringerLink) | doi2bib → Crossref |
+| 48 | 10.1186/s12859-020-03838-2 | BMC (SpringerLink) | doi2bib → Crossref |
+| 49 | 10.1109/static66697.2025.00007 | IEEE Xplore | doi2bib → Crossref |
+| 52 | 10.17213/0321-2653-2017-3-43-48 | страница журнала (doi.org) | doi2bib → Crossref |
+| 54 | 10.15514/ISPRAS-2025-37(6)-40 | ISPRAS (doi.org) | doi2bib → eLibrary 87554245 (DOI не подтверждена в Crossref) |
+| 55 | — | CEUR Vol-2971 (ceur-ws.org/Vol-2971) | — |
+| 56 | — | eLibrary 26296920 | — |
+| 57 | — | eLibrary 26094724 | — |
+| 58 | — | eLibrary 22817484 | — |
+| 59 | — | eLibrary 29440268 | — |
+| 60 | 10.15514/ISPRAS-2020-32(2)-11 | ISPRAS (doi.org) | doi2bib → Crossref → eLibrary 43048343 |
 
-**Code:** `biblio/biblatex.tex` — новый
-`\newcommand*{\insertbiblioauthorgroupedspbu}` рядом с
-`\insertbiblioauthorgrouped` (~строка 630). `common/newnames.tex` — новые
-заголовки рядом с существующими (~строки 37–43): `\bibtitleauthorvakK1` =
-«В изданиях Перечня ВАК, категория К1» (аналогично K2, K3),
-`\bibtitleauthorwlK1` = «В изданиях белого списка, уровень 1 (К1)»
-(аналогично K2–K4), `\bibtitleauthorrsci` = «В изданиях, индексируемых RSCI»,
-`\bibtitlejournal` = «Журнальные:», `\bibtitleconf` = «Конференционные:».
-`common/characteristic.tex` — расширение блока `\phantom{...}`
-(~строки 184–194) строками невидимого подсчёта для 24 новых счётчиков
-(см. Spec).
-**Tests:** `make synopsis BIBGROUPED=1` (с временной проводкой, см. Spec)
-собирает чисто; в PDF автореферата список автора — вложенные группы с верным
-составом (по покрытию демо из S1); пустые группы (ВАК К3, БС K1/K4, прочие,
-все «Конференционные») НЕ печатаются; нумерация сквозная (в автореферате — со
-сброса в первой непустой группе). `make dissertation` собирается (макрос
-определён, но не вызывается).
-**Docs:** none — документация в S5.
+Ключи: 7 существующих сохраняются (`epelbaum2023multiple`=#26,
+`azimov2021context`=#23, `Shemetova2021`=#21, `Orachev2022`=#40,
+`Azimov2019`=#15, `Shemetova2023`=#33, `бачище2025pereflex`=#54); 38 новых —
+как в экспорте (проверка коллизий с ключами `external.bib`/`registered.bib`).
 
-**Spec:**
-- Порядок групп: ВАК К1 → К2 → К3 → БС K1 → K2 → K3 → K4 → RSCI → Scopus →
-  WoS → патенты → программы → прочие.
-- Структура: макрос начинается с `\section*{\bibtitleauthor}` (как
-  существующий); далее категория — ручной заголовок
-  `\noindent\textbf{<заголовок>}\par` (НЕ через `title=` — она печаталась бы
-  и у пустых групп); внутри — подразделы «Журнальные:» / «Конференционные:»
-  через `\noindent\textit{...}\par`; сами списки —
-  `\printbibliography[heading=nobibheading, section=0, filter=<имя>, resetnumbers=...]`.
-  Патенты/программы — без разбивки по типу (один список под заголовком,
-  подавление — по существующим счётчикам `citeauthorpatent`/`citeauthorprogram`).
-- Подавление пустых групп — через счётчики S1: подраздел —
-  `\ifnum \value{citeauthor<фильтр>}>0 ... \fi`; категория — сумма двух
-  счётчиков подразделов, `\ifnum \value{citeauthor<кат>journal}+\value{citeauthor<кат>conf}>0 ... \fi`.
-  Строки невидимого подсчёта для 24 новых счётчиков **коммитятся в S2** (в
-  блок `\phantom{...}` в `common/characteristic.tex`, паттерн существующих
-  строк: `env=count<имя>, filter=<имя>` / `keyword=...`) — они нужны самому
-  макросу; S4 добавит только фразу.
-- Нумерация: первый `\printbibliography` макроса —
-  `\ifsynopsis` → `resetnumbers=true`, иначе `false` (паттерн
-  `\insertbiblioauthorgrouped`); все последующие — `resetnumbers=false`.
-  Краевой случай (первая группа пуста → вторая продолжает нумерацию
-  предыдущего списка) — допустим, поведение как у существующего макроса.
-- Временная проводка для проверки (НЕ коммитить): в `Synopsis/content.tex`
-  заменить ВСЕ ТРИ вхождения `\insertbiblioauthorgrouped` (~строки 363, 372,
-  379) на `\insertbiblioauthorgroupedspbu`, собрать `make synopsis
-  BIBGROUPED=1`, проверить PDF, затем откатить (`git checkout --
-  Synopsis/content.tex`). Постоянная проводка — S3.
-- Проверить поведение `\printbibliography` на пустой фильтр (печатает ли
-  заголовок): подавление строится на счётчиках независимо от этого, но
-  зафиксировать наблюдение в отчёте (нужно для Design Notes upstream).
+### S1: Экспорт BibTeX из источников + план [ ]
 
-### S3: Переключатель `bibgrouped` (0/1/2) + проводка [done] (0b513dc)
-
-**Code:** `common/setup.tex` — определение `bibgrouped` с `\@ifundefined`-гардом
-(перенос из `Synopsis/setup.tex`, секция «Библиография», рядом с `bibliosel`);
-`Synopsis/setup.tex` — удалить своё определение (теперь в `common/`);
-`Synopsis/content.tex` — хелпер `\insertbiblioauthorselected` (3-_way выбор) +
-замена трёх блоков `\ifnum \value{bibgrouped}>0` на `\insertbiblioauthorselected`;
-`Dissertation/references.tex` — закомментированная строка
-`%\insertbiblioauthorgroupedspbu` рядом с существующими вариантами;
-`Makefile` + `usercfg.mk` — комментарий `BIBGROUPED`: `0=no;1=grouped (ВАК);2=grouped (СПбГУ)`.
-**Tests:** `make synopsis` (BIBGROUPED не задан → 0, единый список),
-`make synopsis BIBGROUPED=1` (ВАК-группы), `make synopsis BIBGROUPED=2`
-(СПбГУ-группы) — все три собираются чисто и дают соответствующий список;
-`make dissertation` собирается (счётчик определён, фраза — ВАК-вариант).
-**Docs:** none — документация в S5.
+**Code:** `tasks/data/bibtex/pub<NN>.bib` (45 файлов, NN — номер
+мастер-списка), `tasks/data/bibtex_manifest.json`, архив старого плана
+(`git mv tasks/detailed_plan.md tasks/task6_detailed_plan.archived.md`
+выполнен родителем до запуска S1 — коммитится в S1).
+**Tests:** программная валидация манифеста: 45 записей; у каждой —
+`pub`, `key`, `source`, `url`, `fetched`, `validated`; ключи уникальны и не
+коллидируют с существующими; каждый `.bib` парсится (bibtex-парсер) и
+содержит ровно одну запись.
+**Docs:** план-файл (этот) — коммитится в S1.
 
 **Spec:**
-- Хелпер (определить в `Synopsis/content.tex` в ветке biblatex, перед
-  `\ifnumgreater{\value{usefootcite}}`):
-  ```latex
-  % Выбор стиля списка работ автора по счётчику bibgrouped:
-  % 0 --- единый список; 1 --- сгруппированный (ВАК-стиль);
-  % 2 --- сгруппированный (стиль совета СПбГУ).
-  \newcommand*{\insertbiblioauthorselected}{%
-      \ifnum \value{bibgrouped}>1
-          \insertbiblioauthorgroupedspbu
-      \else
-          \ifnum \value{bibgrouped}>0
-              \insertbiblioauthorgrouped
-          \else
-              \insertbiblioauthor
-          \fi
-      \fi
-  }
-  ```
-- Три блока в `Synopsis/content.tex` (строки ~362, 371, 378) заменяются на
-  `\insertbiblioauthorselected` (общий код — один источник истины).
-- `common/setup.tex`: определение с гардом, комментарий значений 0/1/2;
-  `Synopsis/setup.tex` — блок `bibgrouped` удалить (гард в `common/` сработает
-  первым; дублирование запрещено).
-- `Dissertation/references.tex`: добавить строку
-  `%\insertbiblioauthorgroupedspbu            % Подключаем Bib-базы: работы автора сгруппированные по категориям (стиль совета СПбГУ)`
-  после строки с `\insertbiblioauthorgrouped`.
-- `latexmkrc` менять НЕ нужно (передаёт любое значение).
+1. Для каждой из 45 записей пройти цепочку источников (таблица выше);
+   сохранить сырой экспорт в `tasks/data/bibtex/pub<NN>.bib`.
+2. `tasks/data/bibtex_manifest.json` — массив объектов
+   `{pub, key, doi, source, url, fetched, validated, notes}`; `source` ∈
+   {издатель (название), doi2bib, crossref, ceur, elibrary,
+   openproceedings}; `notes` — отклонения (бот-защита, замена источника,
+   особенности экспорта).
+3. Валидация каждой записи против мастер-списка (`publications.md` §3):
+   год, наличие Grigorev в авторах, соответствие названия (нормализованное);
+   расхождения — в `notes` (экспорт — источник истины для библиографической
+   записи, мастер-список — для идентичности).
+4. Тип записи в экспорте сверить с таблицей «Распределение полей»
+   (`@article`/`@inproceedings`); при несовпадении — поправить тип в файле
+   экспорта и зафиксировать в `notes`.
+5. Коммит: `docs(7-S1): fetch BibTeX exports from publisher pages (45 records) + plan`.
 
-### S4: Вариант фразы характеристики (стиль совета) [done] (4dd39d7)
+### S2: Пересборка `author.bib` + `external.bib` + `\nocite` [ ]
 
-**Code:** `common/characteristic.tex` — (1) в ветке biblatex фраза
-«Основные результаты…» (~строки 198–225) оборачивается в
-`\ifnum \value{bibgrouped}>1` — новый вариант (стиль совета) / `\else` —
-существующий (без изменений); (2) in-code-документация полей/счётчиков
-(закомментированный блок ~строки 261–287) дополняется новыми полями
-(`authorvakcat`, `authorwl`, `authorrsci`) и новыми счётчиками.
-**Tests:** `make synopsis BIBGROUPED=2` — фраза в PDF: «…в 9 печатных
-изданиях, из которых 9 — журнальные публикации в изданиях категорий К1/К2
-Перечня рецензируемых научных изданий или в изданиях, индексируемых RSCI,
-Scopus или Web of Science.» (проверить число вручную: объединение ВАК К1/К2 ∪
-RSCI ∪ Scopus ∪ WoS по 9 демо-записям, только `@article` — попадает все 9:
-5 через ВАК К1/К2 ∪ RSCI, 4 через Scopus; тезисная часть не печатается,
-`citespbuconf`=0); `make synopsis` (0) и `BIBGROUPED=1` — старая фраза
-без изменений; `make dissertation` — старая фраза (bibgrouped=0 по умолчанию).
-**Docs:** none — in-code-комментарии обновлены; `docs/template/` — в S5.
+**Code:** `biblio/author.bib` (45 записей), `biblio/external.bib`
+(`#51`), `Synopsis/content.tex` (`\nocite`-список),
+`common/characteristic.tex` (удаление дублирующей строки `\autocite`).
+**Tests:** `make synopsis` и `make dissertation` — без ошибок и undefined
+citations.
+**Docs:** none (чистый контент; документация — S4).
 
 **Spec:**
-- Новый вариант фразы (точная формулировка — на ревью; черновик):
-  ```latex
-  {\publications} Основные результаты по теме диссертации изложены в~\arabic{citeauthor}~печатных изданиях,
-  из которых \arabic{citespbugoodjournal} --- журнальные публикации в изданиях категорий К1/К2 Перечня рецензируемых научных изданий или в изданиях, индексируемых RSCI, Scopus или Web of~Science%
-  \ifnum \value{citespbuconf}>0
-      , \arabic{citespbuconf} --- в~тезисах докладов.
-  \else
-      .
-  \fi
-  ```
-  (фраза про патенты/программы — общая, остаётся после обоих вариантов, как
-  сейчас; `citespbuconf` — все конференционные работы автора по типу записи,
-  S1).
-- Выбор варианта — `\ifnum \value{bibgrouped}>1` (счётчик гарантирован
-  определён после S3 — `common/setup.tex`).
-- Старый вариант — побайтово без изменений (только перенесён в `\else`).
+1. `biblio/author.bib` — полная замена: 45 записей из экспортов S1
+   (`tasks/data/bibtex/`), ключи по манифесту; к каждой — поля
+   классификации по таблице «Распределение полей»; порядок записей в файле —
+   хронологический (порядок `\nocite`-списка).
+2. 7 существующих записей: тело заменить экспортом, ключ сохранить; поля
+   поправить: `azimov2021context` (#23) — добавить `authorscopus={true}`;
+   `Shemetova2021` (#21) — убрать `authorvak`; `Orachev2022` (#40) — убрать
+   `authorscopus`, `authorwos`, добавить `authorother`; `Azimov2019` (#15) —
+   убрать `authorvak`;
+   `epelbaum2023multiple` (#26), `Shemetova2023` (#33),
+   `бачище2025pereflex` (#54) — поля уже верны (проверить).
+3. `азимов2021алгоритм` (#23 RU) — удалить (дубль физической публикации).
+4. `семен2014инструментальная` (#51) — перенести в `biblio/external.bib`
+   **без полей `author*`** (sourcemap не привязан к datasource — с полями
+   запись попала бы в авторский список).
+5. `common/characteristic.tex` — удалить строку
+   `В работе \autocite{азимов2021алгоритм} автору принадлежит !!!`
+   (дубль строки с `azimov2021context`; черновик «Личный вклад» — issue 8,
+   остальное не трогать).
+6. `Synopsis/content.tex` — заменить `\nocite`-список на 45 ключей в
+   хронологическом порядке (порядок определяет печать, `sorting=none`):
+   2013: #57, #56; 2014: #58; 2015: #5; 2016: #7, #8;
+   2017: #9, #11, #52, #59;
+   2018: #12, #13, #14; 2019: #15, #16, #17, #35, #44, #47;
+   2020: #18, #19, #20, #36, #45, #46, #48, #60;
+   2021: #21, #22, #23, #24, #37, #39, #55; 2022: #32, #40; 2023: #26;
+   2024: #33; 2025: #29, #41, #49, #54; 2026: #27, #30, #42.
+7. Коммит: `feat(7-S2): rebuild author.bib with 45 classified records`.
 
-### S5: Документация [done] (2650f69)
+### S3: Автореферат — `BIBGROUPED=2` + проверка групп [ ]
 
-**Code:** `docs/template/Bibliography.md` — (1) секция полей (~строка 38):
-добавить `authorvakcat`, `authorwl`, `authorrsci` с описанием значений;
-(2) секция `bibgrouped` (~строки 87–93): значения 0/1/2 + пример
-`\setcounter{bibgrouped}{2}`; (3) секция сгруппированного списка
-(~строки 107–130): описать `\insertbiblioauthorgroupedspbu` (вложенная
-структура, подавление пустых групп, порядок категорий); (4) секция заголовков
-(~строки 148–149): новые `\bibtitle*`.
-**Tests:** none — чистый markdown; проверить рендеринг и ссылки.
-**Docs:** сам подзадача документация; проверить, что факты не дублируются с
-in-code-комментариями (один источник истины: значения полей — в
-`Bibliography.md`, in-code-комментарии в `characteristic.tex` — краткие).
-
-**Spec:**
-- Стиль — как у существующих секций (таблицы/списки, те же формулировки).
-- Указать: новые поля опциональны; журнал/конференция — из типа записи;
-  `authorvakcat` — текущая категория Перечня ВАК; `authorwl` — уровень БС на
-  момент публикации (БС с 20.10.2022).
-- Указать ограничение: bibtex-режим (`bibliosel=0`) новые инструменты не
-  поддерживает (как и существующий `\insertbiblioauthorgrouped`).
-
-### S6: Полная матрица + финальный QA [done] (24c9030)
-
-**Code:** по результатам `make examples` — правки при обнаруженных проблемах
-(если нет — без кодовых изменений).
-**Tests:** `make examples` (3 движка × 2 бэкенда × draft on/off + презентация)
-— все сборки зелёные, без ошибок и undefined references.
-**Docs:** none — план помечается done.
+**Code:** `usercfg.mk` (`BIBGROUPED = 2`).
+**Tests:** `make synopsis` — без ошибок; `pdftotext` автореферата: фраза
+«…в 45 печатных изданиях, из которых 17 — журнальные публикации… 26 — в
+тезисах докладов.»; заголовки групп: «В изданиях Перечня ВАК, категория К1»,
+«…К2», «В изданиях белого списка, уровень 2 (К2)», «…уровень 3 (К3)»,
+«В изданиях, индексируемых RSCI», «…Scopus», «…Web of Science»,
+«В прочих изданиях»; подразделы «Журнальные:»/«Конференционные:»; пустые
+группы (ВАК К3, БС K1/K4, патенты, программы) отсутствуют.
+**Docs:** none.
 
 **Spec:**
-- Запустить `make examples` (это качество-гейт для изменений слоя шаблона).
-- Известный pre-existing дефект (проверено на чистом MAIN `10696be`,
-  введён коммитом `3437949`): запись `азимов2021алгоритм` в
-  `biblio/author.bib` имеет ДВА поля `author`; bibtex8 завершается с кодом 1
-  (warning «I'm ignoring азимов2021алгоритм's extra "author" field»), latexmk
-  трактует ненулевой код как ошибку → все bibtex-сборки (`make synopsis
-  USEBIBER=0`, bibtex-половина `make examples`) красные на базлайне. Правка в
-  рамках S6: удалить второе (латиницей) поле `author` — нейтрально по выводу
-  (и bibtex8, и biber сохраняют первое поле), устраняет warning.
-- Финальный QA: (1) `git log MAIN..HEAD` — ровно по коммиту на подзадачу,
-  формат `feat(6-S<n>)`/`docs(6-S<n>)`; (2) `git log MAIN..HEAD --format=%B |
-  grep -cE '^(Fixes|Closes) #[0-9]+$'` = 0 до последнего коммита; (3) в
-  коммите этой подзадачи standalone-строка `Closes #6` (если подзадача без
-  кодовых изменений — в коммите «mark S6 done in plan»); (4) `python3
-  scripts/sync_plan_comment.py 6 --check` = 0.
-- Коммит этой подзадачи несёт `Closes #6`.
+1. `usercfg.mk` — раскомментировать/задать `BIBGROUPED = 2` (постоянный
+   режим автореферата).
+2. Проверить PDF по Tests (счётчики и группы — по «Ожидаемым счётчикам»).
+3. Коммит: `feat(7-S3): enable SPbU grouped bibliography in synopsis (BIBGROUPED=2)`.
 
-## Design Notes (discovered during implementation)
+### S4: Документация [ ]
 
-### Ограничение `\defbibfilter` (S1)
+**Code:** `docs/dissertation/publications.md` (§7, §8.2, §8.3, «Открытые
+пункты»), при необходимости `docs/template/Bibliography.md`.
+**Tests:** none (чистый контент).
+**Docs:** этот шаг и есть документация.
 
-Условия `\defbibfilter` разбираются ограниченным парсером (biblatex.sty,
-`\defbibfilter`/`\blx@defbibfilter@ii`): распознаются ТОЛЬКО тесты
-`segment`, `type`, `subtype`, `keyword`, `category` — любой другой токен
-даёт `\blx@err@filter`. Произвольные поля (`authorvakcat=K1`) и даже
-`entrytype=article` (правильный токен — `type=article`) в условиях фильтров
-НЕ поддерживаются. Поэтому реализация S1 следует установленному паттерну
-кодовой базы: sourcemap выводит производные ключевые слова
-(`biblioauthorvakK1journal` и т.д., 23 мапа), фильтры тестируют ключевые
-слова. Имена фильтров/счётчиков — как в плане (совместимо с S2/S4).
-Семантика `final=true` в шагах sourcemap (проверено по исходникам biber,
-`Biber/Input/file/bibtex.pm`): прерывает мап при НЕСОВПАДЕНИИ шага; при
-совпадении обработка продолжается. `match` — case-sensitive (есть отдельный
-`matchi`), значения полей — заглавные (`K1`/`K2`/`K3`).
+**Spec:**
+1. `publications.md` §7 «Соотношение групп с полями author.bib» — заменить
+   «предложение» на фактическое состояние: таблица распределения полей (45
+   записей) из этого плана + итоговые счётчики + примечание: `#38`, `#43`,
+   `#53` вне `author.bib` до закрытия «издание уточнить» (issue 14); `#51` —
+   в `external.bib`.
+2. `publications.md` §8.2 — строки STTT и BMC Bioinformatics: столбец БС
+   «н/п» → «2 (2023; данных за 2025/2026 нет)» / «1 (2023; данных за
+   2025/2026 нет)» (по снапшоту journalrank; решение пользователя
+   2026-12-16 — единообразно по снапшоту); источник — journalrank.
+3. `publications.md` §8.3 — строка `#30`: добавить «БС K2 (2023, best-effort)».
+4. `publications.md` §7 «Открытые пункты» — пункт про `author.bib`: статус
+   «обновлено в issue 7 (45 записей)».
+5. `docs/template/Bibliography.md` — проверить, что поля `authorvakcat`/
+   `authorwl`/`authorrsci` и `BIBGROUPED=2` задокументированы (внесено в #6);
+   при отсутствии — дополнить.
+6. Коммит: `docs(7-S4): update publications.md §7/§8 to actual field state`.
 
-### Pre-existing bibtex-сбой (найден при верификации S1)
+### S5: Финальная верификация + `Closes #7` [ ]
 
-- Симптом: `make synopsis USEBIBER=0` падает: bibtex8 exit 1 (Perl 256) из-за
-  warning «I'm ignoring азимов2021алгоритм's extra "author" field»; latexmk
-  трактует ненулевой код как ошибку.
-- Корень: коммит `3437949` (MAIN, 2026-12-15) добавил второе поле `author`
-  (латиницей) в запись `азимов2021алгоритм`; bibtex8 сохраняет первое поле и
-  предупреждает о дубликате.
-- Влияние: bibtex-половина матрицы `make examples` красная на базлайне —
-  блокирует гейт S6.
-- Решение: удалить дублирующее поле в S6 (нейтрально по выводу).
+**Code:** none (верификация) + mark-done плана.
+**Tests:** полный прогон (см. Spec).
+**Docs:** mark-done в плане.
 
-### Pre-existing bibtex-сбой №2: неопределённые макросы месяцев (найден при верификации S6)
+**Spec:**
+1. `make distclean` → `make synopsis` → `make dissertation` (дефолтный
+   движок xelatex+biber): ноль ошибок, ноль undefined references/citations;
+   `*.log` без `Error` и «undefined».
+2. `make examples` — полная матрица (т.к. тронут `common/characteristic.tex`):
+   все сборки зелёные.
+3. `python3 biblio/check-bib-dupes-and-usage.py` — без дублей и
+   неиспользуемых ключей (все 45 ключей процитированы `\nocite` в
+   автореферате).
+4. `pdftotext`-проверка фразы и групп (как в S3) на финальном PDF.
+5. Summary-комментарий на issue 7 (результат: 45 записей, счётчики 45/17/26,
+   структура групп, что отложено в issue 14).
+6. Mark-done S5 в плане + `python3 scripts/sync_plan_comment.py 7`.
+7. Коммит: `docs(7-S5): final verification, summary comment` + standalone-
+   строка `Closes #7`.
 
-- Симптом: после устранения сбоя №1 (дублирующее поле `author`) `make
-  synopsis USEBIBER=0` всё ещё падал: xelatex `Undefined control sequence`
-  на `\bbljan` в `synopsis.bbl` (строка `\newblock 2021. --- \bbljan{}. ---`).
-- Корень: bst `utf8gost71u.bst` (и все родственные в `BibTeX-Styles/`) для
-  поля `month` выводит в .bbl макросы `\bbljan{}`…`\bbldec{}`
-  (`MACRO {jan} {"\bbljan{}"}` и т.д.), которые должны быть определены в
-  преамбуле; в истории репозитория они не определялись ни в одном .tex/.sty
-  (проверено `git log -S 'bbljan'`). Сбой был скрыт сбоем №1: bibtex8
-  завершался с кодом 1 на дубликате `author` до того, как xelatex доходил до
-  .bbl. Записи с полем `month` в `author.bib` появились в `e334b12`
-  (2026-03-03, MAIN).
-- Влияние: любая bibtex-сборка документа, база которого содержит запись с
-  `month`, красная (synopsis/dissertation/presentation).
-- Решение (S6, `24c9030`): 12 макросов `\bbl*` определены в
-  `biblio/predefined.tex` (bibtex-преамбула, общая для всех трёх
-  документов, рядом с настройками bst). Значения — standalone-формы месяцев
-  русского локаля biblatex (russian.lbx, строки `january`–`december`: янв.,
-  февр., март, апр., май, июнь, июль, авг., сент., окт., нояб., дек.) с
-  заглавной буквой — как в выводе biblatex, где месяц без дня следует за
-  `\newblock` и капитализируется («Янв.», «Дек.», «Авг.» — сверено с PDF
-  biber-сборки). У локаля ДВЕ формы: `january`–`december` (standalone,
-  именительный: март, май, июнь, июль) и `datejanuary`–`datedecember`
-  (датная, родительный: марта, мая, июня, июля — для «15 мая»); при выводе
-  месяца без дня biblatex использует standalone-формы. Точки в значениях
-  НЕТ: bibtex `add.period$` добавляет точку после литерального текста
-  `\bbljan{}` (текст оканчивается на `}`, собственная точка макроса была бы
-  лишней — «Янв..»).
-- Ревью-правка (после матрицы): `\bbljun`/`\bbljul` изначально были «Июн»/
-  «Июл» — сокращения, отсутствующие в локале (локаль не сокращает июнь/
-  июль); заменены на «Июнь»/«Июль» для полного совпадения бibtex- и
-  biber-рендеринга (демо-данные jun/jul не содержат, расхождение было
-  латентным).
+## Конвенции
 
-### `\ifnum` не поддерживает арифметику в этой версии TeX (S2)
-
-- Симптом: условие вида `\ifnum \value{A}+\value{B}>0` (из Spec S2) падает:
-  `LaTeX Error: Missing = inserted for \ifnum` на токене `+`.
-- Корень: это СТАНДАРТНОЕ поведение TeX (не особенность TeX Live 2025/Debian):
-  операнды `\ifnum` — одиночные числа или регистры, арифметические выражения
-  в условии НЕ поддерживаются ни в одном движке (проверено: `\ifnum 2+3>0`,
-  `\ifnum \count0+\count1>0`, `\ifnum \value{A}+\value{B}>0` — все падают с
-  `Missing = inserted for \ifnum`; `\ifnum 5>0` — работает). Арифметика в TeX
-  выполняется через `\advance`/присваивание регистру.
-- Обход (реализовано в S2): сумма двух счётчиков категории считается в
-  счётчик-временку `\spbuCatSumCnt` через `\advance` (стандартный, переносимый
-  механизм, работает и в «битом», и в нормальном TeX):
-  `\spbuCatSumCnt=\value{A}\relax \advance\spbuCatSumCnt by \value{B}\relax
-  \ifnum \spbuCatSumCnt>0 ... \fi`.
-- Влияние на S4/S6: любая арифметика в `\ifnum` в новых фразах/проверках
-  должна идти через `\advance` в регистр, а не прямо в условии.
-
-### Имена макросов заголовков: цифры в имени невозможны (S2)
-
-- Симптом: `\newcommand{\bibtitleauthorvakK1}{...}` падает:
-  `LaTeX Error: Missing \begin{document}` — имя управляющей последовательности
-  состоит только из букв, цифра `1` обрывает имя (`\bibtitleauthorvakK` +
-  лишний токен `1`, печатаемый в преамбуле).
-- Решение: категория К1/К2/К3/К4 кодируется римскими цифрами в имени макроса:
-  `\bibtitleauthorvakKI`/`KII`/`KIII`, `\bibtitleauthorwlKI`/`KII`/`KIII`/`KIV`
-  (текст заголовка по-прежнему с арабскими цифрами: «категория К1»). Имена
-  фильтров/счётчиков (`vakK1journal`, `citeauthorvakK1journal`) цифры НЕ
-  содержат в имени управляющей последовательности (это строковые аргументы) —
-  они остались как в плане.
-
-### Нумерация — фиксированная на запись, а не сквозная по списку (S2)
-
-- Наблюдение (проверено по PDF, `defernumbers=true`): каждая запись получает
-  номер при ПЕРВОМ выводе (в порядке команд `\printbibliography` макроса) и
-  СОХРАНЯЕТ его во всех последующих группах, где она повторяется. Это поведение
-  СУЩЕСТВУЮЩЕГО `\insertbiblioauthorgrouped` (его группа Scopus печатает записи
-  с номерами 1, 3, 8, 4, 5, 9 — их фиксированные номера, а не свежая 1–6).
-- Следствие: «ожидаемый состав» S2 со сквозной нумерацией 1–23 неверен —
-  нумерация не сквозная по позициям списка, а фиксированная на запись.
-  Структура (группы, состав, подавление пустых) — верна и совпадает с
-  существующим макросом («как у существующего» — цель достигнута).
-- Демо-нумерация: семен2014=1, бачище2025=2, epelbaum=3, azimov2021context=4,
-  азимов2021алгоритм=5, Shemetova2021=6, Orachev2022=7, Azimov2019=8,
-  Shemetova2023=9.
-
-### `\printbibliography` на пустой фильтр ничего не печатает (S2)
-
-- Наблюдение (проверено по PDF с зондом `\typeout`):
-  `\printbibliography[heading=pubsubgroup, section=0, filter=<пустой>, title=X]`
-  при 0 совпадающих записях печатает НИЧЕГО — ни заголовок/`title`, ни список.
-- Значение: подавление пустых групп в макросе строится на счётчиках, потому что
-  РУЧНЫЕ заголовки категории (`\noindent\textbf{...}\par`) и подраздела
-  (`\noindent\textit{...}\par`) независимы от `\printbibliography` и печатались
-  бы и у пустых групп; сам `\printbibliography` пустую группу не печатает.
-
-### `%` в конце строк новой фразы (S4)
-
-- Черновик фразы в Spec S4 показывал внутренний
-  `\ifnum \value{citespbuconf}>0` без `%` в конце строк. Без `%` после `>0`
-  и `\else` перенос строки в горизонтальном режиме становится пробелом, и
-  печатается лишний пробел перед запятой/точкой («Science , 9 --- ...» /
-  «Science .»).
-- Реализация: применено стандартное для кодовой базы подавление переноса
-  (`%` после условия, `\else` и `\fi`, за которым идёт продолжающийся текст);
-  видимая формулировка совпадает с черновиком побуквенно. Старый вариант
-  перенесён в `\else` побайтово (только переотступлен на уровень вложенности).
+- Номера публикаций в `.md` — `\#n` (GFM); в issue-комментариях — `` `#n` ``
+  (inline code).
+- Стиль: 4-space indent, без trailing whitespace, LF, UTF-8, один финальный
+  newline.
+- Коммиты: один на подзадачу, один идентификатор `7-S<n>`.
