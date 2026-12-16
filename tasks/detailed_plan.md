@@ -184,7 +184,7 @@
     будущие синхронизации с upstream могут конфликтовать на перемещённых
     файлах — раскладка форка приоритетна.
 
-### S5: Update the skills (documentation, reusing, planning) [ ]
+### S5: Update the skills (documentation, reusing, planning) [done] (2ee9779)
 
 **Code:**
 - `.opencode/skills/documentation/SKILL.md`
