@@ -253,7 +253,7 @@ cookie-jar, Firefox UA).
    экспорта и зафиксировать в `notes`.
 5. Коммит: `docs(7-S1): fetch BibTeX exports from publisher pages (45 records) + plan`.
 
-### S2: Пересборка `author.bib` + `external.bib` + `\nocite` [ ]
+### S2: Пересборка `author.bib` + `external.bib` + `\nocite` [done] (960a034)
 
 **Code:** `biblio/author.bib` (45 записей), `biblio/external.bib`
 (`#51`), `Synopsis/content.tex` (`\nocite`-список),
