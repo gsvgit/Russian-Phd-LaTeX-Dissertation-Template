@@ -125,7 +125,7 @@ bibitem 1–7 кандидатской; нет дублей физических
 - Упомянуть `biblio/check-bib-dupes-and-usage.py` как инструмент дедупликации для
   будущей задачи по author.bib.
 
-### S3: Consistency review
+### S3: Consistency review [done] (d6590c0)
 
 **Code:** `tasks/publications.md` — исправить несоответствия.
 **Tests:** none — чистая проза. Проверка: счётчики согласованы между разделами; нет
