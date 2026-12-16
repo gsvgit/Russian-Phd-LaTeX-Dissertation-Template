@@ -239,7 +239,7 @@ pub = {4, 9, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 27, 29, 30, 32, 33, 35,
 - Коммит: `docs(14-S2): add ORCID snapshot, reclassify #55 FP→COUNTABLE`
   (файлы: `tasks/data/venues_orcid.json` + `docs/dissertation/publications.md`).
 
-### S3: §8.1 источники + §8.2 столбцы WoS CC и Scopus
+### S3: §8.1 источники + §8.2 столбцы WoS CC и Scopus [done] e377ee1
 
 **Code:** `docs/dissertation/publications.md` — §8.1 (таблица источников, +2
 строки), §8.2 (вводный абзац + столбцы «WoS CC» и «Scopus» 35 существующих
