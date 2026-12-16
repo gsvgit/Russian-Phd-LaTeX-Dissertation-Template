@@ -9,9 +9,9 @@ LaTeX-шаблон для русской кандидатской диссерт
 
 [**Примеры компиляции шаблона**](https://github.com/AndreyAkinshin/Russian-Phd-LaTeX-Dissertation-Template/releases/latest).
 
-[**Установка программного обеспечения и сборка диссертации в файлы PDF**](Readme/Installation.md).
+[**Установка программного обеспечения и сборка диссертации в файлы PDF**](Installation.md).
 
-[**Как писать диссертацию на GitHub?**](Readme/github.md)
+[**Как писать диссертацию на GitHub?**](github.md)
 
 ## Обсуждение
 Общие вопросы лучше всего писать в gitter-канал:
@@ -42,8 +42,6 @@ LaTeX-шаблон для русской кандидатской диссерт
   * [setup.tex](Presentation/setup.tex): Файл упрощённой настройки оформления
   презентации.
 * **[папка Documents](Documents/):** Полезные документы (ГОСТ-ы и постановления).
-* [REGULATORY_DOCS.md](REGULATORY_DOCS.md): Нормативные документы СПбГУ для защиты
-докторской диссертации (ссылки + анализ).
 * **[папка PSCyr](PSCyr/):** Пакет PSCyr + инструкции по установке.
 * **[папка BibTeX-Styles](BibTeX-Styles/):** Подборка русских стилевых пакетов
 BibTeX под UTF-8.
@@ -90,12 +88,13 @@ BibTeX под UTF-8.
   презентации с добавлением подписей под слайдами.
 * [tikz.tex](tikz.tex): Файл изолированной сборки векторной графики [tikz](https://www.ctan.org/pkg/pgf).
 
+Рабочие документы по диссертации — в [../dissertation/](../dissertation/)
+
 ## Дополнительная полезная информация
 
-* [Оформление библиографии](Readme/Bibliography.md)
-* [Как вносить правки в проект](CONTRIBUTING.md)
-* [Автор диссертации: публикации, проекты, профили в агрегаторах](AUTHOR.md)
-* [Полезные ссылки](Readme/Links.md)
+* [Оформление библиографии](Bibliography.md)
+* [Как вносить правки в проект](../../CONTRIBUTING.md)
+* [Полезные ссылки](Links.md)
 * [Шаблон в галерее шаблонов ShareLaTeX](https://www.sharelatex.com/templates/thesis/russian-phd-latex-dissertation-template) (очень старая версия).
 
 ## Благодарности

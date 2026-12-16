@@ -1,142 +1,232 @@
-# Detailed Plan — Issue 5: Актуализировать список публикаций
+# Detailed Plan — Issue 13: Реструктуризация документации
 
 ## Context
 
-- **Task:** актуализировать список публикаций автора докторской диссертации.
-- **Deliverable:** `tasks/publications.md` — рабочий документ с логической группировкой.
-- **Scope (важно):** ТОЛЬКО рабочий документ. НЕ менять `biblio/author.bib` и НЕ
-  формировать раздел публикаций в диссертации/автореферате — это отдельная задача.
-- **Источники:** ORCID (основной), Google Scholar (основной), eLibrary
-  (дополнительный, ручной кросс-чек — авто-доступ заблокирован), кандидатская
-  диссертация (список для исключения).
-- **Политика:** препринты НЕ считаются; учитываются только журнальные/конференционные
-  печатные работы.
-- **Требование:** каждая запись итогового списка — ПОЛНОЕ НАЗВАНИЕ + ССЫЛКА.
-- **Приоритет источников:** ORCID и Scholar выше eLibrary (аккаунт eLibrary
-  пересёкся с аккаунтом физика из соседней лаборатории → каждая запись eLibrary
-  требует аккуратной проверки).
+- **Task:** разделить документацию на два слоя — техническую документацию
+  шаблона и рабочие документы по разрабатываемой диссертации; превратить
+  корневой README в тонкую точку входа в диссертацию.
+- **Deliverables:**
+  - `docs/template/` — техническая документация шаблона: `README.md`,
+    `Installation.md`, `Bibliography.md`, `github.md`, `Links.md`, `Documents/`;
+  - `docs/dissertation/` — `AUTHOR.md`, `publications.md`, `REGULATORY_DOCS.md`;
+  - корневой `README.md` — тонкая точка входа в диссертацию (русский);
+  - обновлённые инструкции: `AGENTS.md`, скиллы `documentation`/`reusing`/
+    `planning`, `.gitattributes`.
+- **Решения (согласованы с пользователем, см. issue #13):**
+  - структура: `docs/template/` + `docs/dissertation/` (единый корень `docs/`);
+  - `Readme/` расплющена в `docs/template/` (папка исчезает);
+  - корневой README — на русском;
+  - все перемещения — через `git mv` (сохранение истории).
+- **Вне scope:** `CONTRIBUTING.md`, CI, Makefile, `.tex`-исходники (ссылок на
+  перемещаемые файлы нет); архивные планы задач; иллюстративный git-diff внутри
+  `github.md`; устаревший путь `phd/Synopsis_content.tex` в
+  `docs/dissertation/publications.md` (это данные в /tmp, не репозиторий).
+- **Оговорка про upstream:** в upstream-шаблоне `README.md`, `Readme/`,
+  `Documents/` лежат в корне; будущие синхронизации могут конфликтовать на
+  этих файлах — раскладка форка приоритетна (зафиксировать в AGENTS.md).
 
-## Data (в /tmp/opencode/issue5/)
+## Reuse (reusing skill)
 
-- `inventory.md` — свёртка ORCID+Scholar (предварительные статусы; в S1 пересчитать).
-- `exclusion.md` — 7 исключённых (bibitem 1–7) + предварительный зачётный набор
-  (ВНИМАНИЕ: предварительный набор занижен — в S1 исправить).
-- `orcid.json` / `orcid_works.csv` — сырые данные ORCID (38 работ).
-- `phd/Synopsis_content.tex` — автореферат кандидатской (список публикаций, строки 238–254).
-- `phd/Dissertation_biblio.bib` — полный список литературы кандидатской (106 записей).
-
-## Ключевое правило (КРИТИЧЕСКОЕ)
-
-ИСКЛЮЧАЮТСЯ ТОЛЬКО 7 публикаций, перечисленных в кандидатской диссертации
-(Synopsis bibitem 1–7). ВСЕ остальные реальные публикации Григорьева (2013–2026)
-ЗАЧЁТНЫЕ, если они не: препринт (не считается), ложная атрибуция (Grigorev не автор),
-или не-публикация (диплом/курсовая/оргкомитет).
-
-7 исключённых (карта bibitem → публикация):
-1. Разработка синтаксических анализаторов в проектах по автоматизированному
-   реинжинирингу информационных систем (2013) — Кириленко, Григорьев, Авдюхин — НТВ СПбГПУ 174(3)
-2. Инструментальная поддержка встроенных языков в интегрированных средах разработки (2014) — МАИС 21(6)
-3. Обобщенный табличный LL-анализ (2015) — Григорьев, Рагозина — Системы и средства информатики 25(1)
-4. GLR-based abstract parsing (2013) — CEE-SECR '13
-5. String-embedded language support in integrated development environment (2014) — CEE-SECR '14
-6. From Abstract Parsing to Abstract Translation (2014) — Young Researchers' Colloquium
-7. Relaxed Parsing of Regular Approximations of String-Embedded Languages (2015) — PSI 2015 (Ershov)
-
-## Существующая инфраструктура (reuse)
-
-- `Readme/Bibliography.md` — механизм автоподсчёта публикаций через поля
-  `authorvak`/`authorscopus`/`authorwos`/`authorconf`/`authorother` в `biblio/author.bib`.
-  Рабочий документ должен соотносить группы с этими полями (для будущей задачи по author.bib).
-- `biblio/check-bib-dupes-and-usage.py` — скрипт проверки дублей; упомянуть как инструмент
-  для будущей задачи по author.bib.
+- Новых макросов, фигур, библиографических записей нет.
+- Meta-docs: обновляются существующие секции на месте (`AGENTS.md`, скиллы),
+  новых страниц нет; корневой README переписывается на месте — только
+  навигация, факты берутся из `common/data.tex` и Makefile (без дублирования).
+- Содержимое шаблонного README сохраняется без изменений (правятся только
+  ссылки) — переписывать техническую документацию шаблона не нужно.
 
 ## Subtasks
 
-### S1: Verify & finalize the reconciled publication list [done] (84fce0f)
+### S1: Move the template documentation to docs/template/ [ ]
 
-**Code:** `tasks/publications.md` — создать с разделом «Verified master list»:
-таблица всех публикаций (год, ПОЛНОЕ название, авторы, издание, ссылка, статус,
-источник, примечание). Пока БЕЗ финальной логической группировки.
-**Tests:** none — чистые данные/проза, сборка не затрагивается (tasks/ не компилируется).
-Проверка: у каждой записи есть полное название + ссылка + статус; исключённые = ровно
-bibitem 1–7 кандидатской; нет дублей физических публикаций.
-**Docs:** none — чистый контент.
+**Code:**
+- `git mv README.md docs/template/README.md`
+- `git mv Documents docs/template/Documents`
+- `git mv Readme/Installation.md docs/template/Installation.md`,
+  `git mv Readme/Bibliography.md docs/template/Bibliography.md`,
+  `git mv Readme/github.md docs/template/github.md`,
+  `git mv Readme/Links.md docs/template/Links.md` (папка `Readme/` исчезает)
+- `docs/template/README.md` — поправить относительные ссылки (см. Spec)
+- `.gitattributes` — `Documents/* linguist-documentation` →
+  `docs/template/Documents/* linguist-documentation`
+- `tasks/detailed_plan.md` — заменить этим планом (план issue #5 уже
+  заархивирован как `tasks/task5_detailed_plan.archived.md` через `git mv`)
 
-**Spec:**
-- Источники: `/tmp/opencode/issue5/inventory.md` (свёртка ORCID+Scholar) + `orcid.json`.
-- Для КАЖДОЙ публикации назначить ФИНАЛЬНЫЙ статус:
-  - `EXCLUDED` — одна из 7 кандидатских (совпадение по названию/изданию/году с
-    bibitem 1–7 в `phd/Synopsis_content.tex`).
-  - `COUNTABLE` — реальная печатная работа Григорьева, не исключённая, не препринт/FP/NP.
-  - `PREPRINT` — arXiv (с печатной версией или без) — НЕ считается.
-  - `FP` — ложная атрибуция (Grigorev не автор; напр. одноавторские работы других людей,
-    физическая статья «Compact Neutron Sources…»).
-  - `NP` — не-публикация (диплом/курсовая/оргкомитет).
-- НЕ доверять предварительным статусам в inventory.md — пересчитать по правилу выше.
-  В частности, работы 2015–2018, НЕ входящие в 7 кандидатских (напр. «On development of
-  static analysis tools» 2015, «Certified grammar transformation to CNF» 2016,
-  «Lexical analysis of dynamically generated string expressions» 2016,
-  «CFPQ with structural representation of result» 2017, «Extended CFG parsing with
-  generalized LL» 2017, «CFPQ by matrix multiplication» GDMM 2018,
-  «Parser combinators for CFPQ» 2018, «Синтаксический анализ графов с конъюнктивными
-  грамматиками» 2018) — ЗАЧЁТНЫЕ, а не исключённые.
-- Проверить ФИЗИЧЕСКУЮ РАЗЛИЧНОСТЬ близких пар:
-  - #52 vs #53 (обе 2017, «динамически формируемый код», соавтор Ковалев) — одна или две?
-  - #39 vs #40 (SPbLA: IPDPSW 2021 vs JOSS 2022) — разные (конф. vs журнал).
-  - #27 (Neo4j: arXiv 2023 + Lobachevskii J. Math 47(6) 2026) — одна работа, две формы.
-  - #32 vs #33 (DLT 2022 vs TCS 2024) — разные (конф. vs журнал).
-  - RU/EN версии одной статьи = ОДНА физическая публикация.
-- Уточнить издания для #38 («Empirical study of partial evaluation of matrix and string
-  algorithms») и #43 («Preliminary Study of Interaction Nets…») — если не удалось,
-  пометить «издание уточнить».
-- Для каждой COUNTABLE записи: полное название, авторы, год, издание, DOI/ссылка,
-  источник (ORCID/Scholar).
-- eLibrary: авто-доступ ЗАБЛОКИРОВАН (session-wall). Зафиксировать authorid=714797 и
-  протокол проверки (пересечение аккаунта с физиком → проверять каждую запись). НЕ
-  выдумывать записи eLibrary. Раздел eLibrary оставить как «ожидает ручного кросс-чека».
-- Результат: `tasks/publications.md` с разделом «Verified master list» (таблица).
+**Tests:** none — чистая документация, LaTeX не затрагивается.
 
-### S2: Author the working document (логическая группировка + методология + сводка) [done] (29e8d89)
-
-**Code:** `tasks/publications.md` — переструктурировать в финальный рабочий документ.
-**Tests:** none — чистая проза. Проверка: все разделы на месте; счётчики согласованы;
-у каждой COUNTABLE записи полное название + ссылка.
-**Docs:** none — чистый контент.
+**Docs:** сама подзадача и есть изменение документации.
 
 **Spec:**
-- Структура документа:
-  1. **Методология и источники** — ORCID/Scholar (основные), eLibrary (дополнительный +
-     протокол), правило границы с кандидатской, политика препринтов, принцип физической
-     различимости.
-  2. **Исключённые (7)** — каждая с указанием bibitem и цитатой из Synopsis.
-  3. **Зачётный набор** — ЛОГИЧЕСКАЯ ГРУППИРОВКА:
-     - Ядро CFPQ/FLPQ (формальные языки как ограничения на пути)
-     - Теория грамматик
-     - Оптимизация / суперкомпиляция / частичная вычислительная специализация
-     - Высокопроизводительная линейная алгебра / GPGPU
-     - Прикладное / смежное (биомедицина, статический анализ, графовые БД)
-     Каждая запись: полное название, авторы, год, издание, ссылка.
-  4. **Препринты (не считаются)** — для полноты.
-  5. **Отклонённые** — FP (с причиной) + NP (с причиной).
-  6. **eLibrary** — authorid, протокол, ожидает ручного кросс-чека.
-  7. **Итоговая сводка** — счётчики по группам, итог, открытые пункты.
-- Соотнести группы с полями `authorvak`/`authorscopus`/`authorwos`/`authorconf`/
-  `authorother` (для будущей задачи по author.bib).
-- Упомянуть `biblio/check-bib-dupes-and-usage.py` как инструмент дедупликации для
-  будущей задачи по author.bib.
+- Создать `docs/template/`; перенести файлы через `git mv` (история
+  сохраняется).
+- В `docs/template/README.md` поправить относительные ссылки:
+  - `Readme/Installation.md` → `Installation.md`
+  - `Readme/github.md` → `github.md`
+  - `Readme/Bibliography.md` → `Bibliography.md`
+  - `Readme/Links.md` → `Links.md`
+  - `CONTRIBUTING.md` → `../../CONTRIBUTING.md`
+  - ссылки на `Documents/...` — без изменений (папка переехала вместе с README)
+- В разделе «Структура» `docs/template/README.md`: удалить строку про
+  `REGULATORY_DOCS.md` (не файл шаблона) и добавить строку: «Рабочие документы
+  по диссертации — в [../dissertation/](../dissertation/)».
+- В разделе «Дополнительная полезная информация»: удалить строку про
+  `AUTHOR.md` (документ по диссертации, не по шаблону).
+- Содержимое шаблонной документации (особенности, структура, благодарности,
+  лицензия) не менять — только ссылки.
+- В коммите S1 отметить в этом плане S1 как `[done]` с хэшем коммита.
 
-### S3: Consistency review [done] (d6590c0)
+### S2: Move the dissertation documents to docs/dissertation/ [ ]
 
-**Code:** `tasks/publications.md` — исправить несоответствия.
-**Tests:** none — чистая проза. Проверка: счётчики согласованы между разделами; нет
-дублей физических публикаций; у каждой COUNTABLE записи ссылка; исключённые = ровно
-bibitem 1–7; статусы обоснованы.
-**Docs:** none — чистый контент.
+**Code:**
+- `git mv AUTHOR.md docs/dissertation/AUTHOR.md`
+- `git mv publications.md docs/dissertation/publications.md`
+- `git mv REGULATORY_DOCS.md docs/dissertation/REGULATORY_DOCS.md`
+- поправить относительные ссылки в трёх файлах (см. Spec)
+
+**Tests:** none — чистая документация, LaTeX не затрагивается.
+
+**Docs:** сама подзадача и есть изменение документации.
 
 **Spec:**
-- Сверить: итог COUNTABLE = сумма счётчиков по группам.
-- Проверить, что ни одна физическая публикация не встречается дважды (RU/EN = одна).
-- Проверить, что у каждой COUNTABLE записи есть ссылка.
-- Проверить, что 7 исключённых точно совпадают с bibitem 1–7 Synopsis.
-- Проверить, что раздел eLibrary честный (нет выдуманных записей).
-- Исправить найденные проблемы.
+- `docs/dissertation/AUTHOR.md`:
+  - `biblio/author.bib` → `../../biblio/author.bib` (ссылка + inline-код)
+  - `common/data.tex` → `../../common/data.tex`
+  - `Synopsis/content.tex` → `../../Synopsis/content.tex`
+  - `common/characteristic.tex` → `../../common/characteristic.tex`
+  - `common/concl.tex` → `../../common/concl.tex`
+  - `REGULATORY_DOCS.md` — без изменений (та же папка)
+- `docs/dissertation/REGULATORY_DOCS.md`:
+  - раздел «Связанные документы»: `README.md` → `../../README.md`,
+    `AGENTS.md` → `../../AGENTS.md`, `CONTRIBUTING.md` → `../../CONTRIBUTING.md`,
+    `Documents/` → `../template/Documents/`; `AUTHOR.md` — без изменений
+  - inline-ссылка `Documents/GOST R 7.0.11-2011.pdf` →
+    `../template/Documents/GOST R 7.0.11-2011.pdf`
+- `docs/dissertation/publications.md`:
+  - `Readme/Bibliography.md` → `../template/Bibliography.md`
+  - `biblio/author.bib` → `../../biblio/author.bib` (inline-код)
+  - `biblio/check-bib-dupes-and-usage.py` →
+    `../../biblio/check-bib-dupes-and-usage.py`
+  - `phd/Synopsis_content.tex` — без изменений (вне scope)
+- Содержимое документов не менять — только пути.
+
+### S3: New root README.md — thin entry point to the dissertation [ ]
+
+**Code:** `README.md` — переписать (русский), только навигация.
+
+**Tests:** none — чистая документация, LaTeX не затрагивается.
+
+**Docs:** сама подзадача и есть изменение документации.
+
+**Spec:**
+- Факты (источник истины: `common/data.tex`): название — «Анализ графов с
+  использованием формальных языков в качестве ограничений на пути», автор —
+  Григорьев Семён Вячеславович, степень — доктора физико-математических наук,
+  специальность 2.3.5, организация — СПбГУ.
+- Структура нового README:
+  1. Заголовок + одна строка: рабочий черновик докторской диссертации,
+     построен на Russian-Phd-LaTeX-Dissertation-Template (ГОСТ Р 7.0.11-2011).
+  2. «Содержание» — `Dissertation/` (введение, части 1–8, заключение),
+     `Synopsis/`, `Presentation/`; общие данные — `common/data.tex`.
+  3. «Сборка» — `make` (цели: `make`, `make dissertation`, `make synopsis`,
+     `make presentation`, `make draft`); детали → `docs/template/Installation.md`.
+  4. «Рабочие документы по диссертации» — `docs/dissertation/AUTHOR.md`
+     (автор: публикации, проекты, профили в агрегаторах),
+     `docs/dissertation/publications.md` (верифицированный список публикаций),
+     `docs/dissertation/REGULATORY_DOCS.md` (нормативные документы СПбГУ для
+     защиты).
+  5. «Документация шаблона» — `docs/template/` (README, установка,
+     библиография, ссылки, ГОСТ).
+  6. «Вклад и лицензия» — `CONTRIBUTING.md`, `AGENTS.md` (для агентов);
+     лицензия шаблона CC BY 4.0 (подробности в `docs/template/README.md`),
+     содержательная часть принадлежит автору.
+- Без дублирования фактов: только навигация и однострочные описания; детали —
+  в связанных файлах.
+
+### S4: Update AGENTS.md [ ]
+
+**Code:** `AGENTS.md` — обновить секции (см. Spec).
+
+**Tests:** none — чистая документация, LaTeX не затрагивается.
+
+**Docs:** сама подзадача и есть изменение документации.
+
+**Spec:**
+- «Start here»:
+  - `README.md` — описание: тонкая точка входа в диссертацию (что это за
+    репозиторий, где содержимое, ссылки на рабочие документы и документацию
+    шаблона);
+  - `Readme/Installation.md` → `docs/template/Installation.md`;
+  - `Readme/Bibliography.md` → `docs/template/Bibliography.md`.
+- «References»:
+  - `README.md` — обновить описание (точка входа в диссертацию);
+  - добавить `docs/template/README.md` — техническая документация шаблона
+    (особенности, структура, файлы сборки, лицензия);
+  - `AUTHOR.md` → `docs/dissertation/AUTHOR.md`;
+  - `REGULATORY_DOCS.md` → `docs/dissertation/REGULATORY_DOCS.md`;
+  - добавить `docs/dissertation/publications.md` — верифицированный список
+    публикаций (рабочий документ);
+  - `Readme/Installation.md` → `docs/template/Installation.md`;
+  - `Readme/Bibliography.md` → `docs/template/Bibliography.md`;
+  - `Readme/Links.md` → `docs/template/Links.md`;
+  - `Documents/` → `docs/template/Documents/`.
+- «Document layout»:
+  - абзац про `AUTHOR.md` → `docs/dissertation/AUTHOR.md`;
+  - добавить абзац про дерево `docs/`: `docs/template/` — техническая
+    документация шаблона; `docs/dissertation/` — рабочие документы по
+    разрабатываемой диссертации.
+- «Standing design decisions»: добавить решение «Documentation layout»:
+  - решение: `docs/template/` — техническая документация шаблона (README,
+    Installation, Bibliography, github, Links, Documents/);
+    `docs/dissertation/` — рабочие документы по разрабатываемой диссертации
+    (AUTHOR.md, publications.md, REGULATORY_DOCS.md); корневой `README.md` —
+    тонкая точка входа в диссертацию.
+  - why: разделение слоёв «шаблон/диссертация» в документации зеркалит
+    разделение слоёв в коде; upstream-шаблон хранит эти файлы в корне, поэтому
+    будущие синхронизации с upstream могут конфликтовать на перемещённых
+    файлах — раскладка форка приоритетна.
+
+### S5: Update the skills (documentation, reusing, planning) [ ]
+
+**Code:**
+- `.opencode/skills/documentation/SKILL.md`
+- `.opencode/skills/reusing/SKILL.md`
+- `.opencode/skills/planning/SKILL.md`
+
+**Tests:** none — чистая документация, LaTeX не затрагивается.
+
+**Docs:** сама подзадача и есть изменение документации.
+
+**Spec:**
+- `documentation/SKILL.md`:
+  - определение meta-docs: `Readme/*.md` → `docs/template/*.md`;
+  - строка таблицы «Build-system change»: `Readme/Installation.md` →
+    `docs/template/Installation.md`.
+- `reusing/SKILL.md`: пункт чек-листа «Meta-docs»: `Readme/` →
+  `docs/template/`.
+- `planning/SKILL.md`: пункт «Docs»: `Readme/` → `docs/template/`.
+- Логику скиллов не менять — только пути.
+
+### S6: Final QA [ ]
+
+**Code:** нет (правки, если проверки найдут проблемы).
+
+**Tests:**
+- Относительные markdown-ссылки: все относительные ссылки во всех `.md`-файлах
+  резолвятся в существующие файлы (скрипт-чекер).
+- Устаревшие пути: grep — допустимы только в `tasks/task4_detailed_plan.archived.md`,
+  `tasks/task5_detailed_plan.archived.md` и в иллюстративном git-diff внутри
+  `docs/template/github.md`.
+- `make` собирается чисто (все три документа), без ошибок и undefined
+  references.
+
+**Docs:** none — верификация.
+
+**Spec:**
+- Написать и прогнать link-чекер (python3): разобрать ссылки вида
+  `[text](path)` во всех `.md`-файлах (исключая http/https/mailto/якоря),
+  резолвить относительно каталога файла, проверить существование.
+- Grep устаревших путей: `Readme/`, корневой `Documents/` (вне
+  `docs/template/`), `AUTHOR.md`/`REGULATORY_DOCS.md`/`publications.md` без
+  префикса `docs/dissertation/`.
+- Полная сборка `make`; проверить логи на ошибки и undefined references.
+- Найденные проблемы исправить в рамках этой подзадачи.
+- В сообщение коммита включить standalone-строку `Closes #13`.
