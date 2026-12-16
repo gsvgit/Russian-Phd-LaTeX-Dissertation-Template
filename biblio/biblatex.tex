@@ -216,6 +216,125 @@ sorting=none,% настройка сортировки списка литера
             \step[fieldsource=authorprogram,final=true]
             \step[fieldset=keywords,fieldvalue={,biblioauthorprogram},append=true]
         }
+        \map[overwrite]{ % записываем информацию о типе публикации в ключевые слова
+            \step[fieldsource=authorrsci,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorrsci},append=true]
+        }
+        \map[overwrite]{ % authorvakcat=K1, article
+            \step[fieldsource=authorvakcat,match=K1,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorvakK1journal},append=true]
+        }
+        \map[overwrite]{ % authorvakcat=K1, inproceedings
+            \step[fieldsource=authorvakcat,match=K1,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorvakK1conf},append=true]
+        }
+        \map[overwrite]{ % authorvakcat=K2, article
+            \step[fieldsource=authorvakcat,match=K2,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorvakK2journal},append=true]
+        }
+        \map[overwrite]{ % authorvakcat=K2, inproceedings
+            \step[fieldsource=authorvakcat,match=K2,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorvakK2conf},append=true]
+        }
+        \map[overwrite]{ % authorvakcat=K3, article
+            \step[fieldsource=authorvakcat,match=K3,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorvakK3journal},append=true]
+        }
+        \map[overwrite]{ % authorvakcat=K3, inproceedings
+            \step[fieldsource=authorvakcat,match=K3,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorvakK3conf},append=true]
+        }
+        \map[overwrite]{ % authorwl=1, article
+            \step[fieldsource=authorwl,match=1,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwlK1journal},append=true]
+        }
+        \map[overwrite]{ % authorwl=1, inproceedings
+            \step[fieldsource=authorwl,match=1,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwlK1conf},append=true]
+        }
+        \map[overwrite]{ % authorwl=2, article
+            \step[fieldsource=authorwl,match=2,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwlK2journal},append=true]
+        }
+        \map[overwrite]{ % authorwl=2, inproceedings
+            \step[fieldsource=authorwl,match=2,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwlK2conf},append=true]
+        }
+        \map[overwrite]{ % authorwl=3, article
+            \step[fieldsource=authorwl,match=3,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwlK3journal},append=true]
+        }
+        \map[overwrite]{ % authorwl=3, inproceedings
+            \step[fieldsource=authorwl,match=3,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwlK3conf},append=true]
+        }
+        \map[overwrite]{ % authorwl=4, article
+            \step[fieldsource=authorwl,match=4,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwlK4journal},append=true]
+        }
+        \map[overwrite]{ % authorwl=4, inproceedings
+            \step[fieldsource=authorwl,match=4,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwlK4conf},append=true]
+        }
+        \map[overwrite]{ % authorrsci, article
+            \step[fieldsource=authorrsci,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorrscijournal},append=true]
+        }
+        \map[overwrite]{ % authorrsci, inproceedings
+            \step[fieldsource=authorrsci,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorrsciconf},append=true]
+        }
+        \map[overwrite]{ % authorscopus, article
+            \step[fieldsource=authorscopus,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorscopusjournal},append=true]
+        }
+        \map[overwrite]{ % authorscopus, inproceedings
+            \step[fieldsource=authorscopus,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorscopusconf},append=true]
+        }
+        \map[overwrite]{ % authorwos, article
+            \step[fieldsource=authorwos,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwosjournal},append=true]
+        }
+        \map[overwrite]{ % authorwos, inproceedings
+            \step[fieldsource=authorwos,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorwosconf},append=true]
+        }
+        \map[overwrite]{ % authorother, article
+            \step[fieldsource=authorother,final=true]
+            \step[typesource=article,typetarget=article,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorotherjournal},append=true]
+        }
+        \map[overwrite]{ % authorother, inproceedings
+            \step[fieldsource=authorother,final=true]
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorotherconf},append=true]
+        }
+        \map[overwrite]{ % все конференционные работы автора (author.bib, inproceedings)
+            \perdatasource{biblio/author.bib}
+            \step[typesource=inproceedings,typetarget=inproceedings,final=true]
+            \step[fieldset=keywords,fieldvalue={,biblioauthorinproc},append=true]
+        }
         \map[overwrite]{ % добавляем ключевые слова, чтобы различать источники
             \perdatasource{biblio/external.bib}
             \step[fieldset=keywords, fieldvalue={,biblioexternal},append=true]
@@ -341,6 +460,107 @@ sorting=none,% настройка сортировки списка литера
 
 \defbibfilter{papersregistered}{%
     keyword=biblioauthor or keyword=biblioregistered
+}
+
+%%% Фильтры для сгруппированного списка публикаций автора по структуре,
+%%% ожидаемой диссертационным советом СПбГУ: категории Перечня ВАК
+%%% (authorvakcat), уровни белого списка (authorwl), RSCI/Scopus/WoS/прочие.
+%%% Каждой паре «категория x тип записи» соответствует ключевое слово,
+%%% которое добавляется sourcemap'ом выше; фильтр — по этому ключевому слову.
+\defbibfilter{vakK1journal}{% authorvakcat=K1, article
+    keyword=biblioauthorvakK1journal
+}
+
+\defbibfilter{vakK1conf}{% authorvakcat=K1, inproceedings
+    keyword=biblioauthorvakK1conf
+}
+
+\defbibfilter{vakK2journal}{% authorvakcat=K2, article
+    keyword=biblioauthorvakK2journal
+}
+
+\defbibfilter{vakK2conf}{% authorvakcat=K2, inproceedings
+    keyword=biblioauthorvakK2conf
+}
+
+\defbibfilter{vakK3journal}{% authorvakcat=K3, article
+    keyword=biblioauthorvakK3journal
+}
+
+\defbibfilter{vakK3conf}{% authorvakcat=K3, inproceedings
+    keyword=biblioauthorvakK3conf
+}
+
+\defbibfilter{wlK1journal}{% authorwl=1, article
+    keyword=biblioauthorwlK1journal
+}
+
+\defbibfilter{wlK1conf}{% authorwl=1, inproceedings
+    keyword=biblioauthorwlK1conf
+}
+
+\defbibfilter{wlK2journal}{% authorwl=2, article
+    keyword=biblioauthorwlK2journal
+}
+
+\defbibfilter{wlK2conf}{% authorwl=2, inproceedings
+    keyword=biblioauthorwlK2conf
+}
+
+\defbibfilter{wlK3journal}{% authorwl=3, article
+    keyword=biblioauthorwlK3journal
+}
+
+\defbibfilter{wlK3conf}{% authorwl=3, inproceedings
+    keyword=biblioauthorwlK3conf
+}
+
+\defbibfilter{wlK4journal}{% authorwl=4, article
+    keyword=biblioauthorwlK4journal
+}
+
+\defbibfilter{wlK4conf}{% authorwl=4, inproceedings
+    keyword=biblioauthorwlK4conf
+}
+
+\defbibfilter{rscijournal}{% authorrsci, article
+    keyword=biblioauthorrscijournal
+}
+
+\defbibfilter{rsciconf}{% authorrsci, inproceedings
+    keyword=biblioauthorrsciconf
+}
+
+\defbibfilter{scopusjournal}{% authorscopus, article
+    keyword=biblioauthorscopusjournal
+}
+
+\defbibfilter{scopusconf}{% authorscopus, inproceedings
+    keyword=biblioauthorscopusconf
+}
+
+\defbibfilter{wosjournal}{% authorwos, article
+    keyword=biblioauthorwosjournal
+}
+
+\defbibfilter{wosconf}{% authorwos, inproceedings
+    keyword=biblioauthorwosconf
+}
+
+\defbibfilter{otherjournal}{% authorother, article
+    keyword=biblioauthorotherjournal
+}
+
+\defbibfilter{otherconf}{% authorother, inproceedings
+    keyword=biblioauthorotherconf
+}
+
+\defbibfilter{spbugoodjournal}{% ВАК К1/К2 или RSCI/Scopus/WoS, журнальные
+    keyword=biblioauthorvakK1journal or keyword=biblioauthorvakK2journal or keyword=biblioauthorrscijournal or keyword=biblioauthorscopusjournal or keyword=biblioauthorwosjournal
+}
+
+\defbibfilter{spbiconf}{% все конференционные работы автора
+    keyword=biblioauthorinproc
 }
 
 %%% Убираем неразрывные пробелы перед двоеточием и точкой с запятой %%%
@@ -557,6 +777,152 @@ sorting=none,% настройка сортировки списка литера
         {\setcounter{citeexternal}{0}\renewcommand{\blx@driver}[1]{}}
         {}
         {\stepcounter{citeexternal}}
+
+    % Счётчики для сгруппированного списка публикаций автора по структуре,
+    % ожидаемой диссертационным советом СПбГУ (фильтры определены выше).
+    \newtotcounter{citeauthorvakK1journal}
+    \defbibenvironment{countauthorvakK1journal}
+        {\setcounter{citeauthorvakK1journal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorvakK1journal}}
+
+    \newtotcounter{citeauthorvakK1conf}
+    \defbibenvironment{countauthorvakK1conf}
+        {\setcounter{citeauthorvakK1conf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorvakK1conf}}
+
+    \newtotcounter{citeauthorvakK2journal}
+    \defbibenvironment{countauthorvakK2journal}
+        {\setcounter{citeauthorvakK2journal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorvakK2journal}}
+
+    \newtotcounter{citeauthorvakK2conf}
+    \defbibenvironment{countauthorvakK2conf}
+        {\setcounter{citeauthorvakK2conf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorvakK2conf}}
+
+    \newtotcounter{citeauthorvakK3journal}
+    \defbibenvironment{countauthorvakK3journal}
+        {\setcounter{citeauthorvakK3journal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorvakK3journal}}
+
+    \newtotcounter{citeauthorvakK3conf}
+    \defbibenvironment{countauthorvakK3conf}
+        {\setcounter{citeauthorvakK3conf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorvakK3conf}}
+
+    \newtotcounter{citeauthorwlK1journal}
+    \defbibenvironment{countauthorwlK1journal}
+        {\setcounter{citeauthorwlK1journal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwlK1journal}}
+
+    \newtotcounter{citeauthorwlK1conf}
+    \defbibenvironment{countauthorwlK1conf}
+        {\setcounter{citeauthorwlK1conf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwlK1conf}}
+
+    \newtotcounter{citeauthorwlK2journal}
+    \defbibenvironment{countauthorwlK2journal}
+        {\setcounter{citeauthorwlK2journal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwlK2journal}}
+
+    \newtotcounter{citeauthorwlK2conf}
+    \defbibenvironment{countauthorwlK2conf}
+        {\setcounter{citeauthorwlK2conf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwlK2conf}}
+
+    \newtotcounter{citeauthorwlK3journal}
+    \defbibenvironment{countauthorwlK3journal}
+        {\setcounter{citeauthorwlK3journal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwlK3journal}}
+
+    \newtotcounter{citeauthorwlK3conf}
+    \defbibenvironment{countauthorwlK3conf}
+        {\setcounter{citeauthorwlK3conf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwlK3conf}}
+
+    \newtotcounter{citeauthorwlK4journal}
+    \defbibenvironment{countauthorwlK4journal}
+        {\setcounter{citeauthorwlK4journal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwlK4journal}}
+
+    \newtotcounter{citeauthorwlK4conf}
+    \defbibenvironment{countauthorwlK4conf}
+        {\setcounter{citeauthorwlK4conf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwlK4conf}}
+
+    \newtotcounter{citeauthorrscijournal}
+    \defbibenvironment{countauthorrscijournal}
+        {\setcounter{citeauthorrscijournal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorrscijournal}}
+
+    \newtotcounter{citeauthorrsciconf}
+    \defbibenvironment{countauthorrsciconf}
+        {\setcounter{citeauthorrsciconf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorrsciconf}}
+
+    \newtotcounter{citeauthorscopusjournal}
+    \defbibenvironment{countauthorscopusjournal}
+        {\setcounter{citeauthorscopusjournal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorscopusjournal}}
+
+    \newtotcounter{citeauthorscopusconf}
+    \defbibenvironment{countauthorscopusconf}
+        {\setcounter{citeauthorscopusconf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorscopusconf}}
+
+    \newtotcounter{citeauthorwosjournal}
+    \defbibenvironment{countauthorwosjournal}
+        {\setcounter{citeauthorwosjournal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwosjournal}}
+
+    \newtotcounter{citeauthorwosconf}
+    \defbibenvironment{countauthorwosconf}
+        {\setcounter{citeauthorwosconf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorwosconf}}
+
+    \newtotcounter{citeauthorotherjournal}
+    \defbibenvironment{countauthorotherjournal}
+        {\setcounter{citeauthorotherjournal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorotherjournal}}
+
+    \newtotcounter{citeauthorotherconf}
+    \defbibenvironment{countauthorotherconf}
+        {\setcounter{citeauthorotherconf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citeauthorotherconf}}
+
+    \newtotcounter{citespbugoodjournal}
+    \defbibenvironment{countspbugoodjournal}
+        {\setcounter{citespbugoodjournal}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citespbugoodjournal}}
+
+    \newtotcounter{citespbuconf}
+    \defbibenvironment{countspbuconf}
+        {\setcounter{citespbuconf}{0}\renewcommand{\blx@driver}[1]{}}
+        {}
+        {\stepcounter{citespbuconf}}
 \makeatother
 
 \defbibheading{nobibheading}{} % пустой заголовок, для подсчёта публикаций с помощью невидимой библиографии
