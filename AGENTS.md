@@ -38,6 +38,10 @@ For task-driven work (multi-step changes tracked as GitHub issues), load the
   doctoral defense: links + analysis.
 - **docs/dissertation/publications.md** — the verified publication list
   (working document).
+- **docs/dissertation/META_ANALYSIS.md** — meta-analysis of domestic doctoral
+  dissertations: benchmarks and the conceptual framework for the planned work
+  (raw data and scripts live outside the repo, in
+  `/mnt/storage/flpq_benchmarks/`).
 - **docs/template/Installation.md** — installation and command-line build.
 - **docs/template/Bibliography.md** — bibliography formatting and
   troubleshooting.
@@ -132,8 +136,8 @@ them. Format: a short title, the decision, and the *why*.
   documentation (README, Installation, Bibliography, github, Links,
   Documents/); `docs/dissertation/` — the working documents about the
   dissertation being developed (AUTHOR.md, publications.md,
-  REGULATORY_DOCS.md); the root `README.md` — the thin entry point to the
-  dissertation. The split mirrors the code layering; the upstream template
+  REGULATORY_DOCS.md, META_ANALYSIS.md); the root `README.md` — the thin
+  entry point to the dissertation. The split mirrors the code layering; the upstream template
   keeps these files at the repo root, so future upstream syncs may conflict
   on the moved files — the fork layout wins.
 

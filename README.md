@@ -27,6 +27,7 @@
 - [`docs/dissertation/AUTHOR.md`](docs/dissertation/AUTHOR.md) — автор: публикации, проекты, профили в агрегаторах.
 - [`docs/dissertation/publications.md`](docs/dissertation/publications.md) — верифицированный список публикаций.
 - [`docs/dissertation/REGULATORY_DOCS.md`](docs/dissertation/REGULATORY_DOCS.md) — нормативные документы СПбГУ для защиты.
+- [`docs/dissertation/META_ANALYSIS.md`](docs/dissertation/META_ANALYSIS.md) — мета-анализ отечественных докторских диссертаций: бенчмарки и концептуальная рамка (данные — в `/mnt/storage/flpq_benchmarks/`).
 
 ## Документация шаблона
 
