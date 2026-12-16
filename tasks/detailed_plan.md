@@ -40,7 +40,7 @@
 внутри файла.
 **Docs:** none — чистый контент.
 
-### S2: Кросс-ссылки, зеркалирование плана, QA [ ]
+### S2: Кросс-ссылки, зеркалирование плана, QA [done] (b18d2c1)
 
 **Code:** `README.md` (буллет в «Рабочие документы по диссертации»);
 `AGENTS.md` (References + Documentation layout); `docs/dissertation/AUTHOR.md`
