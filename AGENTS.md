@@ -137,9 +137,9 @@ them. Format: a short title, the decision, and the *why*.
   Documents/); `docs/dissertation/` — the working documents about the
   dissertation being developed (AUTHOR.md, publications.md,
   REGULATORY_DOCS.md, META_ANALYSIS.md); the root `README.md` — the thin
-  entry point to the dissertation. The split mirrors the code layering; the upstream template
-  keeps these files at the repo root, so future upstream syncs may conflict
-  on the moved files — the fork layout wins.
+  entry point to the dissertation. The split mirrors the code layering;
+  the upstream template keeps these files at the repo root, so future
+  upstream syncs may conflict on the moved files — the fork layout wins.
 
 ## Build & verification
 
