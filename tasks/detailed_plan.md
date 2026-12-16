@@ -220,7 +220,7 @@ cookie-jar, Firefox UA).
 `Azimov2019`=#15, `Shemetova2023`=#33, `бачище2025pereflex`=#54); 38 новых —
 как в экспорте (проверка коллизий с ключами `external.bib`/`registered.bib`).
 
-### S1: Экспорт BibTeX из источников + план [ ]
+### S1: Экспорт BibTeX из источников + план [done] (6b07fdd)
 
 **Code:** `tasks/data/bibtex/pub<NN>.bib` (45 файлов, NN — номер
 мастер-списка), `tasks/data/bibtex_manifest.json`, архив старого плана
