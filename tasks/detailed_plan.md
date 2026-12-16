@@ -83,7 +83,7 @@ RedisGraph IPDPSW 2019). Полный поглавный разбор Glier ос
 **Docs:** зеркалирование плана в issue #3 через
 `scripts/sync_plan_comment.py 3`.
 
-### S5: Тело issue #3 → трекер задач + перенос чтения Glier в §4.3 [ ]
+### S5: Тело issue #3 → трекер задач + перенос чтения Glier в §4.3 [done] (aa5f693)
 
 **Code:** (1) `docs/dissertation/META_ANALYSIS.md` §4.3 — убрать висячую
 ссылку «в §0 issue #3», сократить буллет Glier до сводки, добавить подраздел
