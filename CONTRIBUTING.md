@@ -62,10 +62,12 @@ The branching model and commit format for the task-driven workflow (see
 
 ### Branching model
 
-- `master` — the integration branch. Feature branches are created from
-  `master` and merged back into `master`.
-- `feature/<task-id>-<short-description>` — one per task. A task is done when
-  its subtask commits are on `master`.
+- `gsv/formal_languages_constrained_path_querying` — the main (integration)
+  branch. Feature branches are created from it and merged back into it. A task
+  is done when its subtask commits are on the main branch.
+- `master` — the upstream-template sync branch (fork origin), kept for pulling
+  updates from the upstream template repository; no task work is done on it.
+- `feature/<task-id>-<short-description>` — one per task.
 
 ### Commit message format
 

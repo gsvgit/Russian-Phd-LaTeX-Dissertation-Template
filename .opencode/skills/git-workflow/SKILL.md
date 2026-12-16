@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: Use when doing git operations: committing, merging, rebasing. Covers the operational procedure (commit validation, merge to master, pre-merge checks); the branching/commit model lives in CONTRIBUTING.md.
+description: Use when doing git operations: committing, merging, rebasing. Covers the operational procedure (commit validation, merge to the main branch, pre-merge checks); the branching/commit model lives in CONTRIBUTING.md.
 ---
 
 # Git Workflow
@@ -9,6 +9,9 @@ The model (branching scheme, commit message format, merge strategy, quality
 gate) is documented in the "Contribution guidelines" section of
 `CONTRIBUTING.md` (single source of truth). This skill keeps only the
 operational procedure.
+
+`MAIN` — the main (integration) branch; its name is defined in the
+«Branching model» section of `CONTRIBUTING.md`.
 
 ## Commits
 
@@ -24,7 +27,7 @@ for its own issue (`Closes #<task>`) plus one per linked issue it fully resolves
 exactly one commit: the last subtask's commit. Verify on the feature branch:
 
 ```bash
-git log master..HEAD --format=%B | grep -cE '^(Fixes|Closes) #[0-9]+$'
+git log MAIN..HEAD --format=%B | grep -cE '^(Fixes|Closes) #[0-9]+$'
 ```
 
 must print `0` before the last subtask's commit and, afterwards, exactly one
@@ -46,7 +49,7 @@ section of `CONTRIBUTING.md`.
 - Commit messages must be detailed enough to understand why changes were
   required.
 
-## Merging to master
+## Merging to the main branch
 
 ### Pre-merge checks
 
@@ -55,21 +58,21 @@ before merging. **This is absolute — no exceptions, no self-assessment.**
 
 ### Merge strategy
 
-Rebase the feature branch onto `master`, then fast-forward `master` to it. The
-individual subtask commits are preserved and the history of `master` stays
+Rebase the feature branch onto `MAIN`, then fast-forward `MAIN` to it. The
+individual subtask commits are preserved and the history of `MAIN` stays
 linear. Never squash: squashing destroys the per-subtask commit structure that
 the commit message format is built around (each commit already carries its own
 detailed message, so no combined merge message is needed).
 
 ```bash
-git checkout master
-# only if master has new commits since the branch was created:
-git checkout feature/<task>-<desc> && git rebase master && git checkout master
+git checkout MAIN
+# only if MAIN has new commits since the branch was created:
+git checkout feature/<task>-<desc> && git rebase MAIN && git checkout MAIN
 git merge --ff-only feature/<task>-<desc>
 git branch -d feature/<task>-<desc>
 ```
 
-If `master` has not moved, skip the rebase — the fast-forward alone is enough.
+If `MAIN` has not moved, skip the rebase — the fast-forward alone is enough.
 Delete the merged feature branch (safe delete only).
 
 ## Rules

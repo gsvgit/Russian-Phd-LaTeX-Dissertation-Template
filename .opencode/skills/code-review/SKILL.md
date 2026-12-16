@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Use after all subtasks are committed and before merging a task to master. Perform a whole-repo review of the task's changes, iterate to zero findings.
+description: Use after all subtasks are committed and before merging a task to the main branch. Perform a whole-repo review of the task's changes, iterate to zero findings.
 ---
 
 # Code Review
@@ -8,10 +8,13 @@ description: Use after all subtasks are committed and before merging a task to m
 Run after all subtasks are committed, before the quality gate and merge. Review
 the entire repo's diff for the task and iterate until there are zero findings.
 
+`MAIN` — the main (integration) branch; its name is defined in the
+«Branching model» section of `CONTRIBUTING.md`.
+
 ## Procedure
 
-1. Determine the task's changes: `git diff --stat master...HEAD` and
-   `git diff master...HEAD`.
+1. Determine the task's changes: `git diff --stat MAIN...HEAD` and
+   `git diff MAIN...HEAD`.
 2. Review against the checklist below.
 3. For every finding, fix it in a follow-up commit on the same feature branch
    (one commit per subtask/fix as per `git-workflow`).

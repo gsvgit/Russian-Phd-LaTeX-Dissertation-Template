@@ -1,6 +1,6 @@
 ---
 name: quality-gates
-description: Use before merging a task to master. Defines the hard gate that must pass (clean build + clean log) and how to interpret its result. References CONTRIBUTING.md and the CI workflow for the exact commands.
+description: Use before merging a task to the main branch. Defines the hard gate that must pass (clean build + clean log) and how to interpret its result. References CONTRIBUTING.md and the CI workflow for the exact commands.
 ---
 
 # Quality Gates

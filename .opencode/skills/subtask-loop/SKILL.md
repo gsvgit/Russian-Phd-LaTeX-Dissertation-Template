@@ -281,7 +281,7 @@ The parent:
 
 This section is the **single source of truth** for what "done" means. Before a
 task is considered done — its last subtask's commit carries `Closes #<N>` (the
-task's own issue) and is merged to `master` — verify:
+task's own issue) and is merged to the main branch — verify:
 
 - [ ] Every clause in the task description is traceable to implemented and
       committed content.
@@ -304,8 +304,8 @@ mean the task is done if other parts were reverted or left as `\todo`.
 
 A task is complete when its last subtask's commit carries `Closes #<N>` (the
 task's own issue number) as a standalone line; the issue closes when that
-commit is pushed to `master`. Never edit the issue body — it is user-authored
-and immutable.
+commit is pushed to the main branch. Never edit the issue body — it is
+user-authored and immutable.
 
 Complete means COMPLETE: every requirement met, every reference resolved, every
 edge case handled. Never close a task with known failures or unresolved
