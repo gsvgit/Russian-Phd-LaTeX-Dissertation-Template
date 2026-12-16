@@ -1437,5 +1437,129 @@
       "value": false
     },
     "date_accepted": "09.09.2025"
+  },
+  {
+    "title": [
+      "ИНФОРМАТИКА, ТЕЛЕКОММУНИКАЦИИ И УПРАВЛЕНИЕ"
+    ],
+    "issns": [
+      "2687-0517"
+    ],
+    "level_2025": 4,
+    "wos_cc": {
+      "value": false
+    },
+    "scopus": {
+      "value": false
+    },
+    "rsci": {
+      "value": false
+    },
+    "sherpa": {
+      "value": false
+    },
+    "ajg21": {
+      "value": ""
+    },
+    "doaj": {
+      "value": false
+    },
+    "erih": {
+      "value": false
+    },
+    "eclit": {
+      "value": false
+    },
+    "ecbiz": {
+      "value": false
+    },
+    "inspec": {
+      "value": false
+    },
+    "dblp": {
+      "value": false
+    },
+    "msn": {
+      "value": false
+    },
+    "zbm": {
+      "value": false
+    },
+    "medline": {
+      "value": false
+    },
+    "embase": {
+      "value": false
+    },
+    "agricola": {
+      "value": false
+    },
+    "cab": {
+      "value": false
+    },
+    "cpx": {
+      "value": false
+    },
+    "georef": {
+      "value": false
+    },
+    "geobase": {
+      "value": false
+    },
+    "oax": {
+      "value": false
+    },
+    "job": {
+      "value": false
+    },
+    "abdc22": {
+      "value": ""
+    },
+    "sudoc": {
+      "value": false
+    },
+    "cref": {
+      "value": false
+    },
+    "scilit": {
+      "value": false
+    },
+    "wikidata": {
+      "value": false
+    },
+    "fatcat": {
+      "value": false
+    },
+    "fsta": {
+      "value": false
+    },
+    "hsabs": {
+      "value": false
+    },
+    "wpsa": {
+      "value": false
+    },
+    "socabs": {
+      "value": false
+    },
+    "chim": {
+      "value": false
+    },
+    "zoorec": {
+      "value": false
+    },
+    "biabs": {
+      "value": false
+    },
+    "petro": {
+      "value": false
+    },
+    "dnb": {
+      "value": false
+    },
+    "cas_core": {
+      "value": false
+    },
+    "date_accepted": "09.09.2025"
   }
 ]
