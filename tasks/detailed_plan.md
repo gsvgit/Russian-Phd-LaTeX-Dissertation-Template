@@ -298,7 +298,7 @@ eLibrary | ВАК | БС (K1–K4) | Q1–Q4 | Специальности (ВА�
   публикации (кандидаты: MAIS 2014, НТВ СПбГПУ 2013, НТВИМО 2021?, Вестник
   СК 2017 — проверить!).
 
-### S5: Международные журналы — WoS/Scopus + Q1–Q4
+### S5: Международные журналы — WoS/Scopus + Q1–Q4 [done] (fd309ae)
 
 **Code:** `publications.md` §8.2 — заполнить строки STTT, TCS, JOSS, BMC
 Bioinformatics: WoS CC, Scopus, Q1–Q4, Источник.
