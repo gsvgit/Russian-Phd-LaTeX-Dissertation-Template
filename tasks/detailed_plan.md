@@ -74,7 +74,7 @@
   лицензия) не менять — только ссылки.
 - В коммите S1 отметить в этом плане S1 как `[done]` с хэшем коммита.
 
-### S2: Move the dissertation documents to docs/dissertation/ [ ]
+### S2: Move the dissertation documents to docs/dissertation/ [done] (f8f190e)
 
 **Code:**
 - `git mv AUTHOR.md docs/dissertation/AUTHOR.md`
