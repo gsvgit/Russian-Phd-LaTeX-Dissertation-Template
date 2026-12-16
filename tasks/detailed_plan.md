@@ -307,14 +307,46 @@ Bioinformatics: WoS CC, Scopus, Q1–Q4, Источник.
 **Docs:** none — чистый контент.
 
 **Spec:**
-- STTT, BMC Bioinformatics: WoS/Scopus уже в ground truth (✓/✓) — подтвердить
-  по `tasks/data/venues_journalrank.json`.
-- TCS, JOSS: НЕ в БС (международные) — WoS/Scopus проверить через OpenAlex
-  (`source` по DOI #33, #40) или страницу издателя; «?» из ground truth
-  закрыть.
-- Q1–Q4: best-effort из открытых источников (SCImago/Scopus-метрики,
-  страница журнала); недоступно — `TBD` + причина.
+- **STTT, BMC Bioinformatics:** WoS/Scopus — из `tasks/data/venues_journalrank.json`
+  (✓/✓ у обоих; S2 уже подтвердил).
+- **TCS (Theory of Computing Systems, Springer):** WoS SCIE ✓, Scopus ✓
+  (проверено родителем 2026-12-16: консенсус независимых агрегаторов —
+  scienceaijournal.com, journalhunt.org, yuvijen.com, journalcompass.com,
+  journalindexes.com; Scopus Q3, CiteScore 1.3, JCR Q3, IF 0.58). Цитировать
+  агрегаторы + дату; первичный источник (страница Springer) закрыт бот-защитой
+  — зафиксировать.
+- **JOSS (Journal of Open Source Software):** WoS ✗, Scopus ✗ — sourced:
+  редактор журнала D. Katz (ECEASST 2026, danielskatz.org/papers/ECEASST2026.pdf):
+  «JOSS is not yet indexed in Scopus or the Web of Science, although we have
+  repeatedly applied»; также github.com/openjournals/joss/issues/1283.
+  Индексируется в DOAJ + PubMed Central.
+- **ИСПРАВЛЕНИЯ ИССН (проверено родителем 2026-12-16, Crossref journal
+  lookup):** TCS — верные ISSNs **1433-0490 (print) / 1432-4350 (online)**
+  (в ground truth плана были 0342-5517/1432-435X — неверно); JOSS — верный
+  ISSN **2475-9066** (в ground truth был 2470-1472 — неверно). Исправить
+  строки §8.2 (TCS, JOSS) с указанием источника (Crossref, дата).
+- **ИСПРАВЛЕНИЕ НАЗВАНИЯ ПЛОЩАДКИ #33 (проверено родителем):** в
+  мастер-списке §3 написано «Theoretical Computer Science» (Elsevier,
+  ISSN 0304-3975), но DOI #33 (10.1007/s00224-023-10159-3) ведёт на
+  **Theory of Computing Systems** (Springer) — Crossref container-title.
+  В §8.2 строку назвать правильно; расхождение с §3 зафиксировать в §8.4
+  (кандидат на исправление мастер-списка — решение пользователя).
+- **Q1–Q4:** best-effort из открытых источников. SCImago закрыт Cloudflare
+  (403) — использовать агрегаторы (как для TCS): STTT и BMC Bioinformatics —
+  найти квартиль (Scopus CiteScore-квартиль и/или JCR); TCS — Q3 (уже
+  найдено); JOSS — «н/п (не индексируется в Scopus/WoS)». Недоступно —
+  `TBD` + причина.
+- **Тип (нюанс):** #47, #48 — не полные статьи, а **абстракты в супплементе**
+  BMC Bioinformatics (BiATA 2019/2020 conference abstracts, «Suppl 17/20,
+  abstract P2/P1») — отразить в §8.3 (S7) и при необходимости в примечании к
+  строке BMC в §8.2.
 - ВАК/БС/Специальности для международных — «н/п» (не применимо).
+- Опционально (первичная проверка WoS): MJL API — POST
+  `https://mjl.clarivate.com/api/mjl/jprof/public/rank-search`, тело
+  `{searchValue, pageNum, pageSize, sortOrder:[{name:"RELEVANCE",
+  order:"DESC"}], filters:[]}` (родитель получил 400 — тело требует доп.
+  полей; JS-бандл `https://mjl.clarivate.com/mjl/main.e5427e840c07bffc.js`
+  содержит структуру DTO). Не тратить больше 15 минут; агрегаторы достаточны.
 
 ### S6: Конференции — тип + индексация
 
