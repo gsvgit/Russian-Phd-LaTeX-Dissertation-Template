@@ -162,8 +162,12 @@
 ## Источники экспорта (S1)
 
 Цепочка на каждую запись (USER GUIDANCE): **страница издателя** («Cite →
-BibTeX») → **doi2bib.org** → **Crossref API**
+BibTeX»; среди издателей приоритет — ACM DL, USER GUIDANCE 2026-12-16) →
+**doi2bib.org** → **Crossref API**
 (`curl -sL -H "Accept: application/x-bibtex" https://api.crossref.org/works/<DOI>`).
+Фактический исход S1: ACM DL закрыта бот-защитой (403 Cloudflare) — ACM-DOI
+получены через doi2bib (27 записей); распределение источников — в
+`tasks/data/bibtex_manifest.json`.
 eLibrary (session-wall): обход как в task 14 S6 (редирект start_session.asp,
 cookie-jar, Firefox UA).
 
@@ -262,7 +266,13 @@ citations.
 1. `biblio/author.bib` — полная замена: 45 записей из экспортов S1
    (`tasks/data/bibtex/`), ключи по манифесту; к каждой — поля
    классификации по таблице «Распределение полей»; порядок записей в файле —
-   хронологический (порядок `\nocite`-списка).
+   хронологический (порядок `\nocite`-списка). Исключения по находкам S1:
+   - `#42` — ключ экспорта `Гарбар_Ерин_Черников_Панфилёнок_Григорьев_2026`
+     непригоден (6 авторов, подчёркивания) → переименовать в
+     `garbar2026graphblas` и обновить запись в манифесте;
+   - `#37` — в экспорте CEUR нет `year`/`booktitle` → добавить
+     `year={2021}` (мастер-список) и `booktitle` — точное название
+     workshops с страницы тома ceur-ws.org/Vol-2953.
 2. 7 существующих записей: тело заменить экспортом, ключ сохранить; поля
    поправить: `azimov2021context` (#23) — добавить `authorscopus={true}`;
    `Shemetova2021` (#21) — убрать `authorvak`; `Orachev2022` (#40) — убрать
