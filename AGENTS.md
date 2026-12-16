@@ -27,6 +27,8 @@ For task-driven work (multi-step changes tracked as GitHub issues), load the
 - **CONTRIBUTING.md** — contribution workflow and code style.
 - **AUTHOR.md** — the entry point for everything about the dissertation
   author: publications, projects, and aggregator profiles.
+- **REGULATORY_DOCS.md** — SPbU normative documents for the doctoral defense:
+  links + analysis.
 - **Readme/Installation.md** — installation and command-line build.
 - **Readme/Bibliography.md** — bibliography formatting and troubleshooting.
 - **Readme/Links.md** — useful external links.
