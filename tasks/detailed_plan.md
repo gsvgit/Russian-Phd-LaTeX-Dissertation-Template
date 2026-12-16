@@ -36,7 +36,7 @@
 
 ## Subtasks
 
-### S1: Move the template documentation to docs/template/ [ ]
+### S1: Move the template documentation to docs/template/ [done] (2939dbe)
 
 **Code:**
 - `git mv README.md docs/template/README.md`
