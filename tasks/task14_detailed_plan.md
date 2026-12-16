@@ -171,15 +171,15 @@
 - Стиль: 4-space indent, без trailing whitespace, LF, UTF-8, один финальный
   newline.
 
-### S1: Снапшот WoS CC + план [done] 483001b
+### S1: Снапшот WoS CC + план [done] 3ae2533
 
 **Code:** `tasks/data/venues_wos.json` (новый) + этот план-файл (новый).
 **Spec:** `tasks/data/venues_wos.json` — 24 записи `{pub, wos_id, title, date, venue}` (см. датасет 1); валидация: 24 записи, уникальные wos_id, множество
 pub = {4, 9, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 27, 29, 30, 32, 33, 35,
-36, 39, 44, 47, 48, 49}. Коммиты: `483001b` (снапшот + план), `7ede5df`
+36, 39, 44, 47, 48, 49}. Коммиты: `3ae2533` (снапшот + план), `9b1e9bd`
 (mark done).
 
-### S2: Переклассификация `#55` (FP → COUNTABLE) [done] 20f0b57
+### S2: Переклассификация `#55` (FP → COUNTABLE) [done] e0d102b
 
 **Code:** `docs/dissertation/publications.md` (§3.1, §5.1, §7, §8 intro, §8.2,
 §8.3, §8.4) + `tasks/data/venues_orcid.json` (УЖЕ в рабочем дереве, untracked —
@@ -228,7 +228,7 @@ pub = {4, 9, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 27, 29, 30, 32, 33, 35,
 - Коммит: `docs(14-S2): add ORCID snapshot, reclassify #55 FP→COUNTABLE`
   (файлы: `tasks/data/venues_orcid.json` + `docs/dissertation/publications.md`).
 
-### S3: §8.1 источники + §8.2 столбцы WoS CC и Scopus [done] e377ee1
+### S3: §8.1 источники + §8.2 столбцы WoS CC и Scopus [done] 0973190
 
 **Code:** `docs/dissertation/publications.md` — §8.1 (таблица источников, +2
 строки), §8.2 (вводный абзац + столбцы «WoS CC» и «Scopus» 35 существующих
@@ -336,7 +336,7 @@ pub = {4, 9, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 27, 29, 30, 32, 33, 35,
     - EDBT: `тип — DOI → openproceedings.org/2021/conf/edbt/p48.pdf (Crossref 404, 2026-12-16); Scopus ✓ — ORCID (2026-12-16), Q3/CiteScore 2.4 — journalsfinder.com, researchjournalrank.com; WoS ✗ — авторский профиль (2026-12-16), данные tlooto.com перевешаны`
 - Коммит: `docs(14-S3): update §8.1 sources and §8.2 WoS CC + Scopus columns`
 
-### S4: §8.3 компактные строки + §8.4 закрытие пунктов [done] 87cd45f
+### S4: §8.3 компактные строки + §8.4 закрытие пунктов [done] de57bcf
 
 **Code:** `docs/dissertation/publications.md` — §8.3 (24 строки), §8.4 (пункт 4,
 пункты 5–6, нумерация). Строка `\#55` (добавлена в S2) НЕ меняется.
@@ -438,7 +438,7 @@ pub = {4, 9, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 27, 29, 30, 32, 33, 35,
    `origin/feature/14-wos-cc-confirmation` — `git rebase` (issue 3 пушит
    параллельно) → `git push origin feature/14-wos-cc-confirmation`.
 
-### S6: eLibrary (core) — все 36 площадок [done] ec5f146
+### S6: eLibrary (core) — все 36 площадок [done] b0e97ec
 
 **Code:** `docs/dissertation/publications.md` (столбец eLibrary §8.2),
 `tasks/data/venues_elibrary.json`. **Tests:** GFM-сканер (0 находок),
