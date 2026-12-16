@@ -1,0 +1,646 @@
+{
+ "source": "eLibrary item pages (elibrary.ru/item.asp?id=…), fetched 2026-12-16 from the user export (issue 14, comment 7774551154)",
+ "note": "ref: master-list row (#n), NEW-n = publication not in master list (found in export, 2026-12-16), DISS = dissertation. Fields are eLibrary-reported (journal-level fields absent for conference records).",
+ "entries": [
+  {
+   "id": "19142331",
+   "url": "https://www.elibrary.ru/item.asp?id=19142331",
+   "ref": "#50",
+   "title": "Разработка синтаксических анализаторов в проектах по автоматизированному реинжинирингу информационных систем",
+   "export_venue": "Научно-технические ведомости Санкт-Петербургского государственного политехнического университета. Информатика. Телекоммуникации. Управление . 2013. № 3 (174) . С. 94-98.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "нет",
+    "white_list": "нет",
+    "egpni": "нет",
+    "vak": "нет",
+    "rsci": "нет",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "7",
+    "cites_core": "5"
+   }
+  },
+  {
+   "id": "21912663",
+   "url": "https://www.elibrary.ru/item.asp?id=21912663",
+   "ref": "#1",
+   "title": "GLR-based abstract parsing",
+   "export_venue": "В сборнике: ACM International Conference Proceeding Series. 2013.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "1",
+    "cites_core": "1"
+   }
+  },
+  {
+   "id": "22669550",
+   "url": "https://www.elibrary.ru/item.asp?id=22669550",
+   "ref": "#51",
+   "title": "Инструментальная поддержка встроенных языков в интегрированных средах разработки",
+   "export_venue": "Моделирование и анализ информационных систем . 2014. Т. 21. № 6 . С. 131-143.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 4)",
+    "egpni": "да (уровень 2)",
+    "vak": "да (категория 1)",
+    "rsci": "да",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "3",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "22817484",
+   "url": "https://www.elibrary.ru/item.asp?id=22817484",
+   "ref": "NEW-3",
+   "title": "СРЕДСТВО РАЗРАБОТКИ ИНСТРУМЕНТОВ СТАТИЧЕСКОГО АНАЛИЗА ВСТРОЕННЫХ ЯЗЫКОВ",
+   "export_venue": "В сборнике: Наука и инновации в технических университетах. материалы Восьмого Всероссийского форума студентов, аспирантов и молодых ученых. Санкт-Петербургский государственный политехнический университет. 2014. С. 62-64.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "нет",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "23875696",
+   "url": "https://www.elibrary.ru/item.asp?id=23875696",
+   "ref": "#6",
+   "title": "ОБОБЩЕННЫЙ ТАБЛИЧНЫЙ LL-АНАЛИЗ",
+   "export_venue": "Системы и средства информатики . 2015. Т. 25. № 1 . С. 89-107.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 3)",
+    "egpni": "да (уровень 2)",
+    "vak": "да (категория 1)",
+    "rsci": "да",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "1",
+    "cites_core": "1"
+   }
+  },
+  {
+   "id": "26009647",
+   "url": "https://www.elibrary.ru/item.asp?id=26009647",
+   "ref": "#8",
+   "title": "ЛЕКСИЧЕСКИЙ АНАЛИЗ ДИНАМИЧЕСКИ ФОРМИРУЕМЫХ СТРОКОВЫХ ВЫРАЖЕНИЙ",
+   "export_venue": "Системы и средства информатики . 2016. Т. 26. № 2 . С. 43-62.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 3)",
+    "egpni": "да (уровень 2)",
+    "vak": "да (категория 1)",
+    "rsci": "да",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "26094724",
+   "url": "https://www.elibrary.ru/item.asp?id=26094724",
+   "ref": "NEW-4",
+   "title": "Автоматизированная трансляция динамических SQL-запросов в задачах реинжиниринга",
+   "export_venue": "Системное программирование . 2013. Т. 8. № 1 . С. 27-42.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "нет",
+    "white_list": "нет",
+    "egpni": "нет",
+    "vak": "нет",
+    "rsci": "нет",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "26296920",
+   "url": "https://www.elibrary.ru/item.asp?id=26296920",
+   "ref": "NEW-2",
+   "title": "АБСТРАКТНЫЙ ЛЕКСИЧЕСКИЙ АНАЛИЗ",
+   "export_venue": "В сборнике: СПИСОК-2013. Материалы Всероссийской научной конференции по проблемам информатики. 2013. С. 101-103.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "нет",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "1",
+    "cites_core": "1"
+   }
+  },
+  {
+   "id": "26480309",
+   "url": "https://www.elibrary.ru/item.asp?id=26480309",
+   "ref": "#7",
+   "title": "Certified Grammar Transformation to Chomsky Normal Form in F",
+   "export_venue": "Proceedings of the Institute for System Programming of the RAS . 2016. Т. 28. № 2 . С. 127-138.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 4)",
+    "egpni": "да (уровень 2)",
+    "vak": "да (категория 1)",
+    "rsci": "да",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "29440268",
+   "url": "https://www.elibrary.ru/item.asp?id=29440268",
+   "ref": "NEW-1",
+   "title": "Синтаксический анализ графов и задача генерации строк с ограничениями",
+   "export_venue": "В сборнике: Языки программирования и компиляторы - 2017. Труды конференции. Редактор: Д.В. Дубров. 2017. С. 24-27.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "нет",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "34996256",
+   "url": "https://www.elibrary.ru/item.asp?id=34996256",
+   "ref": "#14",
+   "title": "Синтаксический анализ графов с использованием конъюнктивных грамматик",
+   "export_venue": "Труды Института системного программирования РАН . 2018. Т. 30. № 2 . С. 149-166.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 4)",
+    "egpni": "да (уровень 2)",
+    "vak": "да (категория 1)",
+    "rsci": "да",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "2",
+    "cites_core": "2"
+   }
+  },
+  {
+   "id": "35539266",
+   "url": "https://www.elibrary.ru/item.asp?id=35539266",
+   "ref": "#9",
+   "title": "Context-free path querying with structural representation of result",
+   "export_venue": "В сборнике: ACM International Conference Proceeding Series. 13. Сер. \"CEE-SECR 2017 - Proceedings of the 13th Central and Eastern European Software Engineering Conference in Russia\" 2017. С. 3166104.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "15",
+    "cites_core": "15"
+   }
+  },
+  {
+   "id": "35770701",
+   "url": "https://www.elibrary.ru/item.asp?id=35770701",
+   "ref": "#12",
+   "title": "Context-free path querying by matrix multiplication",
+   "export_venue": "В сборнике: Proceedings of the 1st ACM SIGMOD Joint International Workshop on Graph Data Management Experiences and Systems (GRADES) and Network Data Analytics (NDA), GRADES-NDA 2018. 1. 2018. С. a5.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "22",
+    "cites_core": "21"
+   }
+  },
+  {
+   "id": "38631931",
+   "url": "https://www.elibrary.ru/item.asp?id=38631931",
+   "ref": "#13",
+   "title": "Parser combinators for context-free path querying",
+   "export_venue": "В сборнике: Scala 2018 - Proceedings of the 9th ACM SIGPLAN International Symposium on Scala, co-located with ICFP 2018. 9. 2018. С. 13-23.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "9",
+    "cites_core": "9"
+   }
+  },
+  {
+   "id": "38674918",
+   "url": "https://www.elibrary.ru/item.asp?id=38674918",
+   "ref": "#44",
+   "title": "The composition of dense neural networks and formal grammars for secondary structure analysis",
+   "export_venue": "В сборнике: BIOINFORMATICS 2019 - 10th International Conference on Bioinformatics Models, Methods and Algorithms, Proceedings; Part of 12th International Joint Conference on Biomedical Engineering Systems and Technologies, BIOSTEC 2019. 10. 2019. С. 234-241.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "2",
+    "cites_core": "2"
+   }
+  },
+  {
+   "id": "41638751",
+   "url": "https://www.elibrary.ru/item.asp?id=41638751",
+   "ref": "#35",
+   "title": "Bar-Hillel Theorem Mechanization in Coq",
+   "export_venue": "Lecture Notes in Computer Science . 2019. Т. 11541 LNCS. С. 264-281.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "нет",
+    "egpni": "нет",
+    "vak": "нет",
+    "rsci": "нет",
+    "wos": "нет",
+    "scopus": "да (квартиль 2)",
+    "cites_rints": "1",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "43048343",
+   "url": "https://www.elibrary.ru/item.asp?id=43048343",
+   "ref": "#46 (Труды ИСП РАН-версия)",
+   "title": "Модификация алгоритма Валианта для задачи поиска подстрок",
+   "export_venue": "Труды Института системного программирования РАН . 2020. Т. 32. № 2 . С. 135-148.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 4)",
+    "egpni": "да (уровень 2)",
+    "vak": "да (категория 1)",
+    "rsci": "да",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "1",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "43224320",
+   "url": "https://www.elibrary.ru/item.asp?id=43224320",
+   "ref": "#15",
+   "title": "Path Querying with Conjunctive Grammars by Matrix Multiplication",
+   "export_venue": "Programming and Computer Software . 2019. Т. 45. № 7 . С. 357-364.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 2)",
+    "egpni": "нет",
+    "vak": "да",
+    "rsci": "нет",
+    "wos": "да (квартиль 4)",
+    "scopus": "да (квартиль 4)",
+    "cites_rints": "2",
+    "cites_core": "2"
+   }
+  },
+  {
+   "id": "45055407",
+   "url": "https://www.elibrary.ru/item.asp?id=45055407",
+   "ref": "#45",
+   "title": "On secondary structure analysis by using formal grammars and artificial neural networks",
+   "export_venue": "Lecture Notes in Computer Science . 2020. Т. 12313 LNBI. С. 193-203.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "нет",
+    "egpni": "нет",
+    "vak": "нет",
+    "rsci": "нет",
+    "wos": "нет",
+    "scopus": "да (квартиль 2)",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "45320253",
+   "url": "https://www.elibrary.ru/item.asp?id=45320253",
+   "ref": "#18",
+   "title": "Context-free path querying with single-path semantics by matrix multiplication",
+   "export_venue": "В сборнике: Proceedings of the 3rd ACM SIGMOD Joint International Workshop on Graph Data Management Experiences and Systems and Network Data Analytics, GRADES-NDA 2020. 3. 2020. С. 3399163.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "8",
+    "cites_core": "8"
+   }
+  },
+  {
+   "id": "45362098",
+   "url": "https://www.elibrary.ru/item.asp?id=45362098",
+   "ref": "#19",
+   "title": "Context-Free Path Querying by Kronecker Product",
+   "export_venue": "Lecture Notes in Computer Science . 2020. Т. 12245 LNCS. С. 49-59.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "нет",
+    "egpni": "нет",
+    "vak": "нет",
+    "rsci": "нет",
+    "wos": "нет",
+    "scopus": "да (квартиль 2)",
+    "cites_rints": "3",
+    "cites_core": "2"
+   }
+  },
+  {
+   "id": "46495301",
+   "url": "https://www.elibrary.ru/item.asp?id=46495301",
+   "ref": "#23",
+   "title": "Алгоритм поиска всех путей в графе с заданными контекстно-свободными ограничениями с использованием матриц с множествами промежуточных вершин",
+   "export_venue": "Научно-технический вестник информационных технологий, механики и оптики . 2021. Т. 21. № 4 . С. 499-505.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 3)",
+    "egpni": "да (уровень 2)",
+    "vak": "да (категория 2)",
+    "rsci": "да",
+    "wos": "нет",
+    "scopus": "да (квартиль 4)",
+    "cites_rints": "2",
+    "cites_core": "1"
+   }
+  },
+  {
+   "id": "46750086",
+   "url": "https://www.elibrary.ru/item.asp?id=46750086",
+   "ref": "#21",
+   "title": "Path Querying on Acyclic Graphs Using Boolean Grammars",
+   "export_venue": "Programming and Computer Software . 2021. Т. 47. № 1 . С. 88-98.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 2)",
+    "egpni": "нет",
+    "vak": "да",
+    "rsci": "нет",
+    "wos": "да (квартиль 4)",
+    "scopus": "да (квартиль 4)",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "46915202",
+   "url": "https://www.elibrary.ru/item.asp?id=46915202",
+   "ref": "#22",
+   "title": "Context-free path querying with all-path semantics by matrix multiplication",
+   "export_venue": "В сборнике: Proceedings of the 4th ACM SIGMOD Joint International Workshop on Graph Data Management Experiences and Systems and Network Data Analytics, GRADES-NDA 2021. 4. 2021. С. 3464513.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "4",
+    "cites_core": "4"
+   }
+  },
+  {
+   "id": "47514609",
+   "url": "https://www.elibrary.ru/item.asp?id=47514609",
+   "ref": "#24",
+   "title": "Context-free path querying in terms of linear algebra",
+   "export_venue": "В сборнике: CEUR Workshop Proceedings. Сер. \"VLDB-PhD 2021 - Proceedings of the VLDB 2021 PhD Workshop, co-located with the 47th International Conference on Very Large Databases, VLDB 2021\" 2021.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "48583466",
+   "url": "https://www.elibrary.ru/item.asp?id=48583466",
+   "ref": "#32",
+   "title": "Rational Index of Languages with Bounded Dimension of Parse Trees",
+   "export_venue": "Lecture Notes in Computer Science . 2022. Т. 13257 LNCS. С. 263-273.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "нет",
+    "egpni": "нет",
+    "vak": "нет",
+    "rsci": "нет",
+    "wos": "нет",
+    "scopus": "да (квартиль 2)",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "50759559",
+   "url": "https://www.elibrary.ru/item.asp?id=50759559",
+   "ref": "#26",
+   "title": "Multiple context-free path querying by matrix multiplication",
+   "export_venue": "Scientific and Technical Journal of Information Technologies, Mechanics and Optics . 2023. Т. 23. № 2 . С. 271-278.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 3)",
+    "egpni": "да (уровень 2)",
+    "vak": "да (категория 2)",
+    "rsci": "да",
+    "wos": "нет",
+    "scopus": "да (квартиль 4)",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "54434536",
+   "url": "https://www.elibrary.ru/item.asp?id=54434536",
+   "ref": "DISS (кандидатская автора)",
+   "title": "Синтаксический анализ динамически формируемых программ",
+   "export_venue": "диссертация на соискание ученой степени кандидата физико-математических наук / федеральное государственное бюджетное образовательное учреждение высшего образования \"Санкт-Петербургский государственный университет\". 2016",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "нет",
+    "white_list": null,
+    "egpni": null,
+    "vak": null,
+    "rsci": null,
+    "wos": null,
+    "scopus": null,
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "56208997",
+   "url": "https://www.elibrary.ru/item.asp?id=56208997",
+   "ref": "#40",
+   "title": "SPbLA: The Library of GPGPU-powered Sparse Boolean Linear Algebra Operations",
+   "export_venue": "Journal of Statistical Physics . 2022. Т. 7. № 76 . С. 3743.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 2)",
+    "egpni": "нет",
+    "vak": "нет",
+    "rsci": "нет",
+    "wos": "да (квартиль 3)",
+    "scopus": "да (квартиль 2)",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "64328740",
+   "url": "https://www.elibrary.ru/item.asp?id=64328740",
+   "ref": "#33",
+   "title": "Rational Index of Languages Defined by Grammars with Bounded Dimension of Parse Trees",
+   "export_venue": "Theory of Computing Systems . 2023.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 3)",
+    "egpni": "нет",
+    "vak": "нет",
+    "rsci": "нет",
+    "wos": "да (квартиль 4)",
+    "scopus": "да (квартиль 3)",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "87554245",
+   "url": "https://www.elibrary.ru/item.asp?id=87554245",
+   "ref": "#54",
+   "title": "PereFlex: A tool for automated evaluation of error recovery in parsers",
+   "export_venue": "Proceedings of the Institute for System Programming of the RAS . 2025. Т. 37. № 6-3 . С. 121-132.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "да",
+    "white_list": "да (уровень 4)",
+    "egpni": "да (уровень 2)",
+    "vak": "да (категория 1)",
+    "rsci": "да",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  },
+  {
+   "id": "92453573",
+   "url": "https://www.elibrary.ru/item.asp?id=92453573",
+   "ref": "#42",
+   "title": "GraphBLAS-like API Design in Functional Style",
+   "export_venue": "Компьютерные инструменты в образовании . 2026. № 1 . С. 105-114.",
+   "fetched": "2026-12-16",
+   "fields": {
+    "rints": "да",
+    "core_rints": "нет",
+    "white_list": "нет",
+    "egpni": "да (уровень 3)",
+    "vak": "да (категория 2)",
+    "rsci": "нет",
+    "wos": "нет",
+    "scopus": "нет",
+    "cites_rints": "0",
+    "cites_core": "0"
+   }
+  }
+ ]
+}
