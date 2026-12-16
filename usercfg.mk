@@ -18,7 +18,7 @@
 # ALTFONT ?= # 0=Computer Modern;1=pscyr;2=XCharter
 # USEBIBER ?= # 0=bibtex8;1=biber
 # USEFOOTCITE ?= # 0=no;1=yes
-# BIBGROUPED ?= # 0=no;1=yes
+# BIBGROUPED ?= # 0=no;1=grouped (ВАК);2=grouped (СПбГУ)
 # IMGCOMPILE ?= # 1=on;0=off
 # NOTESON ?= # 0=off;1=on, separate slide;2=on, same slide
 # LATEXFLAGS ?= -halt-on-error -file-line-error

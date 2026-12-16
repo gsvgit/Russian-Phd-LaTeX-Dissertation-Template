@@ -357,29 +357,32 @@ $$ (\langle 2 \xrightarrow{a} 1 \rangle \langle 1\xrightarrow{a}0 \rangle \langl
     %\nocite{bib1}%
     %\nocite{bib2}%
 
+    % Выбор стиля списка работ автора по счётчику bibgrouped:
+    % 0 --- единый список; 1 --- сгруппированный (ВАК-стиль);
+    % 2 --- сгруппированный (стиль совета СПбГУ).
+    \newcommand*{\insertbiblioauthorselected}{%
+        \ifnum \value{bibgrouped}>1
+            \insertbiblioauthorgroupedspbu
+        \else
+            \ifnum \value{bibgrouped}>0
+                \insertbiblioauthorgrouped
+            \else
+                \insertbiblioauthor
+            \fi
+        \fi
+    }
+
     \ifnumgreater{\value{usefootcite}}{0}{
         \begin{refcontext}[labelprefix={}]
-            \ifnum \value{bibgrouped}>0
-                \insertbiblioauthorgrouped    % Вывод всех работ автора, сгруппированных по источникам
-            \else
-                \insertbiblioauthor      % Вывод всех работ автора
-            \fi
+            \insertbiblioauthorselected
         \end{refcontext}
     }{
         \ifnum \totvalue{citeexternal}>0
             \begin{refcontext}[labelprefix=A]
-                \ifnum \value{bibgrouped}>0
-                    \insertbiblioauthorgrouped    % Вывод всех работ автора, сгруппированных по источникам
-                \else
-                    \insertbiblioauthor      % Вывод всех работ автора
-                \fi
+                \insertbiblioauthorselected
             \end{refcontext}
         \else
-            \ifnum \value{bibgrouped}>0
-                \insertbiblioauthorgrouped    % Вывод всех работ автора, сгруппированных по источникам
-            \else
-                \insertbiblioauthor      % Вывод всех работ автора
-            \fi
+            \insertbiblioauthorselected
         \fi
         %  \insertbiblioauthorimportant  % Вывод наиболее значимых работ автора (определяется в файле characteristic во второй section)
         \begin{refcontext}[labelprefix={}]

@@ -54,6 +54,17 @@
 }{}
 \makeatother
 
+%%% Сгруппированный список работ автора %%%
+\makeatletter
+\@ifundefined{c@bibgrouped}{
+  \newcounter{bibgrouped}
+  \setcounter{bibgrouped}{0}  % 0 --- единый список работ автора;
+                              % 1 --- сгруппированные работы автора (ВАК-стиль);
+                              % 2 --- сгруппированные работы автора (стиль
+                              %       совета СПбГУ)
+}{}
+\makeatother
+
 %%% Вывод типов ссылок в библиографии %%%
 \makeatletter
 \@ifundefined{c@mediadisplay}{
