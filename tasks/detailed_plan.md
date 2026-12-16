@@ -52,7 +52,7 @@
 
 ## Subtasks
 
-### S1: Verify & finalize the reconciled publication list
+### S1: Verify & finalize the reconciled publication list [done] (84fce0f)
 
 **Code:** `tasks/publications.md` — создать с разделом «Verified master list»:
 таблица всех публикаций (год, ПОЛНОЕ название, авторы, издание, ссылка, статус,
