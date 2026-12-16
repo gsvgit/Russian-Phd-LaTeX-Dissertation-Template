@@ -356,16 +356,74 @@ Bioinformatics: WoS CC, Scopus, Q1–Q4, Источник.
 **Docs:** none — чистый контент.
 
 **Spec:**
-- Тип: подтвердить, что площадка — конференция/воркшоп (OpenAlex
-  `source.type` по DOI публикации; у #53 СиПроВер и #38/#43 — по имеющимся
-  данным, «издание уточнить» сохранить).
-- Индексация: dblp заблокирован (Anubis) — использовать OpenAlex/Crossref;
-  большинство CS-конференций НЕ в Scopus/WoS — это валидный sourced-вывод
-  («не найдено в Scopus/WoS по данным OpenAlex, дата проверки»).
-- ВАК/БС/Специальности/Q1–Q4 — «н/п» (для конференций).
-- Российские площадки (СиПроВер, SEIM, CCIS «Средства и методы анализа
-  программ»): дополнительно отметить, что это российские конференции
-  (ВАК к конференциям не применяется — так и записать).
+- **Тип подтверждён родителем 2026-12-16 (Crossref per-DOI; не переоткрывать):**
+  - CEE-SECR '13/'14/'15/'17 (#1, #2, #5, #9): `proceedings-article`, ACM
+    (event CEE-SECR 'NN).
+  - CCIS «Средства и методы анализа программ» 2017 (#11): `book-chapter` в
+    Communications in Computer and Information Science (Springer); том
+    «Tools and Methods of Program Analysis».
+  - GDMM/GRADES+NDA 2018/2019/2020/2021 (#12, #16, #18, #22):
+    `proceedings-article`, ACM (workshop, co-located с SIGMOD/PODS).
+  - ACM SIGPLAN Symposium on Scala 2018 (#13): `proceedings-article`, ACM
+    (co-located с ICFP '18).
+  - ADBIS 2020 (#19): `book-chapter` в LNCS; том «Advances in Databases and
+    Information Systems».
+  - ADBIS/TPDL/EDA 2020 Common Workshops (#20): `book-chapter` в CCIS
+    (Springer).
+  - EDBT 2021 (#24): Crossref 404 (DOI 10.5441/002/edbt.2021.56 — цифровой
+    архив ICDE/EDAS); DOI резолвится в `openproceedings.org/2021/conf/edbt/p48.pdf`
+    — proceedings EDBT 2021 (проверено родителем). OpenAlex ошибочно
+    атрибутирует префикс 10.5441 Movebank — не использовать.
+  - SOAP 2025 (#29): `proceedings-article`, ACM (workshop).
+  - DLT 2022 (#32): `book-chapter` в LNCS; том «Developments in Language
+    Theory».
+  - LLIWC 2019 (#35): `book-chapter` в LNCS; том «Logic, Language,
+    Information, and Computation».
+  - PPoPP 2020 (#36): `proceedings-article`, ACM.
+  - SEIM 2021 (#37): без DOI; CEUR Vol-2953 (ceur-ws.org) — конференция
+    (подтвердить по ссылке CEUR в мастер-списке).
+  - IPDPSW 2021 (#39): `proceedings-article`, IEEE (workshop).
+  - PCT 2025 (#41): `book-chapter` в LNCS; том «Parallel Computing
+    Technologies».
+  - BIOSYSTEMS 2019 (#44): `proceedings-article`, SCITEPRESS (joint conf.,
+    co-located с BiOM).
+  - CMBB 2020 (#45, #46): `book-chapter` в LNCS; том «Computational
+    Intelligence Methods for Bioinformatics and Biostatistics».
+  - STATIC 2025 (#49): `proceedings-article`, IEEE/ACM (workshop).
+  - СиПроВер 2017 (#53): без DOI; российская конференция (по данным
+    мастер-списка).
+  - Spring/Summer Young Researchers' Colloquium on SE (#3), PSI 2015 (#4):
+    без DOI; российские конференции (по данным мастер-списка).
+  - #38, #43: «издание уточнить» — сохранить.
+- **Индексация (проверено родителем 2026-12-16, веб-поиск; цитировать
+  источники + дату):**
+  - **PPoPP** (#36): Scopus ✓ (Q1, CiteScore 7.9 — journalsfinder.com) +
+    WoS ✓ (journalimpact.org: «Web of Science indexed»).
+  - **EDBT** (#24): Scopus ✓ (Q3, CiteScore 2.4, ISSN серии 2367-2005 —
+    journalsfinder.com, researchjournalrank.com); WoS — данные противоречивы
+    (tlooto.com: «No Web of Science category data») — «не проверено» +
+    причина.
+  - **ADBIS** (#19): Scopus ✓, WoS ✗ (ouci.dntb.gov.ua, запись ADBIS 2024).
+  - **CCIS** (#11, #20): «CCIS is abstracted/indexed in DBLP, Google
+    Scholar, EI-Compendex, Mathematical Reviews, SCImago, Scopus. CCIS
+    volumes are also submitted for the inclusion in ISI Proceedings» —
+    страница Springer тома 10.1007/978-3-030-55814-7 (первичный источник).
+  - **LNCS** (#19, #32, #35, #41, #45, #46): «LNCS submits the content and
+    bibliographic metadata of proceedings volumes to the major abstracting
+    and indexing services, including the Conference Proceedings Citation
+    Index (CPCI), part of Clarivate» — страница серии
+    link.springer.com/series/558 (первичный источник). Статус конкретного
+    тома в Scopus — «ручная проверка (нужен доступ к Scopus)» / TBD.
+  - **IPDPSW** (#39): воркшоп IEEE; основной IPDPS индексируется в
+    Scopus/WoS, статус воркшоп-proceedings отдельно — «не проверено» +
+    причина (best-effort).
+  - **Остальные** (CEE-SECR, GDMM, Scala, SOAP, BIOSYSTEMS, STATIC, SEIM,
+    СиПроВер, colloquium, PSI): «не найдено в Scopus/WoS по данным
+    Crossref/веб-поиска (2026-12-16)» — валидный sourced-вывод.
+- ВАК/БС/Специальности/Q1–Q4 — «н/п» (для конференций). Российские
+  площадки (СиПроВер, SEIM, CCIS SMAP, colloquium, PSI, PCT): записать, что
+  это российские конференции (ВАК к конференциям не применяется).
+- dblp заблокирован (Anubis) — не использовать.
 
 ### S7: Попубликационное сопоставление (49 строк)
 
