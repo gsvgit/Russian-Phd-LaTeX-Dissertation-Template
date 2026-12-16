@@ -69,7 +69,7 @@ be executed.** For a dissertation, the sections mean:
 - **Tests** — the build check: "`make <document>` builds cleanly with no
   undefined references"; or "none — pure prose, no new labels/references".
 - **Docs** — meta-doc updates (`AGENTS.md`, `README.md`, `CONTRIBUTING.md`,
-  `Readme/`) if the change touches the template/build/shared conventions;
+  `docs/template/`) if the change touches the template/build/shared conventions;
   otherwise "none — pure content".
 
 ```

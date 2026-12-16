@@ -6,8 +6,8 @@ description: Use when determining which docs to update for a change. Maps change
 # Documentation
 
 Documentation in this project is the **meta-docs** (`AGENTS.md`, `README.md`,
-`CONTRIBUTING.md`, `Readme/*.md`) plus **LaTeX comments** in the `.tex` sources
-that explain non-obvious template/build decisions. There is no separate
+`CONTRIBUTING.md`, `docs/template/*.md`) plus **LaTeX comments** in the `.tex`
+sources that explain non-obvious template/build decisions. There is no separate
 API-reference tree to keep in sync. This skill is the single source of truth
 for what docs to update when something changes.
 
@@ -22,7 +22,7 @@ for what docs to update when something changes.
 | New structure design decision | Document it in the `.tex` file where it is realized (comment above the relevant definition); do not duplicate it in `AGENTS.md` |
 | New non-structure (build/process) design decision | Record it in `AGENTS.md` under "Standing design decisions" |
 | Structure change | Update the target layout in `AGENTS.md` (Document layout) and the affected file comments |
-| Build-system change (Makefile, `*.mk`, `latexmkrc`) | Update `AGENTS.md` (Build & verification) and, if user-facing, `Readme/Installation.md` |
+| Build-system change (Makefile, `*.mk`, `latexmkrc`) | Update `AGENTS.md` (Build & verification) and, if user-facing, `docs/template/Installation.md` |
 
 ## Comment conventions
 

@@ -27,7 +27,7 @@ Run through these before creating new material:
 - [ ] **Figures / listings** — check `images/` and `listings/` for an existing
       asset to reuse rather than re-import.
 - [ ] **Meta-docs** — check `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, and
-      `Readme/` for a section to update rather than add a new page.
+      `docs/template/` for a section to update rather than add a new page.
 - [ ] **External packages** — before defining a new macro or importing a new
       package, check whether an existing LaTeX package provides it (see
       "External packages" below).
