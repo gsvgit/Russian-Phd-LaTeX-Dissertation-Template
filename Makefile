@@ -155,14 +155,14 @@ check:
 	@printf '%s\n' "== check 2/4: bib duplicates/usage =="
 	cd biblio && python3 check-bib-dupes-and-usage.py
 	@printf '%s\n' "== check 3/4: unresolved \todo calls =="
-	@todo_rc=0; rg -n '\\todo(\[|\{)' --glob '*.tex' . || todo_rc=$$?; \
+	@todo_rc=0; grep -rnE '\\todo(\[|\{)' --include='*.tex' . || todo_rc=$$?; \
 	if [ $$todo_rc -eq 0 ]; then \
 	    printf '%s\n' 'ERROR: unresolved \todo calls found (see above).'; \
 	    exit 1; \
 	elif [ $$todo_rc -eq 1 ]; then \
 	    printf '%s\n' 'OK: no unresolved \todo calls.'; \
 	else \
-	    printf '%s\n' "ERROR: rg failed with exit code $$todo_rc."; \
+	    printf '%s\n' "ERROR: grep failed with exit code $$todo_rc."; \
 	    exit 1; \
 	fi
 	@printf '%s\n' "== check 4/4: indent idempotency =="
