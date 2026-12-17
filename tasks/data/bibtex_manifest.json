@@ -57,7 +57,7 @@
     "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3210259.3210264",
     "fetched": "2026-12-16",
     "validated": true,
-    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib; месяц нормализован в author.bib (June→jun / Sept→sep; решение пользователя 2026-12-17)"
   },
   {
     "pub": 13,
@@ -67,7 +67,7 @@
     "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3241653.3241655",
     "fetched": "2026-12-16",
     "validated": true,
-    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib; месяц нормализован в author.bib (June→jun / Sept→sep; решение пользователя 2026-12-17)"
   },
   {
     "pub": 14,
@@ -97,7 +97,7 @@
     "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3327964.3328503",
     "fetched": "2026-12-16",
     "validated": false,
-    "notes": "название в мастер-списке сокращено (CFPQ); в экспорте — полное"
+    "notes": "название в мастер-списке сокращено (CFPQ); в экспорте — полное; месяц нормализован в author.bib (June→jun / Sept→sep; решение пользователя 2026-12-17)"
   },
   {
     "pub": 17,
@@ -117,7 +117,7 @@
     "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3398682.3399163",
     "fetched": "2026-12-16",
     "validated": true,
-    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib; месяц нормализован в author.bib (June→jun / Sept→sep; решение пользователя 2026-12-17)"
   },
   {
     "pub": 19,
@@ -157,7 +157,7 @@
     "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3461837.3464513",
     "fetched": "2026-12-16",
     "validated": true,
-    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib; месяц нормализован в author.bib (June→jun / Sept→sep; решение пользователя 2026-12-17)"
   },
   {
     "pub": 23,
@@ -197,7 +197,7 @@
     "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1134/s1995080226616723",
     "fetched": "2026-12-16",
     "validated": true,
-    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib"
+    "notes": "SpringerLink закрыт бот-защитой (Client Challenge); источник заменён на doi2bib; месяц нормализован в author.bib (June→jun / Sept→sep; решение пользователя 2026-12-17)"
   },
   {
     "pub": 29,
@@ -207,7 +207,7 @@
     "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1145/3735544.3735585",
     "fetched": "2026-12-16",
     "validated": true,
-    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib"
+    "notes": "ACM DL закрыта бот-защитой (403 Cloudflare); источник заменён на doi2bib; месяц нормализован в author.bib (June→jun / Sept→sep; решение пользователя 2026-12-17)"
   },
   {
     "pub": 30,
@@ -267,7 +267,7 @@
     "url": "https://ceur-ws.org/Vol-2953/seim212021.bib",
     "fetched": "2026-12-16",
     "validated": false,
-    "notes": "в bib-экспорте CEUR отсутствуют поля year/booktitle (опущены по правилу); год по мастер-списку — 2021"
+    "notes": "в bib-экспорте CEUR отсутствуют поля year/booktitle (опущены по правилу); год по мастер-списку — 2021; dangling-поле crossref удалено (артефакт экспорта CEUR, несовместимо с bibtex8; решение пользователя 2026-12-17); URL заменён со страницы тома с фрагментом (http://ceur-ws.org/Vol-2953/#SEIM_2021_paper_24) на прямой PDF-линк (https://ceur-ws.org/Vol-2953/SEIM_2021_paper_24.pdf): сырой # фатален в bibtex8-пути (hyperref), \\# ломает ссылку в biber (%5C), %23 ломает .bbl (% = комментарий); прямой PDF — канонический линк CEUR (bibo:uri), проверен 200 OK (2026-12-17)"
   },
   {
     "pub": 39,
@@ -277,7 +277,7 @@
     "url": "https://doi2bib.org/8350e5a3e24c153df2275c9f80692773/doi2bib?id=10.1109/IPDPSW52791.2021.00049",
     "fetched": "2026-12-16",
     "validated": true,
-    "notes": "IEEE Xplore закрыт бот-защитой (202 challenge); источник заменён на doi2bib"
+    "notes": "IEEE Xplore закрыт бот-защитой (202 challenge); источник заменён на doi2bib; месяц нормализован в author.bib (June→jun / Sept→sep; решение пользователя 2026-12-17)"
   },
   {
     "pub": 40,
