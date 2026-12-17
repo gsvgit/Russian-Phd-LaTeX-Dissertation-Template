@@ -60,7 +60,7 @@
 3. Mark-done S1 в плане + `python3 scripts/sync_plan_comment.py 16` +
    mark-done коммит.
 
-### S2: База знаний `docs/tex/` (README + typography.md) [ ]
+### S2: База знаний `docs/tex/` (README + typography.md) [done] (301823f)
 
 **Code:** `docs/tex/README.md` (новый), `docs/tex/typography.md` (новый).
 **Tests:** none — pure docs, no .tex changes.
