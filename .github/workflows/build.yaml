@@ -45,7 +45,7 @@ jobs:
       - name: Make
         run: |
           make
-          
+          make check
       - name: Show LaTeX synopsis.log log on failure
         if: failure()
         run: |
