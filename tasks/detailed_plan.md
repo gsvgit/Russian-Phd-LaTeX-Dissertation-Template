@@ -240,7 +240,7 @@ xelatex `<<`→« (U+00AB) / `>>`→» (U+00BB) в обычном тексте. 
 - Коммит: `docs(16-S6): quality-gates skill — two-phase gate (selected config + make check; CI green on push)`.
 - Mark-done S6 + sync.
 
-### S7: CI workflow — `make` + `make check` [ ]
+### S7: CI workflow — `make` + `make check` [done] (458432d)
 
 **Code:** `.github/workflows/build.yaml`.
 **Tests:** валидность YAML
