@@ -326,12 +326,6 @@
            },
 }
 
-% Определение alt-ключа в catcode-безопасной группе: pgfkeys читает
-% спецификацию .code args={<#1>...} по литеральному <, а после
-% common/newnames.tex символ < активен. Правило: docs/tex/typography.md.
-\begingroup
-\catcode60=12 % 60 = '<', 12 = other (числовой код: < уже активен, `\< не сработает)
-\catcode62=12 % 62 = '>'
 \tikzset{
     invisible/.style={opacity=0,text opacity=0},
     visible on/.style={alt=#1{}{invisible}},
@@ -339,7 +333,6 @@
       \alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}} % \pgfkeysalso doesn't change the path
     },
 }
-\endgroup
 
 \tikzset{cross/.style={cross out, draw=black, minimum size=2*(#1-\pgflinewidth), inner sep=0pt, outer sep=0pt, ultra thick},
 %default radius will be 1pt.
