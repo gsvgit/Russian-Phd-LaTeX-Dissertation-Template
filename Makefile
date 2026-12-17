@@ -148,6 +148,34 @@ release: all
 	git add dissertation.pdf
 	git add synopsis.pdf
 
+##! статические проверки целостности (без сборки)
+check:
+	@printf '%s\n' "== check 1/4: character invariant (.tex) =="
+	python3 scripts/check-tex-chars.py
+	@printf '%s\n' "== check 2/4: bib duplicates/usage =="
+	cd biblio && python3 check-bib-dupes-and-usage.py
+	@printf '%s\n' "== check 3/4: unresolved \todo calls =="
+	@todo_rc=0; rg -n '\\todo(\[|\{)' --glob '*.tex' . || todo_rc=$$?; \
+	if [ $$todo_rc -eq 0 ]; then \
+	    printf '%s\n' 'ERROR: unresolved \todo calls found (see above).'; \
+	    exit 1; \
+	elif [ $$todo_rc -eq 1 ]; then \
+	    printf '%s\n' 'OK: no unresolved \todo calls.'; \
+	else \
+	    printf '%s\n' "ERROR: rg failed with exit code $$todo_rc."; \
+	    exit 1; \
+	fi
+	@printf '%s\n' "== check 4/4: indent idempotency =="
+	@before=$$(md5sum $(INDENT_FILES) | md5sum); \
+	$(MAKE) indent; \
+	after=$$(md5sum $(INDENT_FILES) | md5sum); \
+	if [ "$$before" != "$$after" ]; then \
+	    printf '%s\n' "ERROR: 'make indent' modified INDENT_FILES - run 'make indent' and commit."; \
+	    exit 1; \
+	else \
+	    printf '%s\n' "OK: INDENT_FILES are idempotent under 'make indent'."; \
+	fi
+
 ##! очистка от временных файлов цели TARGET
 clean-target:
 	latexmk -norc -r $(MKRC) -f $(LATEXMKFLAGS) $(BACKEND) -jobname=$(TARGET) -c $(SOURCE)
@@ -177,4 +205,4 @@ include examples.mk
 
 .PHONY: all dissertation synopsis presentation dissertation-draft \
 synopsis-draft pdflatex draft synopsis-booklet presentation-booklet\
-tikz release clean-target distclean-target clean distclean
+tikz release check clean-target distclean-target clean distclean
