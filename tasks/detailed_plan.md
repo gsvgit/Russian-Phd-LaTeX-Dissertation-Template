@@ -341,7 +341,7 @@ citations.
    при отсутствии — дополнить.
 6. Коммит: `docs(7-S4): update publications.md §7/§8 to actual field state`.
 
-### S5: Финальная верификация + `Closes #7` [ ]
+### S5: Финальная верификация + `Closes #7` [done] (94ed07c)
 
 **Code:** none (верификация) + mark-done плана.
 **Tests:** полный прогон (см. Spec).
