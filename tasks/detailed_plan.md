@@ -259,7 +259,7 @@ xelatex `<<`→« (U+00AB) / `>>`→» (U+00BB) в обычном тексте. 
 - Коммит: `test(16-S7): CI runs make + make check`.
 - Mark-done S7 + sync.
 
-### S8: Согласование: тонкий скилл `tex` + AGENTS/CONTRIBUTING/PR-шаблон + workflow-скиллы [ ]
+### S8: Согласование: тонкий скилл `tex` + AGENTS/CONTRIBUTING/PR-шаблон + workflow-скиллы [done] (ef53366)
 
 **Code:**
 - `.opencode/skills/tex/SKILL.md` (новый, тонкий указатель).
