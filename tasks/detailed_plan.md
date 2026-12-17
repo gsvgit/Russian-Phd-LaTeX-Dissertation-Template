@@ -212,7 +212,7 @@ xelatex `<<`→« (U+00AB) / `>>`→» (U+00BB) в обычном тексте. 
 `cd biblio && python3 check-bib-dupes-and-usage.py`; печатает предупреждения
 и выходит с 0 (hard gate — не делать, решение за пользователем).
 
-### S6: Переписать скилл `quality-gates` [ ]
+### S6: Переписать скилл `quality-gates` [done] (6bbb3a7)
 
 **Code:** `.opencode/skills/quality-gates/SKILL.md` (переписать).
 **Tests:** none — skill docs.
