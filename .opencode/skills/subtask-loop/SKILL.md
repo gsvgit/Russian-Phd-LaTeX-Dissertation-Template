@@ -28,8 +28,9 @@ Rules:
 
 Not delegated: the code review and the quality gate are task-level steps the
 parent performs after all subtasks (see the `code-review` and
-`quality-gates` skills). The per-subtask gate remains `make` (child); the full
-gate remains task-level (parent).
+`quality-gates` skills). The per-subtask gate is `make <document>` (child);
+the per-task gate is `make` + `make check` (parent); the full matrix
+(`make examples`) is not a gate step.
 
 ### Parent duties (per subtask)
 
@@ -49,6 +50,8 @@ gate remains task-level (parent).
      concrete hints into the prompt: applicable packages, existing macros in
      `common/`, known patterns. The child must never have to rediscover what
      the references already state;
+   - when the subtask touches `.tex` content, the instruction to follow the
+     `tex` skill (→ `docs/tex/typography.md`) for typography rules;
    - the instruction to load this skill, follow the cycle, and end with the
      structured report.
 3. Spawn the fresh subagent and wait for it to finish.

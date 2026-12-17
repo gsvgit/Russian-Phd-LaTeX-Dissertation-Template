@@ -79,3 +79,10 @@ Delete the merged feature branch (safe delete only).
 
 - No emergency fixes.
 - All work is local; `push` only happens when the user asks to publish.
+
+## Publishing (push)
+
+`push` only happens when the user asks to publish. After pushing to `MAIN`,
+check the CI run: `gh run list --branch MAIN --limit 1` (or `gh run watch`).
+The CI run must be green (the CI phase of the gate — see the `quality-gates`
+skill); a red run blocks task completion.

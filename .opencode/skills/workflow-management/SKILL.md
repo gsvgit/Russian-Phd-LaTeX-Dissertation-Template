@@ -73,7 +73,9 @@ task, load this skill first; it points to the skills that handle each step.
    BLOCKED, do not assess whether failures are pre-existing or unrelated to
    your changes; fix every failure and re-run until PASS. Then merge the
    feature branch to the main branch (see `git-workflow`). Verify
-   `git branch --show-current` is `MAIN`.
+   `git branch --show-current` is `MAIN`. If the task is pushed to main, the
+   CI run must be green (the CI phase of the gate — the `quality-gates`
+   skill); a red CI run blocks task completion.
 8. Verify the last subtask's commit carries `Closes #<N>` (the task's own issue)
    as a standalone line — the issue closes when that commit is pushed to the
    main branch. See the Task Completion Verification in the `subtask-loop` skill

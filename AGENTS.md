@@ -42,6 +42,8 @@ For task-driven work (multi-step changes tracked as GitHub issues), load the
   dissertations: benchmarks and the conceptual framework for the planned work
   (raw data and scripts live outside the repo, in
   `/mnt/storage/flpq_benchmarks/`).
+- **docs/tex/README.md** — the project's TeX knowledge base (typography,
+  source conventions); the `tex` skill is a thin pointer to it.
 - **docs/template/Installation.md** — installation and command-line build.
 - **docs/template/Bibliography.md** — bibliography formatting and
   troubleshooting.
@@ -72,10 +74,10 @@ For task-driven work (multi-step changes tracked as GitHub issues), load the
   compilation *is* the test. Warnings in the `*.log` are acceptable; errors
   are not.
 * **Match the scope of verification to the change.** Editing dissertation
-  content only needs a clean build of the affected document. Touching the
-  template layer (`common/`, the `*.tex` setup, the Makefiles) requires the
-  full matrix — three engines (`pdflatex`, `xelatex`, `lualatex`) and both
-  bibliography backends (`bibtex`, `biblatex`) — via `make examples`.
+  content needs a clean build of the affected document in the selected
+  configuration; the full matrix (`make examples`) is not part of the gate
+  (a dissertation is not a template). Gate semantics: the `quality-gates`
+  skill.
 * **Tools, not instructions.** If an existing tool does the job, run the tool.
   The build is driven by `make`; do not hand-run `latexmk`/`xelatex` when a
   `make` target exists.
@@ -136,10 +138,13 @@ them. Format: a short title, the decision, and the *why*.
   documentation (README, Installation, Bibliography, github, Links,
   Documents/); `docs/dissertation/` — the working documents about the
   dissertation being developed (AUTHOR.md, publications.md,
-  REGULATORY_DOCS.md, META_ANALYSIS.md); the root `README.md` — the thin
-  entry point to the dissertation. The split mirrors the code layering;
-  the upstream template keeps these files at the repo root, so future
-  upstream syncs may conflict on the moved files — the fork layout wins.
+  REGULATORY_DOCS.md, META_ANALYSIS.md); `docs/tex/` — knowledge about
+  working with TeX in this project (typography, source conventions; entry:
+  `docs/tex/README.md`); the `tex` skill is a thin pointer to it; the root
+  `README.md` — the thin entry point to the dissertation. The split mirrors
+  the code layering; the upstream template keeps these files at the repo
+  root, so future upstream syncs may conflict on the moved files — the fork
+  layout wins.
 - **Publication `#n` refs in GitHub issue bodies.** Backslash escaping
   (`\#n`) suppresses autolinks only in file rendering (GFM/cmark); in
   issue/PR bodies and comments GitHub's issue-reference autolinker ignores
@@ -156,7 +161,7 @@ The build is driven by `make` (see `Makefile`, `unix.mk`/`windows.mk`,
 - `make dissertation` / `make synopsis` / `make presentation` — build one.
 - `make draft` — fast draft-mode build.
 - `make examples` — build the full matrix of engines × bibliography backends
-  (the verification gate for template-layer changes).
+  (descriptive target; not part of the gate — see the `quality-gates` skill).
 - `make tikz TIKZFILE=<path>` — compile a single TikZ figure.
 - `make indent` — format `.tex` sources with `latexindent` (config in
   `indent.yaml`).
@@ -184,8 +189,15 @@ overrides. The build is developed and verified against a **modern TeX Live
 | `.opencode/skills/quality-gates` | The pre-merge gate that must pass |
 | `.opencode/skills/code-review` | Whole-repo review before merge |
 
-Domain skills (building, formatting, bibliography) will be added under
-`.opencode/skills/` and linked here as they land.
+### Domain
+
+| Skill | When to use |
+|---|---|
+| `.opencode/skills/tex` | Writing/editing `.tex` content; TeX questions — thin pointer to `docs/tex/` |
+
+The first domain skill (`tex`) is in place; more (building, formatting,
+bibliography) will be added under `.opencode/skills/` and linked here as they
+land.
 
 ## Code style
 
