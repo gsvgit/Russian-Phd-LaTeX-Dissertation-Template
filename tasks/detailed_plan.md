@@ -104,7 +104,7 @@
 - Коммит: `docs(16-S2): add docs/tex/ knowledge base (typography rules)`.
 - Mark-done S2 + sync.
 
-### S3: Механизм кавычек `<<`/`>>` + сопутствующие правки [ ]
+### S3: Механизм кавычек `<<`/`>>` + сопутствующие правки [done] (a4cbcbb)
 
 **Code:**
 - `common/newnames.tex` — в конец: «самолечящееся» определение активных
