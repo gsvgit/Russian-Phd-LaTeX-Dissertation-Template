@@ -328,7 +328,7 @@ xelatex `<<`→« (U+00AB) / `>>`→» (U+00BB) в обычном тексте. 
 - Коммит: `docs(16-S8): consistency — thin tex skill, AGENTS/CONTRIBUTING/PR template, workflow skills`.
 - Mark-done S8 + sync.
 
-### S9: Финальная верификация + bibtex8 issue + `Closes #16` [ ]
+### S9: Финальная верификация + bibtex8 issue + `Closes #16` [done] (0000000)
 
 **Code:** none (верификация).
 **Tests:** полный прогон (см. Spec).
