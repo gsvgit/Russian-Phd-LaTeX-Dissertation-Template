@@ -172,7 +172,7 @@ xelatex `<<`→« (U+00AB) / `>>`→» (U+00BB) в обычном тексте. 
 - Коммит: `refactor(16-S4): replace 51 raw special characters with TeX equivalents`.
 - Mark-done S4 + sync.
 
-### S5: `make check` + `scripts/check-tex-chars.py` [ ]
+### S5: `make check` + `scripts/check-tex-chars.py` [done] (fb85d4a)
 
 **Code:** `scripts/check-tex-chars.py` (новый), `Makefile` (новый таргет
 `check`).
@@ -203,6 +203,14 @@ xelatex `<<`→« (U+00AB) / `>>`→» (U+00BB) в обычном тексте. 
      незакоммиченная работа не мешала).
 - Коммит: `feat(16-S5): make check target + scripts/check-tex-chars.py`.
 - Mark-done S5 + sync.
+
+**Итог (факт для последующих подзадач):** `Synopsis/content.tex` до S5 НЕ
+была идемпотентна под `make indent` (3 места: продолжение `\item` и тела
+двух `corollary`) — нормализована проектным форматтером в том же
+коммите (только пробельные изменения). Библио-чек запускается из `biblio/`
+(скрипт открывает `external.bib` относительным путём): в `make check` —
+`cd biblio && python3 check-bib-dupes-and-usage.py`; печатает предупреждения
+и выходит с 0 (hard gate — не делать, решение за пользователем).
 
 ### S6: Переписать скилл `quality-gates` [ ]
 
