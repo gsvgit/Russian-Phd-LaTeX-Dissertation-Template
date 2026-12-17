@@ -42,7 +42,7 @@
 
 ## Subtasks
 
-### S1: Bootstrap: архив плана task 7, коммит детального плана [ ]
+### S1: Bootstrap: архив плана task 7, коммит детального плана [done] (147e79a)
 
 **Code:** none (task management).
 **Tests:** none — no .tex/Makefile changes.
