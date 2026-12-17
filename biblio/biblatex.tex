@@ -465,8 +465,8 @@ sorting=none,% настройка сортировки списка литера
 %%% Фильтры для сгруппированного списка публикаций автора по структуре,
 %%% ожидаемой диссертационным советом СПбГУ: категории Перечня ВАК
 %%% (authorvakcat), уровни белого списка (authorwl), RSCI/Scopus/WoS/прочие.
-%%% Каждой паре «категория x тип записи» соответствует ключевое слово,
-%%% которое добавляется sourcemap'ом выше; фильтр — по этому ключевому слову.
+%%% Каждой паре <<категория x тип записи>> соответствует ключевое слово,
+%%% которое добавляется sourcemap'ом выше; фильтр --- по этому ключевому слову.
 \defbibfilter{vakK1journal}{% authorvakcat=K1, article
     keyword=biblioauthorvakK1journal
 }
@@ -634,7 +634,7 @@ sorting=none,% настройка сортировки списка литера
 %%% ссылок:
 %\renewcommand*{\multicitedelim}{\addcomma\space}
 
-%%% Возвращаем запись «Режим доступа» %%%
+%%% Возвращаем запись <<Режим доступа>> %%%
 %\DefineBibliographyStrings{english}{%
 %    urlfrom = {Mode of access}
 %}
@@ -651,7 +651,7 @@ sorting=none,% настройка сортировки списка литера
 %}
 
 %%% Исправление длины тире в диапазонах %%%
-% \cyrdash --- тире «русской» длины, \textendash --- en-dash
+% \cyrdash --- тире <<русской>> длины, \textendash --- en-dash
 \DefineBibliographyExtras{russian}{%
   \protected\def\bibrangedash{%
     \cyrdash\penalty\value{abbrvpenalty}}% almost unbreakable dash
@@ -667,7 +667,7 @@ sorting=none,% настройка сортировки списка литера
 \setcounter{abbrvpenalty}{10000} % default is \hyphenpenalty which is 12
 
 %Set higher penalty for breaking in names
-\setcounter{highnamepenalty}{10000} % If you prefer the traditional BibTeX behavior (no linebreaks at highnamepenalty breakpoints), set it to ‘infinite’ (10 000 or higher).
+\setcounter{highnamepenalty}{10000} % If you prefer the traditional BibTeX behavior (no linebreaks at highnamepenalty breakpoints), set it to "infinite" (10 000 or higher).
 \setcounter{lownamepenalty}{10000}
 
 %%% Set low penalties for breaks at uppercase letters and lowercase letters
@@ -997,11 +997,11 @@ sorting=none,% настройка сортировки списка литера
 
 % Вариант вывода печатных работ автора, сгруппированных по структуре,
 % ожидаемой диссертационным советом СПбГУ: вложенные группы
-% «категория издания → журнальные/конференционные».
+% <<категория издания -> журнальные/конференционные>>.
 % Пустые категории и подразделы не печатаются (подавление по счётчикам,
 % заполненным невидимой библиографией в common/characteristic.tex).
 % Порядок команд `\printbibliography` должен соответствовать порядку в файле common/characteristic.tex
-% Счётчик-временка \spbuCatSumCnt — сумма счётчиков двух подразделов категории:
+% Счётчик-временка \spbuCatSumCnt --- сумма счётчиков двух подразделов категории:
 % `\ifnum` в используемой версии TeX не поддерживает арифметику в условии
 % (см. Design Notes в tasks/detailed_plan.md), поэтому сумма считается через `\advance`.
 \newcount\spbuCatSumCnt

@@ -91,14 +91,9 @@
 }%
 
 %решаем проблему с кириллицей в комментариях (в pdflatex) https://tex.stackexchange.com/a/103712
-\lstset{extendedchars=true,keepspaces=true,literate={Ö}{{\"O}}1
-    {Ä}{{\"A}}1
-    {Ü}{{\"U}}1
-    {ß}{{\ss}}1
-    {ü}{{\"u}}1
-    {ä}{{\"a}}1
-    {ö}{{\"o}}1
-    {~}{{\textasciitilde}}1
+% Умляутные записи literate (7 шт.) удалены: xelatex рендерит умляуты
+% нативно, а сырые умляуты нарушают инвариант символов (только ASCII + кириллица).
+\lstset{extendedchars=true,keepspaces=true,literate={~}{{\textasciitilde}}1
     {а}{{\selectfont\char224}}1
     {б}{{\selectfont\char225}}1
     {в}{{\selectfont\char226}}1
@@ -239,7 +234,7 @@
 }
 \makeatother
 
-% значок С++ — используйте команду \cpp
+% значок С++ --- используйте команду \cpp
 \newcommand{\cpp}{%
     C\nolinebreak\hspace{-.05em}%
     \raisebox{.2ex}{+}\nolinebreak\hspace{-.10em}%
