@@ -61,3 +61,19 @@
 
 % для списка литературы в диссертации и списка чужих работ в автореферате:
 \newcommand{\bibtitlefull}{Список литературы} % (ГОСТ Р 7.0.11-2011, 4)
+
+% Кавычки: в источнике << ... >>, в PDF — « ... ».
+% Активные < и > «лечат сами себя»: пара << (>>) — ёлочки,
+% одиночный < (>) — \string< (\string>).
+% \string (а не \textless/\textgreater): сравнения \ifnum/\ifdim читают
+% оператор по коду символа, а не по управляемой последовательности,
+% поэтому одиночный < (>) должен давать символ, а не команду.
+% Правило и rationale: docs/tex/typography.md.
+\begingroup
+\catcode`\<=\active
+\catcode`\>=\active
+\gdef<#1{\ifx#1<\guillemotleft\else\string<#1\fi}
+\gdef>#1{\ifx#1>\guillemotright\else\string>#1\fi}
+\endgroup
+\catcode`\<=\active
+\catcode`\>=\active

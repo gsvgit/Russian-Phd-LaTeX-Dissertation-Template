@@ -114,11 +114,12 @@
 
 \vspace{0.008\paperheight plus1fill}
 \noindent%
-\begin{tabularx}{\textwidth}{@{}%
->{\raggedright\arraybackslash}b{18em}@{}
->{\centering\arraybackslash}X
-r
-@{}}
+% > в преамбуле tabularx должен быть символом catcode other: ядро сравнивает
+% токен > в преамбуле, а после common/newnames.tex он активен. Правило:
+% docs/tex/typography.md.
+\begingroup
+\catcode62=12 % 62 = '>', 12 = other (числовой код: > уже активен, `> не сработает)
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}b{18em}@{}>{\centering\arraybackslash}X r @{}}
     Ученый секретарь\par
     диссертационного совета\par
     \defenseCouncilNumber,\par
@@ -130,3 +131,4 @@ r
     &
     \defenseSecretaryFio
 \end{tabularx}
+\endgroup

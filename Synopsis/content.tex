@@ -31,6 +31,13 @@
 
 \begin{figure}
     \begin{center}
+        % > в ключах TikZ (shorten >, ->) должен быть catcode other:
+        % pgfkeys/TikZ сравнивают токен >, а после common/newnames.tex
+        % он активен. Группа до \scalebox: аргумент читается как balanced
+        % текст, catcode внутри него не применяется. Правило:
+        % docs/tex/typography.md.
+        \begingroup
+        \catcode62=12 % 62 = '>', 12 = other
         \scalebox{1.50}
         {
             \begin{tikzpicture}[shorten >=1pt,auto]
@@ -46,6 +53,7 @@
                 (q_3) edge[bend left, below]  node {b} (q_2);
             \end{tikzpicture}
         }
+        \endgroup
     \end{center}
     \caption{Пример входного графа, цветом выделена стартовая вершина}
     \label{fig:input_graph_example}

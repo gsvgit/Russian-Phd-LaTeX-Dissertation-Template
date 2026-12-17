@@ -478,15 +478,16 @@ cacheSolve <- function(x, ...) {
     }% если будет запись в entry, то она пойдет в список таблиц, см. документацию tabularray
 }
 \SetTblrTemplate{caption-lot}{empty} % важно, чтобы не дублировались записи в списке таблиц
+% > в colspec должен быть catcode other: tabularray читает > в colspec,
+% а после common/newnames.tex он активен. Группа до \begin{longtblr}.
+% Правило: docs/tex/typography.md.
+\begingroup
+\catcode62=12 % 62 = '>', 12 = other
 \begin{longtblr}[
     caption = {Тестовые функции для оптимизации, \(D\) "---  размерность. Для всех функций значение в точке глобального минимума равно нулю.},
     label = {tab:test-functions},
     ]{
-    colspec = {%
-    @{}>{\setlength{\baselineskip}{0.7\baselineskip}}X[1.1,m,c]%
-    >{\setlength{\baselineskip}{0.7\baselineskip}}X[1.1,m,c]%
-    X[4,l]@{}%
-    },
+    colspec = {@{}>{\setlength{\baselineskip}{0.7\baselineskip}}X[1.1,m,c]>{\setlength{\baselineskip}{0.7\baselineskip}}X[1.1,m,c]X[4,l]@{}},
     width = \textwidth,
     rowhead = 1,
     rows={rowsep=3pt},
@@ -645,6 +646,7 @@ cacheSolve <- function(x, ...) {
     \)                                                                                                   \\
     \bottomrule %%% нижняя линейка
 \end{longtblr}
+\endgroup
 
 \section{Форматирование внутри таблиц}\label{app:B3}
 
