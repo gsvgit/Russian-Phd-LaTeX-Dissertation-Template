@@ -104,70 +104,48 @@
 - Коммит: `docs(16-S2): add docs/tex/ knowledge base (typography rules)`.
 - Mark-done S2 + sync.
 
-### S3: Механизм кавычек `<<`/`>>` + сопутствующие правки [done] (a4cbcbb)
+### S3: Конвенция кавычек `<<`/`>>` — нативная конвертация движка [done] (cc3d185)
 
-**Code:**
-- `common/newnames.tex` — в конец: «самолечящееся» определение активных
-  `<`/`>` (точный код ниже) + комментарий-ссылка на `docs/tex/typography.md`.
-- `common/styles.tex` (~строка 329) — catcode-безопасный `alt`-ключ.
-- `Synopsis/content.tex` (строки 36, 41) — `shorten >=1pt` →
-  `shorten start=1pt, shorten end=1pt`; `\path[->]` → `\path[-latex]`
-  (проверить тип стрелки по фигуре; если другие стрелки другого типа —
-  подобрать совпадающий).
-- `Synopsis/title.tex` (строки 118-119) + `Dissertation/appendix.tex`
-  (строки 486-487) — tabular-колонки `>{...}` → определить в
-  catcode-безопасной группе (макрос), использовать макрос в преамбуле.
+**Решение (пользователь):** полагаться на нативную конвертацию движка
+xelatex `<<`→« (U+00AB) / `>>`→» (U+00BB) в обычном тексте. Механизм
+активных символов и catcode-правки не нужны.
 
-**Tests:** `make synopsis` + `make dissertation` + `make presentation`
-собираются чисто (ноль ошибок, ноль undefined); pdftotext-спотчек: строки с
-`<<...>>` рендерятся как «...»; TikZ-фигура автореферата собирается.
-**Docs:** none — правило уже в `docs/tex/typography.md` (S2).
+**История:** первая реализация S3 (коммит `a4cbcbb`) добавила механизм
+«самолечящихся активных `<`/`>`» в `common/newnames.tex` + 4 catcode-правки
+(`common/styles.tex`, `Synopsis/content.tex`, `Synopsis/title.tex`,
+`Dissertation/appendix.tex`). По решению пользователя механизм откатан:
+движок уже делает конвертацию, явный код лишь добавлял catcode-риски.
+
+**Code (откат):**
+- `common/newnames.tex`, `common/styles.tex`, `Synopsis/content.tex`,
+  `Synopsis/title.tex`, `Dissertation/appendix.tex` — восстановить состояние
+  до S3: `git checkout 8b1df80 -- <файлы>`.
+- `docs/tex/typography.md` — восстановить до S3, затем переписать описание
+  механизма (разделы «Кавычки» и «Активные `<`/`>`») под нативное поведение
+  движка.
+
+**Tests:** `make` (все три документа) собирается чисто; `pdftotext`: строки с
+`<<...>>` рендерятся как «...» (через движок); TikZ-фигура автореферата
+собирается.
 
 **Spec:**
-1. `common/newnames.tex` (конец файла):
-   ```latex
-   % Кавычки: в источнике << ... >>, в PDF — « ... ».
-   % Активные < и > «лечат сами себя»: пара << (>>) — ёлочки,
-   % одиночный < (>) — \textless (\textgreater).
-   % Правило и rationale: docs/tex/typography.md.
-   \begingroup
-   \catcode`\<=\active
-   \catcode`\>=\active
-   \gdef<#1{\ifx#1<\guillemotleft\else\textless\fi}
-   \gdef>#1{\ifx#1>\guillemotright\else\textgreater\fi}
-   \endgroup
-   \catcode`\<=\active
-   \catcode`\>=\active
-   ```
-   (`\guillemotleft`/`\guillemotright` — textcomp, доступен по умолчанию с
-   LaTeX 2020; определение — чистый ASCII.)
-2. `common/styles.tex`: блок `\tikzset{... alt/.code args={<#1>#2#3}{...} ...}`
-   — вынести определение `alt`-ключа в catcode-безопасную группу:
-   ```latex
-   \begingroup
-   \catcode`\<=\other
-   \catcode`\>=\other
-   \gdef\tikzaltkey{alt/.code args={<#1>#2#3}{\alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}}}
-   \endgroup
-   \tikzset{
-       invisible/.style={opacity=0,text opacity=0},
-       visible on/.style={alt=#1{}{invisible}},
-       \tikzaltkey,
-   }
-   ```
-   (сохранить исходный комментарий про `\pgfkeysalso`).
-3. `Synopsis/content.tex`: `shorten >=1pt` → `shorten start=1pt, shorten
-   end=1pt`; `\path[->]` → `\path[-latex]` (инспектировать фигуру: тип
-   стрелки должен совпадать с остальными стрелками фигуры).
-4. Tabular-колонки: каждую затронутую колонную спецификацию определить в
-   группе с `\catcode`\>=\other` (напр.,
-   `\gdef\colspecC{>{\centering\arraybackslash}X}`) и использовать макрос в
-   преамбуле tabular; поведение колонок сохранить точно.
-5. Не трогать: сравнения `\ifnum ... >1` (catcode-независимы),
-   listings/verbatim (catcode восстанавливается), матемод.
-6. Собрать все три документа; проверить кавычки и TikZ-фигуру.
-- Коммит: `feat(16-S3): <<>> quote convention (active self-healing < >) + catcode-safe fixes`.
-- Mark-done S3 + sync.
+1. Откатить 5 кодовых файлов: `git checkout 8b1df80 -- common/newnames.tex
+   common/styles.tex Synopsis/content.tex Synopsis/title.tex
+   Dissertation/appendix.tex`.
+2. `docs/tex/typography.md`: восстановить до S3 (`git checkout 8b1df80 --
+   docs/tex/typography.md`), затем:
+   - Раздел «Кавычки»: механизм = нативная конвертация движка xelatex
+     (`<<`→« U+00AB, `>>`→» U+00BB в обычном тексте; одиночные `<`/`>` не
+     меняются; verbatim/listings читают источник как есть). Запрещены:
+     юникодные «» (нарушают инвариант символов), кавычки “”‘’, прямые `"`.
+     Примечание: поведение зависит от движка; выбранная конфигурация — xelatex.
+   - Раздел «Активные `<`/`>`» (бывш. §6): переписать как «Нативная
+     обработка `<`/`>` движком»: пары `<<`/`>>` → «» в обычном тексте;
+     одиночные `<`/`>` не трогаются; verbatim/listings/матемод — как есть.
+     Catcode-проблем нет (активных символов нет).
+3. Собрать все три документа; проверить кавычки (pdftotext) и TikZ-фигуру.
+- Коммит: `revert(16-S3): drop active-char quote mechanism; rely on engine-native <<>>→«»`.
+- Mark-done S3 (обновить хэш на коммит отката) + sync.
 
 ### S4: Разовая очистка 51 спецсимвола [ ]
 
@@ -401,9 +379,15 @@ requirements to check CI green on push. If not green — it must be fixed." /
 Кавычки — это именно символы << (два для открывающих ёлочек) и >> (два для
 закрывающих ёлочек), а не юникодные символы."
 
-Решение: `<<` … `>>` в источнике → «…» в PDF; «самолечящееся» определение
-активных `<`/`>` в `common/newnames.tex`; одиночный `<`/`>` остаётся
-легальным (`\textless`/`\textgreater`).
+[USER GUIDANCE]: "<< и >> — стандартная идиома для кавычек. Её и надо
+использовать, а не юникодные «ёлочки»." / Решение по реализации: «Убрать
+код, только движок».
+
+Решение: `<<` … `>>` в источнике → «…» в PDF. Реализация — нативная
+конвертация движка xelatex (пары `<<`/`>>` → «» в обычном тексте; одиночные
+`<`/`>` не меняются; verbatim/listings — как есть). Явный код (механизм
+активных `<`/`>` из первой реализации S3, `a4cbcbb`) откатан: движок уже
+делает конвертацию, явный код лишь добавлял catcode-риски.
 
 ### Структура знаний по TeX
 
